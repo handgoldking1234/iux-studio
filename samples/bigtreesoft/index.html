@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="빅트리소프트 — 강의 영상 자동녹화 장비 OnCast와 플립러닝·모둠 수업 플랫폼">
+<meta name="description" content="빅트리소프트 — 강의 녹화·영상 플랫폼, 실습 디브리핑, 캠퍼스 운영 솔루션을 직접 만들고 구축하는 교육 IT 전문 기업">
 <title>빅트리소프트 리뉴얼</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -393,12 +393,8 @@ textarea.in{height:140px;padding:12px;resize:vertical}
 
 /* ===== solution page ===== */
 .band{position:relative;background:var(--gray-2);margin-top:60px;overflow:hidden}
-.band .wrap{min-height:320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:48px}
-.band-word{position:absolute;left:50%;top:20px;transform:translateX(-50%);font-family:var(--f-en);font-weight:800;font-size:clamp(48px,9vw,120px);letter-spacing:-.04em;white-space:nowrap;line-height:1;z-index:1}
-.orb{position:absolute;left:50%;top:50%;width:min(300px,46vw);aspect-ratio:1;translate:-50% -40%;border-radius:42% 58% 50% 50%;overflow:hidden;box-shadow:0 30px 60px rgba(23,100,90,.3);animation:morph 10s ease-in-out infinite;z-index:2}
-.orb img{width:140%;height:140%;max-width:none;object-fit:cover;margin:-14% 0 0 -20%;animation:orbSpin 10s ease-in-out infinite}
-@keyframes orbSpin{50%{rotate:-24deg}}
-@keyframes morph{0%,100%{border-radius:42% 58% 50% 50%;rotate:0deg}50%{border-radius:58% 42% 40% 60%;rotate:24deg}}
+.band .wrap{min-height:280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:48px}
+.band-word{position:absolute;right:max(16px,calc((100vw - 1240px)/2 + 16px));top:20px;font-family:var(--f-en);font-weight:800;font-size:clamp(48px,9vw,120px);letter-spacing:-.04em;white-space:nowrap;line-height:1;z-index:1}
 .info{position:relative;z-index:3;display:grid;grid-template-columns:auto auto;gap:32px;font-size:12px}
 .info h5{font-family:var(--f-en);font-size:11px;font-weight:800;margin:0 0 10px;letter-spacing:.06em}
 .info ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;color:#555}
@@ -595,7 +591,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
   .frow{grid-template-columns:minmax(0,1fr);gap:8px}
   .tel-row{grid-template-columns:90px 10px minmax(0,1fr) 10px minmax(0,1fr)}
   .sol-panel,.band .wrap,.two,.hist{grid-template-columns:minmax(0,1fr)}
-  .band .wrap{padding-top:200px}
+  .band .wrap{padding-top:110px}
   .steps{grid-template-columns:minmax(0,1fr)}
   .st{min-height:0}
   .st::after{display:none}
@@ -624,6 +620,102 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv-wait{opacity:1;transform:none}
   .hero-txt>*{opacity:1}
+}
+
+/* ===== 회사소개서 2027 반영 ===== */
+.thumb.logo .art{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.thumb.logo .ph{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:62%;max-height:44%;object-fit:contain}
+.thumb.shot .ph,.bcard .circ .ph{object-position:top left}
+.thumb.dev .ph{max-width:84%;max-height:62%}
+.thumb .art.txt{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.thumb .art.txt small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.thumb .art.txt b{font-family:var(--f-en);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1}
+.thumb .art.txt i{display:block;width:28px;height:3px;border-radius:2px;background:var(--grad)}
+.mock{aspect-ratio:16/10;background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--line),30px 30px 0 var(--gray)}
+.mock .ph{inset:4%;width:92%;height:92%;object-fit:contain}
+.clients div img{max-width:80%;max-height:60%;object-fit:contain}
+.hero .desc,.lead,.sub-top .small,.sol-panel h2,.chk li,.wcard p,.wcard strong,.tl span,.scard p,.bcard p,.work h3,.f-cta h2,.two .body{word-break:keep-all}
+.wcard.cert img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff;border:1px solid var(--line);margin-bottom:6px}
+.view-visual.fit .art{animation:none;background:#f6f7fb}
+.view-visual.fit .ph{object-fit:contain;inset:5%;width:90%;height:90%}
+.arch{margin-top:72px}
+.arch h3{font-size:clamp(20px,2.2vw,28px);font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.arch p{font-size:13.5px;color:#555;margin-top:10px;max-width:60ch;word-break:keep-all}
+.arch img{display:block;width:100%;margin-top:28px;border:1px solid var(--line)}
+.tl.ov li{grid-template-columns:110px minmax(0,1fr)}
+.tl.ov b{font-family:inherit;font-weight:700}
+.tl li small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.tl li strong{font-weight:700}
+@media (min-width:721px){
+  .org .row.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .who.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* ===== 홈: 회사소개서 흐름(회사 한눈에 · 사업 영역 · 라인업 · 핵심 역량) ===== */
+.h-sec{padding-block:96px}
+.h-gray{background:var(--gray)}
+.h-dark{background:var(--dark);color:#fff}
+.h-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+.h-head h2{font-family:var(--f-en);font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.02em}
+.h-head h2 b{font-weight:800}
+.h-head p{font-size:14px;color:var(--muted);margin-top:10px;word-break:keep-all}
+.h-dark .h-head p{color:#9a9a9a}
+.h-link{font-family:var(--f-en);font-size:12px;font-weight:800;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-bottom:1.5px solid currentColor;padding-bottom:4px}
+.h-link .lucide{width:14px;height:14px}
+.h-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.h-intro h2{font-size:clamp(24px,2.8vw,36px);font-weight:900;line-height:1.35;word-break:keep-all;margin-top:18px}
+.h-intro p{color:#555;margin-top:20px;max-width:52ch;word-break:keep-all}
+.h-intro .more .lucide{width:14px;height:14px}
+.h-intro .more:hover{background:var(--fg);color:#fff}
+.h-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.h-stats div{background:#fff;padding:30px 28px}
+.h-stats b{display:block;font-family:var(--f-en);font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-stats b small{font-family:var(--f-ko);font-size:.4em;font-weight:800;margin-left:4px;letter-spacing:0}
+.h-stats span{display:block;margin-top:12px;font-size:13px;color:#555}
+.h-area,.h-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.acard{background:#fff;padding:30px 26px 26px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.acard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.acard .ic{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
+.acard b{font-family:var(--f-en);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-top:22px}
+.acard strong{font-size:18px;font-weight:800;margin-top:4px}
+.acard p{font-size:13px;color:#555;margin-top:12px;word-break:keep-all;flex:1}
+.acard em{font-style:normal;font-family:var(--f-en);font-size:12px;font-weight:700;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.lcard{background:#fff;color:var(--fg);display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.lcard:hover{transform:translateY(-6px)}
+.lcard .shot{display:block;aspect-ratio:16/10;background:#f5f6f8;overflow:hidden;border-bottom:1px solid var(--line)}
+.lcard .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.lcard .tx{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.lcard .ver{font-family:var(--f-en);font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.lcard h3{font-family:var(--f-en);font-size:20px;font-weight:800;margin-top:6px}
+.lcard .tag{font-size:13px;color:#555;margin-top:2px}
+.lcard ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:#555;display:grid;gap:6px;word-break:keep-all}
+.h-arch{margin-top:14px;background:#fff;color:var(--fg);padding:32px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:36px;align-items:center}
+.h-arch h3{font-size:20px;font-weight:900;line-height:1.4;word-break:keep-all;margin-top:10px}
+.h-arch p{font-size:13px;color:#555;margin-top:12px;word-break:keep-all}
+.h-arch img{display:block;width:100%}
+.h-str{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--fg)}
+.h-str div{padding-top:26px}
+.h-str i{font-style:normal;font-family:var(--f-en);font-size:13px;font-weight:800;color:var(--accent)}
+.h-str strong{display:block;font-size:19px;font-weight:800;margin-top:12px;word-break:keep-all}
+.h-str p{font-size:13px;color:#555;margin-top:10px;word-break:keep-all}
+.h-logos{overflow:hidden;border-block:1px solid var(--line);margin-top:72px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.h-logos .track{display:flex;align-items:center;width:max-content;animation:hmarq 60s linear infinite}
+.h-logos:hover .track{animation-play-state:paused}
+.h-logos img{height:36px;width:auto;margin:26px 32px;flex:none}
+@keyframes hmarq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.h-logos{-webkit-mask-image:none;mask-image:none}.h-logos .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.h-logos .dup{display:none}}
+@media (max-width:1024px){
+  .h-intro{grid-template-columns:minmax(0,1fr);gap:40px}
+  .h-area,.h-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h-str{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .h-arch{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:720px){
+  .h-sec{padding-block:64px}
+  .h-head{flex-direction:column;align-items:flex-start;margin-bottom:30px}
+  .h-area,.h-line,.h-str{grid-template-columns:minmax(0,1fr)}
+  .h-stats div{padding:22px 18px}
+  .h-arch{padding:20px}
+  .h-logos img{height:28px;margin:20px 22px}
 }
 </style>
 </head>
@@ -670,10 +762,10 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     </div>
     <div class="hero-in">
       <div class="wrap hero-txt" id="heroTxt">
-        <div class="hero-badge"><span id="hB1">PRODUCT</span><span id="hB2">ONCAST</span></div>
-        <h1 id="hT">OnCast</h1>
-        <p class="sub" id="hS">강의 영상 자동녹화 장비</p>
-        <p class="desc" id="heroDesc">버튼 하나로 강사·자료·판서 화면을 동시에 녹화하고, 수업이 끝나면 학습 플랫폼에 바로 올립니다.</p>
+        <div class="hero-badge"><span id="hB1">BIGCAST 2027</span><span id="hB2">SR 3.0</span></div>
+        <h1 id="hT">BigCast-SR</h1>
+        <p class="sub" id="hS">AI 스마트 녹화</p>
+        <p class="desc" id="heroDesc">PC 화면과 카메라 3대를 동시에 녹화하고, 강의실 PC의 AI가 실시간 자막을 만듭니다.</p>
         <a href="#solution" class="more" id="hM">MORE VIEW <i data-lucide="external-link"></i></a>
       </div>
     </div>
@@ -688,19 +780,89 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     </div>
   </div>
 
-  <div class="sec wrap">
-    <h2 class="sec-title" data-rv>Bigtree <b>Works</b></h2>
-    <span class="note" data-rv>도입 사례 이미지·기관명은 시안용 샘플입니다</span>
-    <div class="works" id="homeWorks"></div>
-    <a href="#reference" class="plus-more" aria-label="도입 사례 더보기" data-rv><i data-lucide="plus"></i></a>
+  <div class="h-sec wrap">
+    <div class="h-intro">
+      <div data-rv>
+        <span class="eyebrow">ABOUT BIGTREESOFT</span>
+        <h2>교육 분야 15년 이상 경력의 기술진이 만든 교육 IT 전문 기업</h2>
+        <p>㈜유파콤의 이러닝·멀티미디어 방송 기술진이 독립해 2017년 설립했습니다. 녹화 장비와 소프트웨어, 강의 영상 플랫폼, 학습관리시스템을 직접 개발하고 구축·유지보수까지 맡습니다.</p>
+        <a href="#about" class="more">ABOUT US <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="h-stats" data-rv>
+        <div><b>2017</b><span>설립 · 기업부설연구소 인정</span></div>
+        <div><b>15<small>년+</small></b><span>교육 분야 기술진 경력</span></div>
+        <div><b>4<small>개</small></b><span>사업 영역</span></div>
+        <div><b>4<small>종</small></b><span>BigCast 2027 솔루션</span></div>
+      </div>
+    </div>
   </div>
 
-  <div class="story-bg">
-    <div class="sec wrap">
-      <h2 class="sec-title" data-rv>Bigtree <b>Story</b></h2>
-      <div class="stories" id="homeStory"></div>
-      <a href="#story" class="more-link" data-rv>More story</a>
+  <div class="h-gray">
+    <div class="h-sec wrap">
+      <div class="h-head" data-rv>
+        <div><h2>Business <b>Area</b></h2><p>강의실, 실습실, 캠퍼스 운영까지 네 가지 영역</p></div>
+      </div>
+      <div class="h-area">
+        <a href="#solution" class="acard" data-rv><span class="ic"><i data-lucide="monitor-play"></i></span><b>01 · LECTURE VIDEO</b><strong>강의 영상</strong><p>강의실 녹화, 생방송, VOD, AI 자막까지 강의 영상 운영 전 과정</p><em>BigCast-SR · BigCast-SC · OnCast</em></a>
+        <a href="#solution" class="acard" data-rv><span class="ic"><i data-lucide="stethoscope"></i></span><b>02 · SIMULATION</b><strong>시뮬레이션 실습 교육</strong><p>의료 · 간호 실습을 다채널로 녹화하고 AI와 함께 평가 · 디브리핑</p><em>BigCast-BDF</em></a>
+        <a href="#solution" class="acard" data-rv><span class="ic"><i data-lucide="power"></i></span><b>03 · CAMPUS</b><strong>캠퍼스 운영</strong><p>강의실 전원과 녹화 장비를 원격으로 관리하고 자동화</p><em>BigCast-CTL · OnCast-SM</em></a>
+        <a href="#solution" class="acard" data-rv><span class="ic"><i data-lucide="layout-dashboard"></i></span><b>04 · PLATFORM</b><strong>교육 플랫폼</strong><p>학습관리시스템, 거꾸로교실, 프로젝트 수업 플랫폼 구축</p><em>LMS · 플립러닝 · 프로젝트 기반</em></a>
+      </div>
     </div>
+  </div>
+
+  <div class="h-dark">
+    <div class="h-sec wrap">
+      <div class="h-head" data-rv>
+        <div><h2>BigCast <b>2027</b></h2><p>녹화 · 영상 · 실습 · 운영에 AI를 더한 네 가지 솔루션이 하나의 흐름으로 이어집니다</p></div>
+        <a href="#solution" class="h-link">SOLUTION <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="h-line">
+        <a href="#solution" class="lcard" data-rv><span class="shot"><img src="img/line-sr.webp" alt="BigCast-SR 녹화 화면" loading="lazy"></span><span class="tx"><span class="ver">VER 3.0</span><h3>BigCast-SR</h3><span class="tag">AI 스마트 녹화</span><ul><li>PC 화면 + 카메라 3대 동시 녹화</li><li>온디바이스 AI 실시간 자막</li><li>SC · BDF 원격 녹화 · 업로드</li></ul></span></a>
+        <a href="#solution" class="lcard" data-rv><span class="shot"><img src="img/line-sc.webp" alt="BigCast-SC VOD 플레이어" loading="lazy"></span><span class="tx"><span class="ver">VER 2.0</span><h3>BigCast-SC</h3><span class="tag">강의 영상 플랫폼</span><ul><li>원격 녹화 콘솔 · 예약 녹화</li><li>저지연 생방송 · 실시간 채팅</li><li>AI 자막 · 요약 · 목차 VOD</li></ul></span></a>
+        <a href="#solution" class="lcard" data-rv><span class="shot"><img src="img/line-bdf.webp" alt="BigCast-BDF 영상 플레이어" loading="lazy"></span><span class="tx"><span class="ver">VER 3.0</span><h3>BigCast-BDF</h3><span class="tag">AI 디브리핑</span><ul><li>4채널 녹화 · 체크리스트 평가</li><li>STT 대화록 · AI 리포트 초안</li><li>자기평가 · 장면 토론 · 성찰일지</li></ul></span></a>
+        <a href="#solution" class="lcard" data-rv><span class="shot"><img src="img/line-ctl.webp" alt="BigCast-CTL 전원 제어 화면" loading="lazy"></span><span class="tx"><span class="ver">VER 1.0</span><h3>BigCast-CTL</h3><span class="tag">원격 전원 제어</span><ul><li>강의실 전원 상태 한눈에</li><li>일괄 제어 · 요일별 자동 차단</li><li>제어 이력 · 학내망 직접 제어</li></ul></span></a>
+      </div>
+      <div class="h-arch" data-rv>
+        <div>
+          <span class="eyebrow">통합 구성도</span>
+          <h3>강의실 · 실습실 · 서버가 학내에서 연결됩니다</h3>
+          <p>SR이 녹화한 영상을 SC와 BDF가 서비스하고, CTL이 강의실 운영을 맡습니다. 영상 · 음성 · 자막은 기관 밖으로 나가지 않습니다.</p>
+        </div>
+        <img src="img/bc-arch.webp" alt="BigCast 2027 통합 구성도: 강의실·실습실·강의실 전원이 학내 서버의 BigCast-SC, BDF, CTL, 공용 AI 엔진과 연결됨" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="h-sec wrap">
+    <div class="h-head" data-rv>
+      <div><h2>Core <b>Strength</b></h2><p>장비부터 AI까지, 직접 만들고 직접 지원합니다</p></div>
+    </div>
+    <div class="h-str">
+      <div data-rv><i>01</i><strong>원천 기술 직접 보유</strong><p>OBS Studio 기반 녹화 엔진, 영상 플랫폼, 디브리핑 솔루션을 자체 개발해 기관 요구에 바로 대응합니다.</p></div>
+      <div data-rv><i>02</i><strong>학내에서 처리하는 AI</strong><p>실시간 자막 · 음성 인식 · 강의 요약 · 대화록을 학내 서버에서 처리해 영상 · 음성이 밖으로 나가지 않습니다.</p></div>
+      <div data-rv><i>03</i><strong>장비부터 플랫폼까지</strong><p>녹화 장비, 녹화 소프트웨어, 영상 CMS, LMS를 한 회사에서 공급해 연동 부담이 없습니다.</p></div>
+      <div data-rv><i>04</i><strong>구축 · 유지보수 전담</strong><p>대학 · 공공기관 · 기업 구축 경험과 유지보수 전담 조직으로 도입 뒤에도 안정적으로 운영합니다.</p></div>
+    </div>
+    <div class="h-logos" data-rv aria-label="주요 고객사"><div class="track" id="homeLogos"></div></div>
+  </div>
+
+  <div class="h-gray">
+    <div class="h-sec wrap">
+      <div class="h-head" data-rv>
+        <div><h2>Bigtree <b>Works</b></h2><p>대학 · 공공기관 · 기업과 함께한 주요 수행 실적</p></div>
+        <a href="#reference" class="h-link">MORE WORKS <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="works" id="homeWorks"></div>
+    </div>
+  </div>
+
+  <div class="h-sec wrap">
+    <div class="h-head" data-rv>
+      <div><h2>Bigtree <b>Story</b></h2><p>BigCast 2027과 함께하는 새 소식</p></div>
+      <a href="#story" class="h-link">MORE STORY <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="stories" id="homeStory"></div>
   </div>
 </section>
 
@@ -711,11 +873,11 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <div class="wrap">
       <h1 data-rv class="rv-left">Our Works</h1>
       <div class="sub-row">
-        <p class="lead" data-rv>빅트리는 교실의 변화를<br>현장과 함께 설계합니다.</p>
+        <p class="lead" data-rv>대학 · 공공기관 · 기업과<br>함께한 기록입니다.</p>
         <div class="search" data-rv>
           <label><input id="refQ" type="search" placeholder="기관 유형이나 키워드를 입력하면 사례를 찾아드립니다."><i data-lucide="search"></i></label>
           <div class="kw">키워드예시 :
-            <button data-kw="대학">대학</button><button data-kw="거꾸로">거꾸로교실</button><button data-kw="녹화">녹화</button><button data-kw="연수">연수</button><button data-kw="MOOC">MOOC</button><button data-kw="송출">송출</button>
+            <button data-kw="대학">대학</button><button data-kw="거꾸로">거꾸로교실</button><button data-kw="녹화">녹화</button><button data-kw="CMS">CMS</button><button data-kw="LMS">LMS</button><button data-kw="유지보수">유지보수</button>
           </div>
         </div>
       </div>
@@ -723,7 +885,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
   </div>
   <div class="wrap" style="padding-bottom:100px">
     <div class="pills" id="refTabs" data-rv>
-      <button class="on" data-f="all">전체</button><button data-f="univ">대학</button><button data-f="school">초·중등</button><button data-f="corp">기업·연수원</button><button data-f="public">공공·단체</button><button data-f="hw">장비구축</button><button data-f="sw">플랫폼</button>
+      <button class="on" data-f="all">전체</button><button data-f="univ">대학</button><button data-f="school">초·중등</button><button data-f="corp">기업</button><button data-f="public">공공·단체</button><button data-f="hw">장비구축</button><button data-f="sw">플랫폼</button>
     </div>
     <div class="works" id="refWorks" style="margin-top:56px"></div>
     <p id="refEmpty" hidden style="text-align:center;color:var(--muted);padding:60px 0">찾는 사례가 없습니다. 다른 키워드로 검색해 보세요.</p>
@@ -736,7 +898,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <span class="wm" aria-hidden="true">SUPPORT</span>
     <div class="wrap">
       <h1 data-rv class="rv-left">Your Consulting</h1>
-      <p class="lead" data-rv style="margin-top:28px">교실의 고민을 들려주세요.<br>맞춤 구축안으로 답하겠습니다.</p>
+      <p class="lead" data-rv style="margin-top:28px">강의실과 실습실의 고민을 들려주세요.<br>맞춤 구축안으로 답하겠습니다.</p>
       <div class="pills inline" id="conTabs" data-rv style="margin-top:44px">
         <button class="on" data-p="form">온라인상담신청</button><button data-p="flow">도입 절차</button>
       </div>
@@ -747,7 +909,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
       <p class="req"><em>*</em> 표시는 필수 입력 항목입니다.</p>
       <div class="form">
         <div class="frow"><span>도입분야</span><div class="checks">
-          <label><input type="checkbox" id="c1">강의녹화장비 OnCast</label><label><input type="checkbox" id="c2">플립러닝 플랫폼</label><label><input type="checkbox" id="c3">모둠 프로젝트 수업</label><label><input type="checkbox" id="c4">OCW·MOOC 구축</label><label><input type="checkbox" id="c5">유지보수</label><label><input type="checkbox" id="c6">기타</label>
+          <label><input type="checkbox" id="c1">강의 녹화·영상 (BigCast-SR·SC, OnCast)</label><label><input type="checkbox" id="c2">실습 디브리핑 (BigCast-BDF)</label><label><input type="checkbox" id="c3">원격 전원 제어 (BigCast-CTL)</label><label><input type="checkbox" id="c4">모둠 수업 (BigCast-HB·SB)</label><label><input type="checkbox" id="c7">교육 플랫폼 (LMS·플립러닝)</label><label><input type="checkbox" id="c5">유지보수</label><label><input type="checkbox" id="c6">기타</label>
         </div></div>
         <div class="frow"><label for="f-org"><span>기관(학교)명</span></label><input class="in" id="f-org" placeholder="예) 빅트리대학교 교수학습지원센터"></div>
         <div class="frow"><label for="f-name"><span>담당자명 <em>*</em></span></label><input class="in" id="f-name" placeholder="성함을 입력해주세요." required></div>
@@ -764,7 +926,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
         <div class="frow"><label for="f-when"><span>희망 구축 시기</span></label><select class="in" id="f-when" style="max-width:260px"><option>선택해주세요</option><option>1개월 이내</option><option>방학 기간</option><option>다음 학기 전</option><option>미정</option></select></div>
         <div class="frow"><label for="f-file"><span>파일첨부</span></label><div class="in file-box"><input class="file-native" id="f-file" type="file"><label for="f-file" class="file-btn"><i data-lucide="paperclip"></i>파일 선택</label><span class="file-name" id="fileName">선택된 파일 없음</span><button type="button" class="file-clear" id="fileClear" hidden aria-label="첨부 파일 삭제"><i data-lucide="x"></i></button></div></div>
         <div class="frow"><span>방문상담</span><label class="checks"><input type="checkbox" id="f-visit">방문 상담과 강의실 현장 진단을 원하시면 체크해주세요</label></div>
-        <div class="frow"><label for="f-msg"><span>문의사항</span></label><textarea class="in" id="f-msg" placeholder="현재 수업 방식, 보유 장비, 원하는 수업 형태를 적어주시면 더 정확한 안내가 가능합니다."></textarea></div>
+        <div class="frow"><label for="f-msg"><span>문의사항</span></label><textarea class="in" id="f-msg" placeholder="현재 강의실·실습실 환경, 보유 녹화 장비, 원하는 운영 방식을 적어주시면 더 정확한 안내가 가능합니다."></textarea></div>
       </div>
       <div class="policy">
         <h4>개인정보처리방침</h4>
@@ -775,11 +937,11 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     </form>
     <div data-panel="flow" hidden>
       <div class="steps">
-        <div class="st" data-rv><span class="ic"><i data-lucide="message-circle-more"></i></span><span class="n">STEP 01</span><h4>상담 접수</h4><p>온라인·전화로 수업 환경과 목표를 듣습니다.</p><span class="bg-n" aria-hidden="true">01</span></div>
-        <div class="st" data-rv><span class="ic"><i data-lucide="scan-search"></i></span><span class="n">STEP 02</span><h4>현장 진단</h4><p>강의실 구조, 조명, 네트워크를 직접 확인합니다.</p><span class="bg-n" aria-hidden="true">02</span></div>
-        <div class="st" data-rv><span class="ic"><i data-lucide="file-text"></i></span><span class="n">STEP 03</span><h4>구축안 제안</h4><p>장비 배치도와 플랫폼 구성, 견적을 드립니다.</p><span class="bg-n" aria-hidden="true">03</span></div>
-        <div class="st" data-rv><span class="ic"><i data-lucide="cable"></i></span><span class="n">STEP 04</span><h4>설치·연동</h4><p>OnCast 설치와 LMS·OCW 연동을 진행합니다.</p><span class="bg-n" aria-hidden="true">04</span></div>
-        <div class="st" data-rv><span class="ic"><i data-lucide="graduation-cap"></i></span><span class="n">STEP 05</span><h4>교육·운영</h4><p>교수자 사용 교육 후 유지보수로 이어갑니다.</p><span class="bg-n" aria-hidden="true">05</span></div>
+        <div class="st" data-rv><span class="ic"><i data-lucide="message-circle-more"></i></span><span class="n">STEP 01</span><h4>상담 접수</h4><p>온라인·전화로 강의실·실습실 환경과 목표를 듣습니다.</p><span class="bg-n" aria-hidden="true">01</span></div>
+        <div class="st" data-rv><span class="ic"><i data-lucide="scan-search"></i></span><span class="n">STEP 02</span><h4>현장 진단</h4><p>강의실 구조, 기존 녹화 장비, 학내 네트워크를 확인합니다.</p><span class="bg-n" aria-hidden="true">02</span></div>
+        <div class="st" data-rv><span class="ic"><i data-lucide="file-text"></i></span><span class="n">STEP 03</span><h4>구축안 제안</h4><p>장비 구성과 학내 서버·플랫폼 구성, 견적을 드립니다.</p><span class="bg-n" aria-hidden="true">03</span></div>
+        <div class="st" data-rv><span class="ic"><i data-lucide="cable"></i></span><span class="n">STEP 04</span><h4>설치·연동</h4><p>녹화 장비와 서버를 설치하고 기존 시스템과 연동합니다.</p><span class="bg-n" aria-hidden="true">04</span></div>
+        <div class="st" data-rv><span class="ic"><i data-lucide="graduation-cap"></i></span><span class="n">STEP 05</span><h4>교육·운영</h4><p>사용 교육 뒤에는 전담 조직이 유지보수합니다.</p><span class="bg-n" aria-hidden="true">05</span></div>
       </div>
     </div>
   </div>
@@ -791,17 +953,17 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <span class="wm" aria-hidden="true">COMMUNITY</span>
     <div class="wrap">
       <h1 data-rv class="rv-left">Our Story</h1>
-      <p class="lead" data-rv style="margin-top:28px">빅트리는 교실의 내일을<br>꾸준히 기록합니다.</p>
+      <p class="lead" data-rv style="margin-top:28px">BigCast 2027과 함께하는<br>빅트리의 새 소식입니다.</p>
       <div class="board-head" data-rv>
-        <div class="pills inline" id="stTabs"><button class="on" data-f="all">Story Photo</button><button data-f="Notice">Company Notice</button></div>
+        <div class="pills inline" id="stTabs"><button class="on" data-f="all">All Story</button><button data-f="Product">Product</button><button data-f="Notice">Company Notice</button></div>
         <label class="bsearch"><select id="stSel" aria-label="검색 기준"><option>제목</option><option>내용</option></select><input id="stQ" type="search" aria-label="검색어"><i data-lucide="search"></i></label>
       </div>
     </div>
   </div>
   <div class="wrap" style="padding-bottom:110px">
-    <p style="font-size:12px;color:var(--muted)">게시물은 시안용 샘플입니다.</p>
+    <p style="font-size:12px;color:var(--muted)">내용은 회사소개서 2027 기준이며, 게시 날짜와 조회수는 시안용 예시입니다.</p>
     <div class="bcards" id="stCards"></div>
-    <div class="paging" data-rv><button class="on">1</button><button>2</button><button>3</button><button aria-label="다음 페이지"><i data-lucide="chevron-right" style="width:14px;height:14px"></i></button></div>
+    <div class="paging" data-rv><button class="on">1</button></div>
   </div>
 </section>
 
@@ -838,37 +1000,41 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <span class="wm" aria-hidden="true">BUSINESS</span>
     <div class="wrap">
       <h1 data-rv class="rv-left">Solution</h1>
-      <p class="lead" data-rv style="margin-top:28px;font-size:clamp(20px,2.2vw,28px)">녹화 장비부터 플립러닝 플랫폼, 구축·유지보수까지<br>미래 교실의 전 과정을 한 팀이 책임집니다.</p>
-      <p class="small" data-rv>4차 산업혁명 시대의 수업은 더 능동적이고 창의적인 형태로 바뀌고 있습니다. 빅트리소프트는 OCW·MOOC 같은 교육 흐름에 맞춰 기술을 쌓아 왔고, 거꾸로교실과 모둠형 프로젝트 수업을 위한 플랫폼을 제공합니다.</p>
+      <p class="lead" data-rv style="margin-top:28px;font-size:clamp(20px,2.2vw,28px)">강의실에서 실습실, 캠퍼스 운영까지<br>교육 현장의 영상과 AI, 운영을 잇습니다.</p>
+      <p class="small" data-rv>녹화 장비와 녹화 소프트웨어, 강의 영상 플랫폼, 학습관리시스템을 직접 개발하고 구축·유지보수까지 맡습니다. 2027년에는 녹화 · 영상 · 실습 · 운영에 AI를 더한 새 라인업, BigCast 2027을 선보입니다.</p>
     </div>
   </div>
   <div class="band">
     <span class="band-word" data-rv>EDU Expert</span>
-    <span class="orb" aria-hidden="true"><img src="img/orb.jpg" alt=""></span>
     <div class="wrap">
       <div class="info" data-rv>
-        <div><h5>WORK AREA</h5><ul><li>강의녹화장비</li><li>교육방송 시스템</li><li>학습 플랫폼</li><li>기술지원</li></ul></div>
-        <div><h5>SERVICE</h5><ul><li>스마트강의실 설계</li><li>LMS·OCW 연동</li><li>교수자 사용 교육</li><li>정기 점검·유지보수</li></ul></div>
+        <div><h5>WORK AREA</h5><ul><li>강의 영상</li><li>시뮬레이션 실습 교육</li><li>캠퍼스 운영</li><li>교육 플랫폼</li></ul></div>
+        <div><h5>STRENGTH</h5><ul><li>원천 기술 직접 보유</li><li>학내에서 처리하는 AI</li><li>장비부터 플랫폼까지</li><li>구축·유지보수 전담</li></ul></div>
       </div>
     </div>
   </div>
   <div class="wrap" style="padding-block:60px 110px">
     <div class="pills" id="solTabs" data-rv>
-      <button class="on" data-i="0">OnCast</button><button data-i="1">플립러닝</button><button data-i="2">모둠수업</button><button data-i="3">OCW·MOOC</button><button data-i="4">구축·유지보수</button>
+      <button class="on" data-i="0">BigCast-SR</button><button data-i="1">BigCast-SC</button><button data-i="2">BigCast-BDF</button><button data-i="3">BigCast-CTL</button><button data-i="4">OnCast</button><button data-i="5">모둠 수업</button><button data-i="6">교육 플랫폼</button>
     </div>
     <div class="sol-panel">
       <div id="solTxt">
-        <span class="eyebrow" id="solE">PRODUCT</span>
-        <h2 id="solH">강의실을 자동 스튜디오로 바꾸는 녹화 장비를 공급합니다.</h2>
+        <span class="eyebrow" id="solE">BIGCAST 2027</span>
+        <h2 id="solH">PC 화면과 카메라 3대를 한 번에 녹화하고, AI 자막까지 만듭니다.</h2>
         <ul class="chk" id="solL"></ul>
         <div class="chips" id="solC"></div>
       </div>
       <div class="mock rv-zoom" data-rv id="solPic">
-        <img class="ph on" src="img/sol-1.jpg" alt="">
-        <span class="rec"><i></i>REC 00:32:14</span>
-        <span class="bar"></span>
+        <img class="ph on" src="img/bc-sr.webp" alt="BigCast-SR 녹화 화면">
       </div>
     </div>
+    <div class="arch" data-rv>
+      <span class="eyebrow">BIGCAST 2027 · 통합 구성도</span>
+      <h3>강의실 · 실습실 · 서버가 학내에서 연결됩니다</h3>
+      <p>녹화기는 HTTPS 443 연결 하나로 학내 서버에 접속하고, 영상 · 음성 · 자막은 기관 밖으로 나가지 않습니다.</p>
+      <img src="img/bc-arch.webp" alt="BigCast 2027 통합 구성도: 강의실·실습실·강의실 전원이 학내 서버의 BigCast-SC, BDF, CTL, 공용 AI 엔진과 연결되고 학생·교수자·운영자가 웹 브라우저로 접속" loading="lazy">
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:56px">화면은 회사소개서 2027에 실린 개발 화면이며, 카메라 영상은 예시 실루엣입니다.</p>
   </div>
 </section>
 
@@ -878,16 +1044,16 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <span class="wm" aria-hidden="true">PEOPLE</span>
     <div class="wrap">
       <h1 data-rv class="rv-left">Recruit</h1>
-      <p class="lead" data-rv style="margin-top:28px">교실을 바꾸는 기술에 공감하는 당신과<br>함께 자라고 싶습니다.</p>
+      <p class="lead" data-rv style="margin-top:28px">교육 현장을 바꾸는 기술에 공감하는 당신과<br>함께 자라고 싶습니다.</p>
       <p class="small" data-rv>빅트리소프트는 하드웨어와 소프트웨어, 교육 현장을 함께 이해하는 사람을 찾습니다. 작은 팀이라 한 사람의 아이디어가 바로 제품이 됩니다.</p>
     </div>
   </div>
   <div class="wrap">
-    <div class="career rv-zoom" data-rv><span class="scene"><img class="photo" src="img/career.jpg" alt="노트북으로 함께 회의하는 빅트리 팀"><span class="tint"></span><span class="shade"></span><span class="glow"></span></span><span class="big">Career</span><p class="cap">Grow with<br>Future Classrooms</p></div>
+    <div class="career rv-zoom" data-rv><span class="scene"><img class="photo" src="img/career.webp" alt="녹화 장비와 노트북을 놓고 회의하는 개발팀"><span class="tint"></span><span class="shade"></span><span class="glow"></span></span><span class="big">Career</span><p class="cap">Grow with<br>Future Classrooms</p></div>
     <div class="two">
       <h2 data-rv>Join Us</h2>
       <div class="body" data-rv>
-        <p>빅트리소프트는 교육 패러다임의 변화를 이해하고, 그 변화에 적극적이고 창의적으로 참여하는 팀입니다. 기술만 구현하는 데서 멈추지 않고 수업이 어떻게 달라져야 하는지 함께 고민합니다.</p>
+        <p>빅트리소프트는 녹화 엔진과 영상 플랫폼, 디브리핑 솔루션, AI 처리까지 원천 기술을 직접 만드는 팀입니다. 만드는 데서 멈추지 않고 구축과 유지보수까지 함께 맡습니다.</p>
         <p class="sub-h">우리가 원하는 사람</p>
         <div class="venn-wrap" data-rv>
           <p class="vd vd-l">교실의 고민을 먼저 듣고,<br>현장에서 답을 찾는 사람</p>
@@ -901,9 +1067,9 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
       <h2 data-rv>모집분야</h2>
       <div class="roles">
         <a href="#consulting" class="role" data-rv><div><b>교육 솔루션 기획 및 제안</b><small>현장 분석 + 제안서 + 프로젝트 관리</small></div><span class="en">Planner</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
-        <a href="#consulting" class="role" data-rv><div><b>학습 플랫폼 웹·앱 개발</b><small>플립러닝·모둠 수업 서비스 개발</small></div><span class="en">Developer</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
-        <a href="#consulting" class="role" data-rv><div><b>녹화·송출 장비 엔지니어</b><small>OnCast 설치, 영상·음향 세팅</small></div><span class="en">Engineer</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
-        <a href="#consulting" class="role" data-rv><div><b>고객 기술지원</b><small>사용 교육, 원격지원, 정기 점검</small></div><span class="en">Support</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
+        <a href="#consulting" class="role" data-rv><div><b>제품 · AI 개발</b><small>영상 플랫폼·디브리핑·AI 기능 개발</small></div><span class="en">Developer</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
+        <a href="#consulting" class="role" data-rv><div><b>구축 엔지니어</b><small>녹화 장비·학내 서버 설치와 연동</small></div><span class="en">Engineer</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
+        <a href="#consulting" class="role" data-rv><div><b>유지보수 · 기술지원</b><small>사용 교육, 원격지원, 유지보수</small></div><span class="en">Support</span><span class="go"><i data-lucide="chevron-right"></i></span></a>
       </div>
     </div>
   </div>
@@ -919,7 +1085,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
           <div class="ben"><h4>보험·제도</h4><ul><li>4대보험</li><li>퇴직금</li><li>연차·경조휴가</li></ul></div>
           <div class="ben"><h4>성장지원</h4><ul><li>에듀테크 박람회 참관</li><li>도서·교육비 지원</li><li>기술 세미나</li></ul></div>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px">※ 복리후생 항목은 시안용 예시입니다.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">※ 모집분야·근무조건·복리후생은 회사소개서에 없는 내용이라 시안용 예시로 두었습니다.</p>
       </div>
     </div>
   </div>
@@ -938,26 +1104,39 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     <div class="wrap">
       <h1 data-rv class="rv-left">About Us</h1>
       <p class="lead" data-rv style="margin-top:28px">빅트리는 큰 나무처럼<br>교실의 내일을 키워 갑니다.</p>
-      <p class="small" data-rv>미래 교육의 트렌드와 패러다임에 맞춘 솔루션을 제공합니다. 강의 영상 자동녹화 장비와 학습 플랫폼으로, 교수자는 가르치는 일에 집중하고 학생은 더 능동적으로 배우도록 돕습니다.</p>
+      <p class="small" data-rv>교육 분야 15년 이상 경력의 기술진이 만든 교육 IT 전문 기업입니다. ㈜유파콤의 이러닝·멀티미디어 방송 기술진이 독립해 2017년 설립했고, 녹화 장비와 소프트웨어, 강의 영상 플랫폼, 학습관리시스템을 직접 개발하고 구축·유지보수까지 맡습니다.</p>
     </div>
   </div>
-  <div class="co-band rv-zoom" data-rv><img class="co-photo" src="img/about-band.jpg" alt="안개 낀 교정에 선 큰 나무">
+  <div class="co-band rv-zoom" data-rv><img class="co-photo" src="img/about-band.webp" alt="안개 낀 캠퍼스의 큰 나무와 유리 강의동">
     <div class="blk"><img class="blk-logo" src="data:image/png;base64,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" alt="BigTreeSoft"></div>
     <span class="big">Bigtreesoft</span>
-    <p class="cap">We grow future classrooms with technology and care.</p>
+    <p class="cap">Video, AI and operations for every classroom.</p>
   </div>
   <div class="wrap">
     <div class="two">
       <h2 data-rv>WHO<br>WE ARE</h2>
       <div class="who" id="who"></div>
     </div>
+    <div class="two">
+      <h2 data-rv>OVERVIEW</h2>
+      <ul class="tl ov" data-rv>
+        <li><b>회사명</b><span>㈜ 빅트리소프트</span></li>
+        <li><b>대표이사</b><span>유호찬</span></li>
+        <li><b>설립일</b><span>2017년 5월 8일</span></li>
+        <li><b>사업 분야</b><span>이러닝 · 소프트웨어 개발, 교육 방송 장비 개발 및 공급</span></li>
+        <li><b>주소</b><span>서울특별시 금천구 디지털로 9길 99 스타밸리 803호</span></li>
+        <li><b>대표 전화</b><span>070-4213-4756</span></li>
+      </ul>
+    </div>
     <div class="hist">
       <h2 data-rv>HISTORY</h2>
       <ul class="tl">
-        <li data-rv><b>2017.05</b><span>빅트리소프트 설립 (서울 금천구 가산동)</span></li>
-        <li data-rv><b>—</b><span>강의 영상 자동녹화 장비 OnCast 공급</span></li>
-        <li data-rv><b>—</b><span>거꾸로교실·모둠형 프로젝트 수업 플랫폼 제공</span></li>
-        <li data-rv><b>—</b><span class="tbd">주요 연혁은 회사 자료를 받아 채워 넣을 자리입니다.</span></li>
+        <li data-rv><b>2017</b><span><strong>설립 · 연구소</strong><small>거꾸로교실 플랫폼 운영, 청와대 OnCast-SC 구축, OnCast-H2/H4 50대 납품</small></span></li>
+        <li data-rv><b>2018</b><span><strong>스트리밍 · 앱</strong><small>청와대 CMS 스트리밍, 예금보험공사 유지보수, 거꾸로교실 앱 개발</small></span></li>
+        <li data-rv><b>2019</b><span><strong>BigCast-BDF</strong><small>시뮬레이션 실습 디브리핑 솔루션 개발, 어린이집 관리시스템 중국 버전</small></span></li>
+        <li data-rv><b>2020–21</b><span><strong>대학 녹화 · CMS</strong><small>평택대 · 덕성여대 수업 녹화와 CMS, 경인여대 CMS, 요코가와 · 포스코케미칼 CMS</small></span></li>
+        <li data-rv><b>2022–24</b><span><strong>교육 플랫폼 개발</strong><small>한국기술교육대 STEP 2.0, 문화예술교육진흥원 교육나눔 플랫폼</small></span></li>
+        <li data-rv><b>2026</b><span><strong>BigCast 2027</strong><small>SR 3.0 · SC 2.0 · BDF 3.0 AI 업그레이드, 원격 전원 제어 CTL 1.0 출시</small></span></li>
       </ul>
       <span class="since" aria-hidden="true">Since 2017</span>
     </div>
@@ -965,12 +1144,16 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
       <h2 data-rv>TEAM</h2>
       <div class="org" data-rv>
         <div class="ceo">대표이사</div>
-        <div class="row"><div><b>Planning</b>솔루션 기획</div><div><b>Development</b>플랫폼 개발</div><div><b>Engineering</b>장비·설치</div><div><b>Support</b>영업·기술지원</div></div>
+        <div class="row cols3"><div><b>경영지원팀</b>경영 · 영업 지원</div><div><b>연구소</b>제품 · AI 개발</div><div><b>시스템지원팀</b>구축 · 유지보수 전담</div></div>
       </div>
     </div>
     <div class="two">
       <h2 data-rv>CLIENT</h2>
-      <div data-rv><div class="clients"><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div><div>CLIENT</div></div><p style="font-size:12px;color:var(--muted);margin-top:10px">고객사 로고가 들어갈 자리입니다.</p></div>
+      <div data-rv><div class="clients"><div><img src="img/logo-skku.webp" alt="성균관대학교" loading="lazy"></div><div><img src="img/logo-snu-nursing.webp" alt="서울대학교 간호대학" loading="lazy"></div><div><img src="img/logo-duksung.webp" alt="덕성여자대학교" loading="lazy"></div><div><img src="img/logo-ptu.webp" alt="평택대학교" loading="lazy"></div><div><img src="img/logo-kiwu.webp" alt="경인여자대학교" loading="lazy"></div><div><img src="img/logo-kbu.webp" alt="경복대학교" loading="lazy"></div><div><img src="img/logo-daejin.webp" alt="대진대학교" loading="lazy"></div><div><img src="img/logo-bluehouse.webp" alt="청와대" loading="lazy"></div><div><img src="img/logo-kdic.webp" alt="예금보험공사" loading="lazy"></div><div><img src="img/logo-lx.webp" alt="한국국토정보공사" loading="lazy"></div><div><img src="img/logo-hira.webp" alt="건강보험심사평가원" loading="lazy"></div><div><img src="img/logo-miryang.webp" alt="밀양시" loading="lazy"></div><div><img src="img/logo-posco-chemical.webp" alt="포스코케미칼" loading="lazy"></div><div><img src="img/logo-yokogawa.webp" alt="요코가와" loading="lazy"></div><div><img src="img/logo-cheongeum.webp" alt="청음복지관" loading="lazy"></div><div><img src="img/logo-paiwha.webp" alt="배화여자고등학교" loading="lazy"></div><div><img src="img/logo-yongmun.webp" alt="용문고등학교" loading="lazy"></div><div></div></div><p style="font-size:12px;color:var(--muted);margin-top:10px">대학 · 공공기관 · 기업 · 복지 기관에 녹화 장비와 영상 시스템, 디브리핑 솔루션을 구축했습니다.</p></div>
+    </div>
+    <div class="two">
+      <h2 data-rv>CERTIFICATION</h2>
+      <div class="who cols4" id="certs"></div>
     </div>
     <div class="two">
       <h2 data-rv>CI</h2>
@@ -979,7 +1162,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     </div>
     <div style="padding-block:60px 110px">
       <h2 data-rv style="font-family:var(--f-en);font-size:30px;font-weight:800">Contact</h2>
-      <p class="lead" data-rv style="font-size:clamp(20px,2.2vw,28px);font-weight:900;margin-top:20px;line-height:1.4">빅트리의 위치는 금천구 디지털로9길 99에 있어요.<br>가산동 스타밸리 803호입니다.</p>
+      <p class="lead" data-rv style="font-size:clamp(20px,2.2vw,28px);font-weight:900;margin-top:20px;line-height:1.4">빅트리소프트는 금천구 디지털로9길 99,<br>스타밸리 803호에 있습니다.</p>
       <div class="map" data-rv role="img" aria-label="빅트리소프트 약도: 서울시 금천구 디지털로9길 99 가산동 스타밸리 803호">
         <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -1026,12 +1209,12 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
 <footer>
   <div class="wrap">
     <div class="f-cta">
-      <h2 data-rv>빅트리와 함께 여러분의<br>미래 교실을 시작해보세요</h2>
+      <h2 data-rv>강의실에서 실습실, 캠퍼스 운영까지<br>꼭 맞는 솔루션으로 함께하겠습니다</h2>
       <a href="#consulting" data-rv>Consulting <i data-lucide="arrow-right"></i></a>
     </div>
     <div class="f-info">
-      <div class="logo"><img src="data:image/png;base64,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" alt="BigTreeSoft"><small>빅트리소프트</small></div>
-      <p>대표 : 유호찬<br>주소 : (08510) 서울시 금천구 디지털로9길 99, 803호 (가산동 스타밸리)<br>설립 : 2017.05.08<br>사업분야 : 소프트웨어 개발·공급, 교육방송장비 개발·공급</p>
+      <div class="logo"><img src="data:image/png;base64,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" alt="BigTreeSoft"><small>㈜ 빅트리소프트</small></div>
+      <p>대표 : 유호찬<br>주소 : (08510) 서울시 금천구 디지털로9길 99, 803호 (가산동 스타밸리)<br>설립 : 2017.05.08<br>사업분야 : 이러닝 · 소프트웨어 개발, 교육 방송 장비 개발 및 공급</p>
       <p>TEL : 070.4213.4756 / 010.2434.7586<br>E-Mail : yoo3ho3@bigtreesoft.co.kr<br>Web : www.bigtreesoft.co.kr<br><br>Copyright 2017 bigtreesoft all rights reserved</p>
       <div class="f-box">
         <div><b>도입상담</b><a href="#consulting">온라인 상담신청</a><a href="#about">회사소개서 다운로드</a></div>
@@ -1080,61 +1263,76 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
   var icons=function(){if(window.lucide)lucide.createIcons()};
 
   /* ---------- 데이터 (시안용 샘플) ---------- */
+  /* ---------- 데이터 (회사소개서 2027 기준) ---------- */
   var works=[
-    {t:'A대학교 원격강의실 OnCast 구축',m:'대학 · 강의녹화',c:'univ hw',th:'t-orange',ic:'video',lb:'A UNIV.'},
-    {t:'B고등학교 거꾸로교실 플랫폼 도입',m:'초·중등 · 플립러닝',c:'school sw',th:'t-white',ic:'repeat-2',lb:'B HIGH'},
-    {t:'C그룹 연수원 강의 아카이브',m:'기업 · 강의녹화',c:'corp hw',th:'t-dark',ic:'archive',lb:'C GROUP'},
-    {t:'D교육청 교사연수 송출 시스템',m:'공공 · 실시간 송출',c:'public hw',th:'t-sky',ic:'radio-tower',lb:'D 교육청'},
-    {t:'E대학교 OCW 공개강의 사이트',m:'대학 · OCW',c:'univ sw',th:'t-light',ic:'library-big',lb:'E UNIV.'},
-    {t:'F중학교 모둠 프로젝트 수업',m:'초·중등 · 모둠수업',c:'school sw',th:'t-mint',ic:'users-round',lb:'F MIDDLE'},
-    {t:'G평생교육원 MOOC 구축',m:'공공 · MOOC',c:'public sw',th:'t-night',ic:'globe',lb:'G 평생교육원'},
-    {t:'H의과대학 실습실 다중 카메라 녹화',m:'대학 · 강의녹화',c:'univ hw',th:'t-wine',ic:'stethoscope',lb:'H MED.'},
-    {t:'I공단 정책설명회 하이브리드 송출',m:'공공 · 실시간 송출',c:'public hw',th:'t-grid',ic:'mic-vocal',lb:'I 공단'},
-    {t:'J초등학교 디딤영상 제작실',m:'초·중등 · 강의녹화',c:'school hw',th:'t-sand',ic:'clapperboard',lb:'J ELEM.'},
-    {t:'K기업 사내교육 LMS 연동',m:'기업 · 플랫폼 연동',c:'corp sw',th:'t-white',ic:'workflow',lb:'K CORP.'},
-    {t:'L대학교 스마트강의실 유지보수',m:'대학 · 유지보수',c:'univ hw',th:'t-dark',ic:'wrench',lb:'L UNIV.'}
+    {t:'덕성여대 수업녹화 솔루션 및 콘텐츠관리시스템 구축',m:'대학 · 수업 녹화 · CMS · 2021',c:'univ hw sw',img:'img/logo-duksung.webp',kind:'logo',alt:'덕성여자대학교',k:'덕성여자대학교'},
+    {t:'거꾸로교실 차세대 수업 관리 시스템 마찌 구축',m:'초·중등 · 플립러닝 · 2020~2021',c:'school sw',img:'img/pf-mazi.webp',kind:'shot',k:'플립러닝 mazi'},
+    {t:'청와대 OnCast-SC 시스템 구축',m:'공공 · 영상 콘텐츠 관리 · 2017',c:'public sw',img:'img/logo-bluehouse.webp',kind:'logo',alt:'청와대',k:'CMS'},
+    {t:'BigCast-BDF 솔루션 개발',m:'의료·간호 교육 · 실습 디브리핑 · 2019',c:'univ sw',img:'img/line-bdf.webp',kind:'shot',k:'시뮬레이션 실습 녹화'},
+    {t:'평택대학교 수업녹화 솔루션 및 콘텐츠관리시스템 구축',m:'대학 · 수업 녹화 · CMS · 2020~2021',c:'univ hw sw',img:'img/logo-ptu.webp',kind:'logo',alt:'평택대학교'},
+    {t:'이우학교 모둠 녹화 카메라 및 모둠 교실 수업 시스템 개발 · 구축',m:'초·중등 · 모둠 수업 · 2017',c:'school hw sw',img:'img/bc-sb.webp',kind:'shot',k:'녹화'},
+    {t:'예금보험공사 OnCast-SC / OnCast-H4 유지보수',m:'공공 · 유지보수 · 2018',c:'public hw',img:'img/logo-kdic.webp',kind:'logo',alt:'예금보험공사',k:'녹화 CMS'},
+    {t:'미래교실네트워크 거꾸로교실 운영 및 유지보수',m:'단체 · 플립러닝 · 2017~2021',c:'public school sw',img:'img/pf-flipped.webp',kind:'shot',k:'플립러닝'},
+    {t:'성균관대학교 학습관리시스템 · OCW · 모바일 LMS 유지보수',m:'대학 · LMS · 2017~2019',c:'univ sw',img:'img/logo-skku.webp',kind:'logo',alt:'성균관대학교'},
+    {t:'한국기술교육대학교 STEP 2.0 교육플랫폼 개발',m:'대학 · 교육 플랫폼 · 2022~2023',c:'univ sw',lb:'STEP 2.0',og:'한국기술교육대학교'},
+    {t:'경인여대 콘텐츠관리시스템 개발',m:'대학 · CMS · 2021',c:'univ sw',img:'img/logo-kiwu.webp',kind:'logo',alt:'경인여자대학교',k:'경인여자대학교'},
+    {t:'포스코케미칼 CMS 구축',m:'기업 · CMS · 2020',c:'corp sw',img:'img/logo-posco-chemical.webp',kind:'logo',alt:'포스코케미칼'},
+    {t:'문화예술교육진흥원 교육나눔 플랫폼 개발',m:'공공 · 교육 플랫폼 · 2023~2024',c:'public sw',lb:'교육나눔',og:'문화예술교육진흥원'},
+    {t:'요코가와 전기 CMS 구축',m:'기업 · CMS · 2020',c:'corp sw',img:'img/logo-yokogawa.webp',kind:'logo',alt:'요코가와'},
+    {t:'강의녹화시스템 납품 (OnCast-H2/H4 50대)',m:'장비 납품 · 2017',c:'hw',img:'img/oncast-h.webp',kind:'logo dev',alt:'OnCast-H 녹화 장비',k:'녹화 장비'}
   ];
   var stories=[
-    {cat:'Event',t:'2026 에듀테크 박람회 참가',d:'OnCast 신규 버전과 플립러닝 플랫폼을 현장에서 시연했습니다. 찾아주신 선생님들께 감사드립니다.',dt:'2026/10/20',th:'t-orange',ic:'presentation'},
-    {cat:'Notice',t:'OnCast 신규 버전 출시 안내',d:'다중 카메라 합성 레이아웃과 자동 업로드 속도가 개선되었습니다.',dt:'2026/09/15',th:'t-dark',ic:'video'},
-    {cat:'Event',t:'거꾸로교실 교사 세미나',d:'디딤영상 제작부터 교실 활동 설계까지, 현장 선생님들과 노하우를 나눴습니다.',dt:'2026/08/22',th:'t-sky',ic:'users-round'},
-    {cat:'Notice',t:'모둠 수업 동료평가 기능 업데이트',d:'모둠별 과제 제출과 동료평가를 한 화면에서 관리할 수 있습니다.',dt:'2026/07/30',th:'t-mint',ic:'clipboard-check'},
-    {cat:'Event',t:'여름방학 스마트강의실 집중 구축',d:'방학 기간 동안 여러 학교의 강의실 구축을 마쳤습니다.',dt:'2026/07/02',th:'t-sand',ic:'hammer'},
-    {cat:'Notice',t:'정기 점검 및 원격지원 운영 안내',d:'학기 시작 전 장비 점검 일정과 원격지원 운영 시간을 안내드립니다.',dt:'2026/06/10',th:'t-light',ic:'calendar-check'},
-    {cat:'Event',t:'신규 입사자 환영',d:'플랫폼 개발팀에 새로운 동료가 합류했습니다.',dt:'2026/05/18',th:'t-wine',ic:'party-popper'},
-    {cat:'Notice',t:'개인정보처리방침 개정 안내',d:'상담 신청 시 수집 항목이 일부 변경되었습니다.',dt:'2026/04/01',th:'t-white',ic:'shield-check'},
-    {cat:'Event',t:'OCW 구축 고객사 워크숍',d:'공개강의 운영 사례를 공유하는 자리를 가졌습니다.',dt:'2026/03/14',th:'t-night',ic:'library-big'}
+    {cat:'Notice',t:'BigCast 2027 라인업을 소개합니다',d:'녹화 · 영상 · 실습 · 운영에 AI를 더한 네 가지 솔루션, SR 3.0 · SC 2.0 · BDF 3.0 · CTL 1.0을 선보입니다.',dt:'2026/12/22',th:'t-light',img:'img/bc-lineup.webp',tn:'img/st-lineup.webp'},
+    {cat:'Product',t:'BigCast-SR 3.0, AI 스마트 녹화',d:'PC 화면과 카메라 3대를 동시에 녹화하고, 강의실 PC에서 실시간 자막을 만듭니다.',dt:'2026/12/18',th:'t-light',img:'img/bc-sr.webp',tn:'img/line-sr.webp'},
+    {cat:'Product',t:'BigCast-SC 2.0, 강의 영상 플랫폼',d:'원격 녹화 콘솔과 예약 녹화, 저지연 생방송, 학습자 중심 VOD를 한 시스템에서 제공합니다.',dt:'2026/12/15',th:'t-light',img:'img/bc-sc.webp',tn:'img/line-sc.webp'},
+    {cat:'Product',t:'모든 강의에 AI 자막과 요약 · 목차',d:'생방송 실시간 자막에서 고품질 STT 자막까지 3단계로 이어지고, 강의 요약과 목차가 자동으로 붙습니다.',dt:'2026/12/11',th:'t-light',img:'img/bc-sc-ai.webp',tn:'img/st-ai.webp'},
+    {cat:'Product',t:'BigCast-BDF 3.0, AI 디브리핑',d:'미리보기 압축 영상과 AI 하이라이트, 화자 구분 대화록, 리포트 초안으로 디브리핑 부담을 줄였습니다.',dt:'2026/12/08',th:'t-light',img:'img/bc-bdf.webp',tn:'img/line-bdf.webp'},
+    {cat:'Product',t:'평가받는 학생에서, 스스로 돌아보는 학생으로',d:'자기평가 비교, 장면별 토론, 성찰일지 · 포트폴리오. BDF 3.0의 학습자 중심 디브리핑 기능입니다.',dt:'2026/12/04',th:'t-light',img:'img/bc-bdf-self.webp',tn:'img/st-bdf-self.webp'},
+    {cat:'Product',t:'BigCast-CTL 1.0, 원격 전원 제어 출시',d:'강의실 전원 상태를 한 화면에서 보고, 일괄 제어와 요일별 자동 차단으로 관리합니다.',dt:'2026/12/01',th:'t-light',img:'img/bc-ctl.webp',tn:'img/line-ctl.webp'},
+    {cat:'Notice',t:'영상과 음성은 학교 안에서만 처리합니다',d:'실시간 자막, 고품질 STT, 생성형 AI 요약을 학내 서버에서 실행해 기관 밖으로 내보내지 않습니다.',dt:'2026/11/27',th:'t-white',img:'img/bc-arch.webp',tn:'img/st-arch.webp'},
+    {cat:'Notice',t:'기존 장비 그대로, 단계적으로 도입하세요',d:'OnCast-H4 녹화 장비, BigCast-SR 녹화기, 기존 SC 페이지 · FTP 업로드 방식과 호환합니다.',dt:'2026/11/24',th:'t-light',img:'img/oncast-sc.webp',tn:'img/st-oncast.webp'}
   ];
   var ph=function(src,alt){return '<img class="ph" src="'+src+'" alt="'+(alt||'')+'" loading="lazy">'};
-  works.forEach(function(w,i){w.img='img/work-'+'abcdefghijkl'[i]+'.jpg'});
-  stories.forEach(function(s,i){s.img='img/story-'+(i+1)+'.jpg'});
   function workHTML(w){
-    return '<a href="#consulting" class="work" data-rv data-c="'+w.c+'" data-k="'+w.t+' '+w.m+'">'+
-      '<div class="thumb '+w.th+'"><span class="art">'+ph(w.img,w.t)+'</span><span class="ov">VIEW +</span></div>'+
+    return '<a href="#consulting" class="work" data-rv data-c="'+w.c+'" data-k="'+w.t+' '+w.m+' '+(w.k||'')+'">'+
+      '<div class="thumb '+(w.img?w.kind:'t-white')+'"><span class="art'+(w.img?'':' txt')+'">'+(w.img?ph(w.img,w.alt||w.t):'<small>'+w.og+'</small><b>'+w.lb+'</b><i></i>')+'</span><span class="ov">VIEW +</span></div>'+
       '<h3>'+w.t+'</h3><p class="meta">'+w.m+'</p></a>';
   }
-  $('#homeWorks').innerHTML=works.slice(0,9).map(workHTML).join('');
+  (function(){var c=$$('#page-about .clients img').map(function(i){return '<img src="'+i.getAttribute('src')+'" alt="'+i.alt+'" loading="lazy">'}).join('');$('#homeLogos').innerHTML=c+c.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true" class="dup"')})();
+  /* 로고 크기 맞춤: 가로세로 비율이 달라도 보이는 면적이 비슷하도록 */
+  var LOGO_SEL='.thumb.logo:not(.dev) .ph,.clients img,.h-logos img';
+  function fitLogo(i){var ar=i.naturalWidth/i.naturalHeight;if(!ar)return;
+    if(i.closest('.h-logos')){i.style.height=Math.max(22,Math.min(46,62/Math.sqrt(ar))).toFixed(0)+'px';return}
+    var c=i.closest('.clients')?31:25;
+    i.style.width=Math.min(i.closest('.clients')?78:62,c*Math.sqrt(ar)).toFixed(1)+'%';i.style.height='auto';i.style.maxWidth='none';i.style.maxHeight='none'}
+  document.addEventListener('load',function(e){var t=e.target;if(t&&t.matches&&t.matches(LOGO_SEL))fitLogo(t)},true);
+  $('#homeWorks').innerHTML=works.slice(0,3).map(workHTML).join('');
   $('#refWorks').innerHTML=works.map(workHTML).join('');
-  $('#homeStory').innerHTML=stories.slice(0,6).map(function(s,i){
-    return '<a href="#story-'+(i+1)+'" class="scard" data-rv><div class="thumb '+s.th+'"><span class="art">'+ph(s.img,s.t)+'</span></div><h3>'+s.t+'</h3><p>'+s.d+'</p><time>'+s.dt+'</time></a>';
+  $('#homeStory').innerHTML=stories.slice(0,3).map(function(s,i){
+    return '<a href="#story-'+(i+1)+'" class="scard" data-rv><div class="thumb '+s.th+'"><span class="art">'+ph(s.tn||s.img,s.t)+'</span></div><h3>'+s.t+'</h3><p>'+s.d+'</p><time>'+s.dt+'</time></a>';
   }).join('');
   $('#stCards').innerHTML=stories.map(function(s,i){
-    return '<a href="#story-'+(i+1)+'" class="bcard" data-rv data-cat="'+s.cat+'" data-k="'+s.t+' '+s.d+'"><span class="cat">'+s.cat+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><time>'+s.dt.replace(/^20/,'').replace(/\//g,'.')+'</time><span class="circ '+s.th+'">'+ph(s.img,'')+'</span></a>';
+    return '<a href="#story-'+(i+1)+'" class="bcard" data-rv data-cat="'+s.cat+'" data-k="'+s.t+' '+s.d+'"><span class="cat">'+s.cat+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><time>'+s.dt.replace(/^20/,'').replace(/\//g,'.')+'</time><span class="circ '+s.th+'">'+ph((s.tn||s.img),'')+'</span></a>';
   }).join('');
 
+  var pics=function(a,b){return '<div class="pics"><div><img src="img/'+a+'" alt="" loading="lazy"></div><div><img src="img/'+b+'" alt="" loading="lazy"></div></div>'};
+  var fig=function(a,alt){return '<p><img src="img/'+a+'" alt="'+alt+'" loading="lazy" style="display:block;width:100%;border:1px solid var(--line)"></p>'};
   var bodies=[
-    {v:1284,tags:['에듀테크','박람회','OnCast','시연'],b:'<p>빅트리소프트가 2026 에듀테크 박람회에 참가해 강의 영상 자동녹화 장비 OnCast와 플립러닝 플랫폼을 선보였습니다. 부스에는 실제 강의실과 같은 환경을 꾸며, 방문하신 분들이 직접 강의를 하고 녹화본이 플랫폼에 올라가는 과정을 바로 확인할 수 있도록 했습니다.</p><h3>현장에서 많이 받은 질문</h3><ul><li>기존 강의실에 있는 카메라와 마이크도 함께 쓸 수 있나요?</li><li>녹화가 끝나고 플랫폼에 올라가기까지 얼마나 걸리나요?</li><li>선생님이 따로 편집을 해야 하나요?</li></ul><div class="quote">“버튼 하나로 녹화하고, 수업이 끝나면 영상이 올라가 있다는 점이 가장 인상적이었어요.” — 시연에 참여한 교수학습센터 담당자</div><p>사흘 동안 부스를 찾아주신 선생님과 교육기관 관계자분들께 감사드립니다. 현장에서 남겨주신 의견은 다음 버전 개발에 반영하겠습니다.</p><div class="pics"><div><img src="img/pic-expo2.jpg" alt="" loading="lazy"></div><div><img src="img/story-2.jpg" alt="" loading="lazy"></div></div>'},
-    {v:2051,tags:['OnCast','업데이트','제품'],b:'<p>OnCast 신규 버전이 출시되었습니다. 이번 버전은 현장에서 가장 많이 요청하신 다중 카메라 화면 구성과 업로드 속도를 중심으로 개선했습니다.</p><h3>주요 변경 사항</h3><ul><li>강사·자료·판서 화면 합성 레이아웃 4종 추가</li><li>녹화 종료 후 플랫폼 업로드 시간 단축</li><li>무선 마이크 음량 자동 보정</li><li>관리자 화면에서 강의실별 녹화 현황 확인</li></ul><h3>업데이트 방법</h3><p>유지보수 계약 중인 기관은 담당 엔지니어가 순차적으로 원격 업데이트를 진행합니다. 일정은 개별 안내드리며, 업데이트 중에는 약 10분간 녹화가 중단됩니다.</p>'},
-    {v:976,tags:['거꾸로교실','세미나','디딤영상'],b:'<p>거꾸로교실을 운영 중이거나 준비 중인 선생님들을 모시고 플랫폼 활용 세미나를 열었습니다. 디딤영상을 짧고 효과적으로 만드는 방법부터, 수업 시간에 활동을 어떻게 설계하는지까지 현장 사례 중심으로 이야기를 나눴습니다.</p><h3>세미나 순서</h3><ul><li>1부 디딤영상 10분 안에 녹화하기</li><li>2부 사전 질문으로 수업 설계하기</li><li>3부 모둠 활동과 동료평가 운영 사례</li></ul><div class="quote">“영상은 짧을수록 좋고, 질문은 학생이 먼저 하게 만들어야 한다는 말이 가장 기억에 남습니다.”</div><p>참석해 주신 선생님들께 감사드리며, 하반기에도 지역별 세미나를 이어가겠습니다.</p><div class="pics"><div><img src="img/pic-teacher-rec.jpg" alt="" loading="lazy"></div><div><img src="img/work-b.jpg" alt="" loading="lazy"></div></div>'},
-    {v:688,tags:['모둠수업','동료평가','플랫폼'],b:'<p>모둠 프로젝트 수업 기능에 동료평가가 추가되었습니다. 이제 모둠별 과제 제출과 평가를 한 화면에서 관리할 수 있습니다.</p><h3>새로 추가된 기능</h3><ul><li>모둠원끼리 기여도를 평가하는 동료평가</li><li>자기평가와 동료평가 결과 비교</li><li>교사용 모둠 진행 현황판</li></ul><p>평가 항목은 선생님이 수업에 맞게 직접 정할 수 있으며, 결과는 학생 이름을 가린 채 공유하도록 설정할 수 있습니다.</p>'},
-    {v:842,tags:['스마트강의실','구축','방학'],b:'<p>여름방학 기간 동안 여러 학교의 스마트강의실 구축을 집중적으로 진행했습니다. 수업이 없는 시기에 설치와 테스트를 마쳐, 2학기 첫 수업부터 바로 녹화를 시작할 수 있도록 했습니다.</p><h3>구축 과정</h3><ul><li>강의실 구조·조명·네트워크 현장 진단</li><li>카메라와 마이크 배치 설계</li><li>OnCast 설치와 학습 플랫폼 연동</li><li>교수자 대상 사용 교육</li></ul><p>겨울방학 구축 상담도 지금 접수하고 있습니다. 일정이 빠르게 차는 편이니 미리 문의해 주세요.</p><div class="pics"><div><img src="img/pic-install2.jpg" alt="" loading="lazy"></div><div><img src="img/pic-engineer.jpg" alt="" loading="lazy"></div></div>'},
-    {v:533,tags:['유지보수','원격지원','공지'],b:'<p>학기 시작 전 장비 정기 점검 일정과 원격지원 운영 시간을 안내드립니다.</p><h3>정기 점검</h3><ul><li>대상 : 유지보수 계약 기관 전체</li><li>내용 : 카메라·마이크 상태, 녹화 품질, 업로드 확인</li><li>방식 : 방문 점검과 원격 점검을 기관별로 안내</li></ul><h3>원격지원 운영 시간</h3><p>평일 09:00~18:00에 운영하며, 시험 기간에는 운영 시간을 늘립니다. 긴급한 장애는 상담 페이지나 대표번호로 연락 주시면 우선 처리하겠습니다.</p>'},
-    {v:411,tags:['사내소식','입사'],b:'<p>플랫폼 개발팀에 새로운 동료가 합류했습니다. 학습 플랫폼과 모둠 수업 기능 개발을 함께 맡게 됩니다.</p><p>작은 팀인 만큼 한 사람의 합류가 큰 힘이 됩니다. 앞으로 함께 만들어 갈 서비스에 많은 기대 부탁드립니다.</p><div class="pics"><div><img src="img/pic-welcome2.jpg" alt="" loading="lazy"></div><div><img src="img/pic-students.jpg" alt="" loading="lazy"></div></div>'},
-    {v:302,tags:['개인정보','공지'],b:'<p>상담 신청 시 수집하는 개인정보 항목이 일부 변경되어 개인정보처리방침을 개정합니다.</p><h3>변경 내용</h3><ul><li>필수 항목 : 담당자명, 연락처, 예산</li><li>선택 항목 : 기관명, 이메일, 첨부파일</li><li>보유 기간 : 상담 완료 후 1년</li></ul><p>개정된 방침은 공지일부터 적용됩니다. 문의 사항은 상담 페이지로 남겨주세요.</p>'},
-    {v:597,tags:['OCW','워크숍','고객사'],b:'<p>공개강의(OCW)를 운영 중인 고객 기관 담당자분들을 모시고 운영 사례 워크숍을 열었습니다. 강의 영상을 꾸준히 올리는 방법과 학내외 이용자를 늘린 경험을 서로 나눴습니다.</p><h3>공유된 사례</h3><ul><li>학기마다 녹화본을 자동으로 공개강의로 전환한 사례</li><li>교양 강의를 지역 주민에게 연 사례</li><li>조회 데이터를 보고 강의 길이를 줄인 사례</li></ul><p>다음 워크숍에서는 MOOC 운영과 이수 관리를 주제로 이야기를 이어가겠습니다.</p>'}
+    {v:1284,tags:['BigCast2027','SR','SC','BDF','CTL'],b:'<p>빅트리소프트가 녹화 · 영상 · 실습 · 운영에 AI를 더한 새 라인업, BigCast 2027을 소개합니다. 네 가지 솔루션이 하나의 흐름으로 이어집니다.</p><h3>네 가지 솔루션</h3><ul><li>BigCast-SR Ver 3.0 · AI 스마트 녹화 — PC 화면과 카메라 3대 동시 녹화, 온디바이스 AI 실시간 자막</li><li>BigCast-SC Ver 2.0 · 강의 영상 플랫폼 — 원격 녹화 콘솔, 저지연 생방송, AI 자막 · 요약 · 목차 VOD</li><li>BigCast-BDF Ver 3.0 · AI 디브리핑 — 4채널 녹화, 체크리스트 평가, STT 대화록과 AI 리포트 초안</li><li>BigCast-CTL Ver 1.0 · 원격 전원 제어 — 강의실 전원 상태 확인, 일괄 제어, 요일별 자동 차단</li></ul><h3>학내에서 연결됩니다</h3><p>SR이 녹화한 영상을 SC와 BDF가 서비스하고, CTL이 강의실 운영을 맡습니다. 녹화기는 HTTPS 443 연결 하나로 학내 서버에 접속하고, 영상 · 음성 · 자막은 기관 밖으로 나가지 않습니다.</p>'+fig('bc-arch.webp','BigCast 2027 통합 구성도')+pics('bc-sc.webp','bc-bdf.webp')},
+    {v:2051,tags:['BigCast-SR','AI자막','녹화'],b:'<p>BigCast-SR은 OBS Studio를 기반으로 직접 개발한 녹화 소프트웨어입니다. Ver 3.0은 PC 화면과 카메라 3대를 한 번에 녹화하고, AI 자막까지 만듭니다.</p><h3>주요 기능</h3><ul><li>최대 4채널 동시 녹화 — 합성 영상과 채널별 원본을 같은 프레임에 맞춰 저장, GPU 하드웨어 인코더(QSV · NVENC · AMF) 지원</li><li>온디바이스 AI 자막 — 강의실 PC에서 실시간 한국어 자막, 녹화가 끝나면 SRT 자막 파일 자동 생성</li><li>SC · BDF 원격 연동 — 연결 코드로 등록해 웹에서 녹화 시작 · 정지, 끊겨도 이어받는 업로드와 무결성 검증</li><li>원클릭 운영 — 장치 자동 검출, 레이아웃 템플릿 미니바, 카운트다운 · 자동 종료 · 관리자 잠금</li></ul><p>아래는 개발 화면이며, 카메라 영상은 예시 실루엣입니다.</p>'+pics('bc-sr.webp','bc-sr-mini.webp')},
+    {v:976,tags:['BigCast-SC','생방송','VOD'],b:'<p>BigCast-SC는 강의실 녹화기를 웹에서 원격으로 운영하고, 녹화한 강의를 생방송과 VOD로 제공하는 온프레미스 플랫폼입니다.</p><h3>주요 기능</h3><ul><li>녹화 콘솔 · 예약 녹화 — 모든 강의실 녹화기 상태와 미리보기, 원격 시작 · 정지, 요일 · 시간 반복 예약</li><li>저지연 생방송 · 실시간 채팅 — 녹화와 동시에 2~4초 지연 생방송, 다중 화질, 질문 모아 보기 채팅</li><li>학습자 중심 VOD — 배속 · 구간 반복 · 북마크 · 이어보기, PC 화면 · 교수 카메라 멀티 앵글</li><li>편집 · 통계 · 감사 로그 — 웹에서 자르고 이어 붙이는 편집, 강의 · 영상별 통계와 주요 행위 기록</li></ul><h3>강의 영상 보호</h3><ul><li>학내 AI 처리 · 외부 반출 없음</li><li>전 구간 HTTPS 암호화</li><li>수강 기반 접근 통제</li><li>시청자 워터마크로 유출 억제</li></ul>'},
+    {v:688,tags:['BigCast-SC','AI자막','강의요약'],b:'<p>BigCast-SC Ver 2.0에서는 모든 강의에 AI 자막과 요약 · 목차가 붙습니다. 자막은 세 단계로 이어집니다.</p><h3>자막 3단계</h3>'+fig('bc-caption.webp','AI 자막 3단계')+'<ul><li>1단계 · 생방송 중 — 강의실 PC의 AI가 교수 음성을 바로 자막으로 만듭니다.</li><li>2단계 · 녹화 직후 — 생방송 자막을 이어받아 VOD를 공개와 동시에 제공합니다.</li><li>3단계 · 변환 후 — 학내 서버 AI가 전체 음성을 다시 인식해 고품질 자막으로 교체합니다.</li></ul><h3>AI 강의 요약 · 자동 목차</h3><p>자막이 완성되면 학내 생성형 AI가 강의 요약과 목차를 만듭니다. 목차를 누르면 해당 시각으로 이동합니다.</p>'+fig('bc-sc-ai.webp','AI 강의 요약 카드')},
+    {v:842,tags:['BigCast-BDF','디브리핑','시뮬레이션실습'],b:'<p>BigCast-BDF는 의료 · 간호 시뮬레이션 실습을 최대 4채널로 녹화하고 체크리스트로 평가해 디브리핑하는 솔루션입니다. Ver 3.0은 각 단계에 AI를 더해 영상 탐색과 기록 부담을 줄였습니다.</p><h3>달라진 점</h3><ul><li>빠르게 본다 — 녹화와 동시에 만드는 미리보기 압축 영상, 핵심 장면만 모은 AI 하이라이트</li><li>찾아서 본다 — 화자 구분 대화록 · 자막, 단어 하나로 해당 장면으로 이동</li><li>함께 평가한다 — 체크리스트 수행 시점 AI 제안, 근거가 담긴 디브리핑 리포트 초안</li><li>기존 장비 그대로 — OnCast-H4 · BigCast-SR 녹화 장비와 연동</li></ul><div class="quote">AI 결과는 모두 제안이며, 최종 평가는 교수가 확정합니다.</div>'+pics('bc-bdf.webp','bc-bdf-eval.webp')},
+    {v:533,tags:['BigCast-BDF','자기평가','성찰일지'],b:'<p>BigCast-BDF Ver 3.0은 학습자 중심 디브리핑 기능 세 가지를 더했습니다. 학생이 먼저 스스로 평가하고, 영상 장면을 두고 교수와 토론하며, 성찰일지로 돌아보고 다음 실습으로 이어 갑니다.</p><h3>세 가지 기능</h3><ul><li>자기평가 비교 — 교수 평가를 보기 전에 같은 양식으로 먼저 평가합니다. 차이가 큰 항목이 토론 거리가 됩니다.</li><li>장면별 토론 — 영상 시각이 붙은 질문과 답글로 교수와 학생이 장면을 두고 대화합니다.</li><li>성찰일지 · 포트폴리오 — Gibbs 성찰 단계로 돌아보고 실천 계획을 다음 실습과 포트폴리오로 이어 갑니다.</li></ul>'+pics('bc-bdf-self.webp','bc-bdf-talk.webp')},
+    {v:411,tags:['BigCast-CTL','전원제어','캠퍼스운영'],b:'<p>BigCast-CTL은 강의실마다 설치한 스마트 플러그를 웹 화면 하나로 켜고 끄고, 정해진 요일과 시각에 자동으로 차단하는 원격 전원 제어 시스템입니다.</p><h3>주요 기능</h3><ul><li>상태 확인 · 일괄 제어 — 건물 · 강의실별 ON/OFF 상태를 보고 여러 강의실을 동시에 켜고 끕니다.</li><li>요일 · 시각 스케줄 — 퇴근 · 주말 자동 차단, 실행 시점 상태를 보고 필요한 강의실에만 명령합니다.</li><li>제어 이력 · 실패 사유 — 수동 · 일괄 · 스케줄 결과와 실패 사유를 기록하고 엑셀(CSV)로 내려받습니다.</li><li>학내망 직접 제어 — 제조사 클라우드를 거치지 않고 플러그에 직접 명령합니다. 압축을 풀면 바로 실행되는 패키지로 제공합니다.</li></ul>'},
+    {v:302,tags:['학내AI','개인정보보호','온프레미스'],b:'<p>BigCast 2027 솔루션은 공통 원칙을 따릅니다. AI를 학내에서 처리해 영상과 음성이 밖으로 나가지 않습니다.</p><h3>학내 AI 처리</h3><ul><li>실시간 자막 (whisper.cpp)</li><li>고품질 STT (faster-whisper)</li><li>생성형 AI 요약 (Ollama · vLLM 등)</li></ul><p>모두 학내 서버에서 실행하므로 클라우드 AI 사용료가 없습니다.</p><h3>개인정보 보호와 운영</h3><ul><li>실습 · 강의 영상과 음성을 기관 밖으로 보내지 않고, 전 구간 암호화와 비식별화 옵션을 제공합니다.</li><li>역할 · 수강 기반 접근 통제와 감사 로그로 운영합니다.</li><li>네트워크가 끊겨도 녹화를 지속하고, 이어받기 업로드와 자동 재시도로 이어 갑니다.</li></ul>'},
+    {v:597,tags:['OnCast','호환','단계적도입'],b:'<p>BigCast 2027 솔루션은 기존 자산을 그대로 씁니다. 이미 쓰고 있는 녹화 장비와 시스템을 바꾸지 않고 단계적으로 도입할 수 있습니다.</p><h3>호환 대상</h3><ul><li>OnCast-H4 녹화 장비</li><li>BigCast-SR 녹화기</li><li>기존 SC 페이지 · FTP 업로드 방식</li></ul><h3>OnCast 제품군</h3><ul><li>OnCast-H2 / H4 — 독립형 영상 녹화 장비</li><li>OnCast-HC / HS — 녹화 편집 · 스튜디오 장비</li><li>OnCast-HP — 강사 위치 추적 시스템</li><li>OnCast-SC — 영상 콘텐츠 관리 시스템</li><li>OnCast-SM — 레코더 통합 관리 시스템</li></ul>'+pics('oncast-sc.webp','oncast-sm.webp')}
   ];
-  var who=[['monitor-play','Lecture Capture','강의 자동녹화','강사·자료·판서를 한 번에 녹화하는 OnCast를 공급합니다.'],['radio','Live Streaming','실시간 송출','대면과 원격을 동시에 운영하는 하이브리드 강의를 지원합니다.'],['repeat-2','Flipped Learning','거꾸로교실 플랫폼','사전 영상 학습과 교실 활동을 하나로 잇습니다.'],['users-round','Team Project','모둠 프로젝트 수업','협업 과제와 동료평가를 운영할 수 있습니다.'],['library-big','OCW · MOOC','공개강의 구축','학교의 강의를 누구나 볼 수 있게 엽니다.'],['wrench','Maintenance','구축·유지보수','현장 진단부터 정기 점검까지 책임집니다.']];
-  $('#who').innerHTML=who.map(function(w){return '<div class="wcard" data-rv><i data-lucide="'+w[0]+'"></i><b>'+w[1]+'</b><strong>'+w[2]+'</strong><p>'+w[3]+'</p></div>'}).join('');
+  var who=[['monitor-play','Lecture Video','강의 영상','BigCast-SR · SC와 OnCast로 강의실 녹화, 생방송, VOD, AI 자막까지 강의 영상 운영 전 과정을 맡습니다.'],['stethoscope','Simulation Training','시뮬레이션 실습 교육','BigCast-BDF로 의료 · 간호 실습을 다채널로 녹화하고 AI와 함께 평가 · 디브리핑합니다.'],['power','Campus Operation','캠퍼스 운영','BigCast-CTL · OnCast-SM으로 강의실 전원과 녹화 장비를 원격으로 관리하고 자동화합니다.'],['layout-dashboard','Education Platform','교육 플랫폼','학습관리시스템, 거꾸로교실, 프로젝트 수업 플랫폼을 구축합니다.'],['cpu','On-premise AI','학내에서 처리하는 AI','실시간 자막 · 음성 인식 · 강의 요약 · 대화록을 학내 서버에서 처리해 영상 · 음성이 밖으로 나가지 않습니다.'],['wrench','Build & Care','구축 · 유지보수 전담','대학 · 공공기관 · 기업 구축 경험과 유지보수 전담 조직으로 도입 뒤에도 안정적으로 운영합니다.']];
+  var certs=[['cert-business.webp','Business','사업자등록증','2017년 5월 8일 개업'],['cert-lab.webp','R&D','기업부설연구소 인정서','2017년 6월 인정'],['cert-venture.webp','Venture','벤처기업 확인서','2017년 8월 확인'],['cert-copyright.webp','Copyright','저작권 등록증','BigCAST 빅캐스트 · 2017년 7월 등록']];
+  var wcard=function(w){return '<div class="wcard" data-rv><i data-lucide="'+w[0]+'"></i><b>'+w[1]+'</b><strong>'+w[2]+'</strong><p>'+w[3]+'</p></div>'};
+  $('#who').innerHTML=who.map(wcard).join('');
+  $('#certs').innerHTML=certs.map(function(w){return '<div class="wcard cert" data-rv><img src="img/'+w[0]+'" alt="'+w[2]+'" loading="lazy"><b>'+w[1]+'</b><strong>'+w[2]+'</strong><p>'+w[3]+'</p></div>'}).join('');
 
   /* ---------- 페이드인 ---------- */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1213,7 +1411,7 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     var s=stories[i],b=bodies[i];
     $('#vCat').textContent=s.cat;$('#vTitle').textContent=s.t;$('#vDate').textContent=s.dt.replace(/\//g,'.');
     $('#vView').textContent=b.v.toLocaleString();
-    $('#vVisual').className='view-visual '+s.th;
+    $('#vVisual').className='view-visual t-light fit';
     $('#vVisual').innerHTML='<span class="art">'+ph(s.img,s.t)+'</span>';
     $('#vBody').innerHTML=b.b;
     $('#vTags').innerHTML=b.tags.map(function(t){return '<span>#'+t+'</span>'}).join('');
@@ -1228,10 +1426,10 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
 
   /* ---------- 메인 슬라이더 ---------- */
   var slides=[
-    {b:['PRODUCT','ONCAST'],t:'OnCast',s:'강의 영상 자동녹화 장비',d:'버튼 하나로 강사·자료·판서 화면을 동시에 녹화하고, 수업이 끝나면 학습 플랫폼에 바로 올립니다.',h:'#solution',bg:'img/hero-1.jpg'},
-    {b:['PLATFORM','FLIPPED'],t:'플립러닝 플랫폼',s:'설명은 집에서, 배움은 교실에서',d:'디딤영상으로 개념을 먼저 익히고 수업 시간은 질문과 토론으로 채우는 거꾸로교실을 운영합니다.',h:'#solution',bg:'img/hero-2.jpg'},
-    {b:['PLATFORM','TEAM'],t:'모둠 프로젝트 수업',s:'함께 풀면 더 깊이 배웁니다',d:'모둠 구성, 과제 공유, 동료평가까지 협업형 수업을 한 화면에서 관리합니다.',h:'#solution',bg:'img/hero-3.jpg'},
-    {b:['SERVICE','OCW·MOOC'],t:'OCW · MOOC 구축',s:'좋은 강의를 더 멀리',d:'공개강의와 온라인 대중강좌 시스템으로 학교의 지식을 누구에게나 엽니다.',h:'#solution',bg:'img/hero-4.jpg'}
+    {b:['BIGCAST 2027','SR 3.0'],t:'BigCast-SR',s:'AI 스마트 녹화',d:'PC 화면과 카메라 3대를 동시에 녹화하고, 강의실 PC의 AI가 실시간 자막을 만듭니다.',h:'#solution',bg:'img/hero-1.webp'},
+    {b:['BIGCAST 2027','SC 2.0'],t:'BigCast-SC',s:'강의 영상 플랫폼',d:'강의실 녹화기를 웹에서 원격으로 운영하고, 녹화한 강의를 생방송과 VOD로 제공합니다.',h:'#solution',bg:'img/hero-2.webp'},
+    {b:['BIGCAST 2027','BDF 3.0'],t:'BigCast-BDF',s:'AI 디브리핑',d:'의료 · 간호 시뮬레이션 실습을 최대 4채널로 녹화하고, 평가와 디브리핑 전 과정에 AI를 더했습니다.',h:'#solution',bg:'img/hero-3.webp'},
+    {b:['BIGCAST 2027','CTL 1.0'],t:'BigCast-CTL',s:'원격 전원 제어',d:'강의실마다 설치한 스마트 플러그를 웹 화면 하나로 켜고 끄고, 정해진 요일과 시각에 자동으로 차단합니다.',h:'#solution',bg:'img/hero-4.webp'}
   ];
   var cur=0,timer;
   function go(n){
@@ -1338,11 +1536,13 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
 
   /* ---------- 솔루션 탭 ---------- */
   var sol=[
-    {e:'PRODUCT · ONCAST',h:'강의실을 자동 스튜디오로 바꾸는 녹화 장비를 공급합니다.',l:['원버튼 녹화, 종료와 동시에 자동 저장','강사·자료·판서 화면 실시간 합성','대면·원격 동시 진행 하이브리드 송출','LMS·OCW 자동 업로드'],c:['강의녹화','다중카메라','실시간 송출','자동 업로드']},
-    {e:'PLATFORM · FLIPPED',h:'디딤영상과 교실 활동을 하나로 잇는 거꾸로교실 플랫폼입니다.',l:['디딤영상 업로드와 시청 기록 확인','사전 질문 수집과 수업 전 확인','교실 활동지·과제 배포','시청률·참여도 리포트'],c:['거꾸로교실','디딤영상','학습 리포트']},
-    {e:'PLATFORM · TEAM PROJECT',h:'모둠이 함께 만들고 서로 평가하는 협업형 수업을 지원합니다.',l:['모둠 자동·수동 편성','모둠별 과제 공유 공간','동료평가와 자기평가','교사용 모둠 진행 현황판'],c:['모둠수업','동료평가','프로젝트 학습']},
-    {e:'SERVICE · OCW·MOOC',h:'학교의 강의를 세상과 나누는 공개강의 시스템을 구축합니다.',l:['공개강의(OCW) 사이트 구축','온라인 대중강좌(MOOC) 운영 환경','수강·이수 관리','녹화 장비와 연동한 콘텐츠 파이프라인'],c:['OCW','MOOC','콘텐츠 운영']},
-    {e:'SERVICE · BUILD & CARE',h:'현장 진단부터 설치, 교육, 유지보수까지 한 팀이 책임집니다.',l:['강의실 구조·조명·네트워크 현장 진단','장비 배치 설계와 설치','교수자 사용 교육','정기 점검과 원격지원'],c:['현장진단','설치','유지보수','원격지원']}
+    {e:'BIGCAST 2027 · SR Ver 3.0 · AI 스마트 녹화',h:'PC 화면과 카메라 3대를 한 번에 녹화하고, AI 자막까지 만듭니다.',l:['최대 4채널 동시 녹화, 합성 영상과 채널별 원본을 함께 저장','강의실 PC에서 만드는 실시간 한국어 자막, 녹화 뒤 SRT 파일 자동 생성','연결 코드로 SC · BDF에 등록해 웹에서 녹화 시작 · 정지','장치 자동 검출, 카운트다운 · 자동 종료 · 관리자 잠금'],c:['4채널 녹화','온디바이스 AI 자막','원격 녹화','이어받기 업로드'],img:'img/bc-sr.webp',alt:'BigCast-SR 녹화 화면'},
+    {e:'BIGCAST 2027 · SC Ver 2.0 · 강의 영상 플랫폼',h:'강의실 원격 녹화부터 생방송, VOD까지 한 시스템에서 운영합니다.',l:['모든 강의실 녹화기 상태와 미리보기, 요일 · 시간 반복 예약 녹화','녹화와 동시에 2~4초 지연 생방송, 질문 모아 보기 채팅','배속 · 구간 반복 · 북마크 · 이어보기, 멀티 앵글 VOD','실시간 자막에서 고품질 STT까지 3단계 AI 자막, 강의 요약 · 자동 목차','웹 편집, 강의 · 영상별 통계, 감사 로그'],c:['녹화 콘솔','저지연 생방송','VOD','AI 자막 · 요약'],img:'img/bc-sc.webp',alt:'BigCast-SC VOD 플레이어 멀티 앵글'},
+    {e:'BIGCAST 2027 · BDF Ver 3.0 · AI 디브리핑',h:'실습 녹화, 평가, 디브리핑 전 과정에 AI를 더했습니다.',l:['의료 · 간호 시뮬레이션 실습을 최대 4채널로 녹화','화자 구분 대화록 · 자막, 단어 하나로 해당 장면으로 이동','체크리스트 수행 시점 AI 제안과 디브리핑 리포트 초안','자기평가 비교, 장면별 토론, 성찰일지 · 포트폴리오','AI 결과는 제안이며 최종 평가는 교수가 확정'],c:['4채널 녹화','체크리스트 평가','STT 대화록','학습자 중심 디브리핑'],img:'img/bc-bdf.webp',alt:'BigCast-BDF 멀티 채널 영상 플레이어'},
+    {e:'BIGCAST 2027 · CTL Ver 1.0 · 원격 전원 제어',h:'강의실 전원을 한 화면에서 관리합니다.',l:['건물 · 강의실별 ON/OFF 상태 확인과 일괄 제어','요일 · 시각 스케줄로 퇴근 · 주말 자동 차단','수동 · 일괄 · 스케줄 결과와 실패 사유 기록, 엑셀(CSV) 내려받기','제조사 클라우드를 거치지 않고 학내망에서 플러그에 직접 명령'],c:['전원 상태','일괄 제어','스케줄','제어 이력'],img:'img/bc-ctl.webp',alt:'BigCast-CTL 전원 제어 화면'},
+    {e:'PRODUCT · ONCAST',h:'현장에서 검증된 강의 녹화 장비와 영상 관리 솔루션입니다.',l:['OnCast-H2 / H4 — 독립 칩셋 인코딩, 2 · 4채널 Full HD 독립형 녹화 장비','OnCast-HC / HS — 여러 영상을 하나로 합성하는 녹화 편집 · 스튜디오 장비','OnCast-HP — 머리 · 흉부 인식으로 강사를 따라가는 위치 추적 시스템','OnCast-SC — 실시간 · VOD 스트리밍, 강의 · 회원 관리, 이용 통계','OnCast-SM — 녹화 장비 상태 모니터링, 전원 · 녹화 설정 원격 관리'],c:['녹화 장비','스튜디오','영상 콘텐츠 관리','레코더 통합 관리'],img:'img/oncast-sc.webp',alt:'OnCast-SC 영상 콘텐츠 관리 시스템'},
+    {e:'PRODUCT · BIGCAST HB · SB',h:'모둠 활동을 녹화하고 포트폴리오로 남깁니다.',l:['BigCast-HB — 시스템 부하 없는 독립형 모둠 녹화 장비, Full HD 영상','SD 카드 저장과 서버 자동 업로드, 웹 기반 녹화 제어','BigCast-SB — 모둠 영상 8개와 강의 영상을 한 화면에서 재생','학생 학습 활동 포트폴리오, 거꾸로교실 · 혁신학교 수업 적용'],c:['모둠 녹화','모둠 수업 관리','포트폴리오'],img:'img/bc-sb.webp',alt:'BigCast-SB 모둠 수업 관리 시스템'},
+    {e:'PLATFORM · 플립러닝 · 프로젝트 · LMS',h:'수업 방식에 맞춘 교육 플랫폼을 구축합니다.',l:['플립러닝 — 수업 영상과 Activity를 공유하는 거꾸로교실 플랫폼, 수업 관리 시스템 마찌','프로젝트 기반 — 프로젝트를 만들어 진행 · 보고하고 후원과 멘토링으로 연결','학습관리시스템 — LMS · LCMS · 모바일 · OCW, 코스웨어 · 시험 · 과제 · 설문','학습 모니터링과 학사시스템 연계, 웹 · 모바일 연동'],c:['플립러닝','프로젝트 기반','LMS','OCW'],img:'img/pf-mazi.webp',alt:'거꾸로교실 수업 관리 시스템 마찌'}
   ];
   function setSol(i){
     var s=sol[i],box=$('#solTxt');
@@ -1351,12 +1551,11 @@ footer::after{content:"";position:absolute;right:-60px;top:40px;width:420px;heig
     $('#solC').innerHTML=s.c.map(function(x){return '<span>'+x+'</span>'}).join('');
     icons();
     box.classList.remove('rv-in');void box.offsetWidth;box.classList.add('rv-in');
-    var pic=$('#solPic'),cur=$('.ph.on',pic),src='img/sol-'+(i+1)+'.jpg';
+    var pic=$('#solPic'),cur=$('.ph.on',pic),src=s.img;
     if(cur&&cur.getAttribute('src')!==src){
-      var n=document.createElement('img');n.className='ph';n.src=src;n.alt='';pic.insertBefore(n,pic.firstChild.nextSibling);
+      var n=document.createElement('img');n.className='ph';n.src=src;n.alt=s.alt||'';pic.insertBefore(n,pic.firstChild);
       requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add('on');cur.classList.remove('on');setTimeout(function(){cur.remove()},800)})});
     }
-    $('.rec',pic).hidden=i!==0;$('.bar',pic).hidden=i!==0;
   }
   $('#solTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',this).forEach(function(x){x.classList.toggle('on',x===b)});setSol(+b.dataset.i)});
   setSol(0);
