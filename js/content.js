@@ -33,7 +33,7 @@ window.SITE = {
     interval: 6, // 초
     slides: [
       { cat: '기업 홈페이지', title: '첫인상으로\n신뢰를 얻는 얼굴', desc: '회사 소개를 나열하지 않고, 고객이 찾는 강점을 첫 화면에 세웁니다.', img: 'assets/img/work-iux-holdings.webp' },
-      { cat: '브랜드 사이트', title: '브랜드의 분위기를\n온전히 담는 공간', desc: '컬러, 모션, 문장까지 브랜드의 톤으로 맞춰 기억에 남게 만듭니다.', img: 'assets/img/hero-brand.webp' },
+      { cat: '브랜드 사이트', title: '브랜드의 분위기를\n온전히 담는 공간', desc: '컬러, 모션, 문장까지 브랜드의 톤으로 맞춰 기억에 남게 만듭니다.', img: 'assets/img/hero-brand2.webp' },
       { cat: '반응형 리뉴얼', title: '낡은 사이트에\n새 숨을 불어넣다', desc: 'PC부터 모바일까지, 가볍고 빠르게 열리는 구조로 다시 설계합니다.', img: 'assets/img/hero-iux-system.webp' }
     ]
   },
