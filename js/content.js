@@ -6,7 +6,7 @@ window.SITE = {
   company: {
     name: 'IUX.STUDIO',
     tel: '010-9033-1491',
-    email: 'help@iux.kr',
+    email: 'helo@iux.kr',
     address: '경기도 과천시 과천대로8길 65',
     bizNo: '424-41-01509'
   },
