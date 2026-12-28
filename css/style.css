@@ -463,3 +463,8 @@ svg{flex:none}
 .modal .form__err{color:#d23a4c}
 .modal .sent__d{color:#555b65}
 .modal .btn-white{background:#121212;color:#fff}
+.footer__info{display:flex;flex-direction:column;gap:14px}
+.footer__biz{font-size:13px;line-height:1.8;color:var(--mute)}
+.footer__biz i{font-style:normal;margin:0 6px;color:var(--mute2)}
+.footer__biz a:hover{color:var(--blue)}
+@media (max-width:640px){.footer__biz{font-size:12px}}

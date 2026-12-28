@@ -5,10 +5,10 @@
 window.SITE = {
   company: {
     name: 'IUX.STUDIO',
-    tel: '02-0000-0000',          // TODO: 실제 대표번호
-    email: 'hello@iux.studio',    // TODO: 실제 문의 메일
-    address: '',                  // 예: '서울특별시 ○○구 ○○로 00'
-    bizNo: ''                     // 예: '000-00-00000'
+    tel: '010-9033-1491',
+    email: 'help@iux.kr',
+    address: '경기도 과천시 과천대로8길 65',
+    bizNo: '424-41-01509'
   },
 
   /* IUX Cloud (Supabase) 연결 — 문의함 · 게시판
