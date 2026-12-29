@@ -35,7 +35,7 @@
     if (!e.isIntersecting) return;
     navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['works', 'service', 'process', 'about', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+  ['works', 'service', 'process', 'price', 'about', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
   /* ---------- 모바일 메뉴 ---------- */
   const burger = $('#burger'), mmenu = $('#mmenu');
