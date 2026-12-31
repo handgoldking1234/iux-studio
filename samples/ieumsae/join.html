@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="sample-pages" content="on">
+<title>함께하기 | 이음새</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="lib/site.css" rel="stylesheet">
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script src="lib/support.js"></script>
+<script src="lib/reveal.js"></script>
+<script src="lib/menu.js"></script>
+</head>
+<body class="sub">
+<x-dc>
+<header style="position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #e2e2e2">
+  <div class="iux-hd" style="max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:40px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-0.5px">
+      <span style="display:flex;align-items:center">
+        <span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span>
+        <span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span>
+      </span>
+      <span style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;letter-spacing:0">이음새</span>
+    </a>
+    <nav class="iux-nav" style="display:flex;gap:28px;font-size:14px;font-weight:700;color:#555555;flex:1;flex-wrap:wrap">
+      <a href="vision.html" style="color:#555555">비전</a>
+      <a href="programs.html" style="color:#555555">프로그램</a>
+      <a href="impact.html" style="color:#555555">임팩트</a>
+      <a href="stories.html" style="color:#555555">이야기</a>
+      <a href="news.html" style="color:#555555">소식</a>
+    </nav>
+    <a class="iux-cta" href="join.html" style="background:#121212;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:500px">함께하기</a>
+    <button type="button" class="iux-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="iux-drawer"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="join" style="max-width:1200px;margin:24px auto 0;padding:0 24px">
+  <div style="position:relative;height:440px;border-radius:12px;overflow:hidden;background:#181818">
+    <div style="position:absolute;inset:0">
+      <div class="pic" role="img" aria-label="함께하기 대표 사진" style="background-image:url({{ heroSrc }})"></div>
+    </div>
+    <div class="iux-hero-shade" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.55) 45%,rgba(18,18,18,0) 75%);pointer-events:none"></div>
+    <div class="jt" style="position:absolute;left:56px;bottom:56px;max-width:520px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:13px;font-weight:700;color:#fff;letter-spacing:1.4px">JOIN US</span>
+      <h1 style="margin:0;color:#fff;font-size:44px;line-height:1.2;font-weight:800;letter-spacing:-1px">다음 이음새는<br>당신입니다</h1>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#cbcbcb">시간, 마음, 자원 — 무엇이든 연결의 재료가 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:96px 24px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+    <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
+      <div style="background:#f4f4f4;border-radius:8px;padding:36px 32px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:1.4px">{{ w.label }}</span>
+        <span style="font-size:26px;font-weight:800;letter-spacing:-0.5px">{{ w.title }}</span>
+        <p style="margin:0;font-size:15px;line-height:1.7;color:#555555;flex:1">{{ w.desc }}</p>
+        <button onClick="{{ w.pick }}" style="align-self:flex-start;border:0;cursor:pointer;background:#121212;color:#fff;font-family:inherit;font-weight:700;font-size:14px;padding:12px 24px;border-radius:500px;margin-top:8px;white-space:nowrap">{{ w.cta }}</button>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="form" style="background:#f4f4f4;padding:96px 24px;scroll-margin-top:64px">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:36px;font-weight:800;letter-spacing:-0.8px">참여 신청 · 문의</h2>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:#555555">남겨 주신 내용을 확인한 뒤 담당자가 3일 이내에 연락드립니다.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:24px;font-size:14px">
+        <span><b>전화</b><span style="color:#555555;margin-left:14px">02-000-0000</span></span>
+        <span><b>메일</b><span style="color:#555555;margin-left:14px">hello@ieumsae.org</span></span>
+        <span><b>주소</b><span style="color:#555555;margin-left:14px">서울특별시 성북구 이음로 16</span></span>
+      </div>
+    </div>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border-radius:8px;padding:48px 36px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+        <span style="font-size:24px;font-weight:800">신청이 접수되었습니다</span>
+        <span style="font-size:15px;color:#555555;line-height:1.7">{{ kind }} 신청 감사합니다. 곧 연락드리겠습니다.</span>
+        <button onClick="{{ reset }}" style="align-self:flex-start;margin-top:8px;border:1px solid #6a6a6a;background:transparent;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:11px 24px;border-radius:500px">다시 작성</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#fff;border-radius:8px;padding:36px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;font-weight:700">참여 유형</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4">
+              <button onClick="{{ k.select }}" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:9px 18px;border-radius:9999px;background:{{ k.bg }};color:{{ k.fg }}">{{ k.name }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700">이름
+          <input style="height:48px;border:0;border-radius:6px;padding:0 16px;font-family:inherit;font-size:15px;box-shadow:inset 0 0 0 1px #cccccc;outline:none">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700">연락처 또는 이메일
+          <input style="height:48px;border:0;border-radius:6px;padding:0 16px;font-family:inherit;font-size:15px;box-shadow:inset 0 0 0 1px #cccccc;outline:none">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700">남기실 말씀
+          <textarea rows="4" style="border:0;border-radius:6px;padding:14px 16px;font-family:inherit;font-size:15px;box-shadow:inset 0 0 0 1px #cccccc;outline:none;resize:vertical"></textarea>
+        </label>
+        <button onClick="{{ submit }}" style="height:52px;border:0;cursor:pointer;background:#121212;color:#fff;font-family:inherit;font-weight:700;font-size:15px;border-radius:500px">신청하기</button>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<footer style="max-width:1200px;margin:0 auto;padding:64px 24px 40px">
+  <div class="iux-foot-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid #e2e2e2">
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">비전</span>
+      <a href="#" style="color:#555555">우리의 방식</a>
+      <a href="#" style="color:#555555">사회적 임팩트</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">이야기</span>
+      <a href="#" style="color:#555555">사람들의 여정</a>
+      <a href="#" style="color:#555555">봉사와 기부</a>
+      <a href="#" style="color:#555555">긴급 지원</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">프로그램</span>
+      <a href="#" style="color:#555555">디지털 이음</a>
+      <a href="#" style="color:#555555">세대 이음</a>
+      <a href="#" style="color:#555555">일자리 이음</a>
+      <a href="#" style="color:#555555">지역 이음</a>
+      <a href="#" style="color:#555555">미래 이음</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">소식</span>
+      <a href="#" style="color:#555555">보도자료</a>
+      <a href="#" style="color:#555555">소셜 미디어</a>
+    </div>
+  </div>
+  <div class="iux-foot-bot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:12px;color:#6a6a6a">
+    <span>© 2026 사회적기업 이음새. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#" style="color:#6a6a6a">개인정보처리방침</a>
+      <a href="#" style="color:#6a6a6a">이용약관</a>
+      <a href="#" style="color:#6a6a6a">문의하기</a>
+    </div>
+  </div>
+</footer><div class="iux-scrim" data-iux-close=""></div>
+<aside class="iux-drawer" id="iux-drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="iux-drawer-top">
+    <a href="index.html" class="iux-drawer-logo" data-iux-close=""><span style="display:flex;align-items:center"><span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span><span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span></span><b>이음새</b></a>
+    <button type="button" class="iux-close" aria-label="메뉴 닫기" data-iux-close=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <nav>
+    <a href="vision.html" data-iux-close="">비전</a>
+    <a href="programs.html" data-iux-close="">프로그램</a>
+    <a href="impact.html" data-iux-close="">임팩트</a>
+    <a href="stories.html" data-iux-close="">이야기</a>
+    <a href="news.html" data-iux-close="">소식</a>
+  </nav>
+  <div class="iux-drawer-cta"><a href="join.html" data-iux-close="">함께하기</a></div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const WAYS = [
+  { label: 'VOLUNTEER', title: '봉사하기', desc: '디지털 멘토, 세대 짝꿍, 교육 보조 등 내 시간과 재능으로 연결을 만듭니다.', cta: '봉사 신청', kind: '봉사' },
+  { label: 'DONATE', title: '후원하기', desc: '정기 후원은 한 사람의 8주 교육을, 일시 후원은 현장의 긴급 지원을 가능하게 합니다.', cta: '후원 신청', kind: '후원' },
+  { label: 'PARTNER', title: '파트너 되기', desc: '기업·기관과 함께 채용 연계, 사회공헌, 공동 프로젝트를 설계합니다.', cta: '제휴 문의', kind: '파트너십' }
+];
+const KINDS = ['봉사', '후원', '파트너십', '기타 문의'];
+class Component extends DCLogic {
+  state = { kind: '봉사', sent: false };
+  pick(kind) {
+    this.setState({ kind, sent: false });
+    const el = document.getElementById('form');
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
+  }
+  renderVals() {
+    const { kind, sent } = this.state;
+    return {
+      heroSrc: 'img/09.webp',
+      ways: WAYS.map(w => ({ ...w, pick: () => this.pick(w.kind) })),
+      kinds: KINDS.map(k => ({ name: k, select: () => this.setState({ kind: k }), bg: k === kind ? '#121212' : '#ececec', fg: k === kind ? '#fff' : '#333333' })),
+      kind, sent, notSent: !sent,
+      submit: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="sample-pages" content="on">
+<title>소식 | 이음새</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="lib/site.css" rel="stylesheet">
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script src="lib/support.js"></script>
+<script src="lib/reveal.js"></script>
+<script src="lib/menu.js"></script>
+</head>
+<body class="sub">
+<x-dc>
+<header style="position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #e2e2e2">
+  <div class="iux-hd" style="max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:40px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-0.5px">
+      <span style="display:flex;align-items:center">
+        <span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span>
+        <span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span>
+      </span>
+      <span style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;letter-spacing:0">이음새</span>
+    </a>
+    <nav class="iux-nav" style="display:flex;gap:28px;font-size:14px;font-weight:700;color:#555555;flex:1;flex-wrap:wrap">
+      <a href="vision.html" style="color:#555555">비전</a>
+      <a href="programs.html" style="color:#555555">프로그램</a>
+      <a href="impact.html" style="color:#555555">임팩트</a>
+      <a href="stories.html" style="color:#555555">이야기</a>
+      <a href="news.html" style="color:#121212;border-bottom:2px solid #121212">소식</a>
+    </nav>
+    <a class="iux-cta" href="join.html" style="background:#121212;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:500px">함께하기</a>
+    <button type="button" class="iux-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="iux-drawer"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="top" style="max-width:1200px;margin:0 auto;padding:96px 24px 40px;display:flex;flex-direction:column;gap:20px">
+  <span style="font-size:13px;font-weight:700;letter-spacing:1.4px">NEWS</span>
+  <h1 style="margin:0;font-size:48px;line-height:1.2;font-weight:800;letter-spacing:-1.2px">새로운 소식</h1>
+  <p style="margin:0;max-width:620px;font-size:17px;line-height:1.75;color:#555555">현장의 활동과 보도자료, 소셜 미디어 소식을 한곳에서 확인하세요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+      <button onClick="{{ t.select }}" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:10px 20px;border-radius:9999px;background:{{ t.bg }};color:{{ t.fg }}">{{ t.name }}</button>
+    </sc-for>
+  </div>
+</section>
+
+<section class="flush" style="max-width:1200px;margin:0 auto;padding:0 24px 112px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+    <sc-for list="{{ items }}" as="n" hint-placeholder-count="6">
+      <a href="#" style="background:#f4f4f4;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:background 150ms ease-out" style-hover="background:#ececec">
+        <div style="height:220px">
+          <div class="pic" role="img" aria-label="소식 사진" style="background-image:url({{ n.src }})"></div>
+        </div>
+        <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
+          <div style="display:flex;gap:8px;font-size:12px;font-weight:700;color:#555555">
+            <span>{{ n.type }}</span><span>·</span><span>{{ n.place }}</span><span style="margin-left:auto;font-weight:600">{{ n.date }}</span>
+          </div>
+          <span style="font-size:17px;font-weight:700;line-height:1.45">{{ n.title }}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px">
+            <sc-for list="{{ n.tags }}" as="tag" hint-placeholder-count="1">
+              <span style="font-size:11px;font-weight:600;color:#333333;background:#e2e2e2;padding:4px 10px;border-radius:9999px">#{{ tag }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<section style="background:#f4f4f4;padding:96px 24px">
+  <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+    <h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.6px">이음 편지 받아보기</h2>
+    <p style="margin:0;font-size:16px;color:#555555">한 달에 한 번, 이음새의 연결 이야기를 메일로 보내드립니다.</p>
+    <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+      <span style="margin-top:12px;font-size:15px;font-weight:700">구독해 주셔서 감사합니다. 다음 편지에서 만나요.</span>
+    </sc-if>
+    <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:8px;width:100%;max-width:480px;margin-top:12px;flex-wrap:wrap">
+        <input placeholder="이메일 주소" style="flex:1;min-width:200px;height:48px;border:0;border-radius:500px;padding:0 22px;font-family:inherit;font-size:15px;background:#fff;box-shadow:inset 0 0 0 1px #cccccc;outline:none">
+        <button onClick="{{ subscribe }}" style="height:48px;border:0;cursor:pointer;background:#121212;color:#fff;font-family:inherit;font-weight:700;font-size:14px;padding:0 26px;border-radius:500px">구독하기</button>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<footer style="max-width:1200px;margin:0 auto;padding:64px 24px 40px">
+  <div class="iux-foot-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid #e2e2e2">
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">비전</span>
+      <a href="#" style="color:#555555">우리의 방식</a>
+      <a href="#" style="color:#555555">사회적 임팩트</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">이야기</span>
+      <a href="#" style="color:#555555">사람들의 여정</a>
+      <a href="#" style="color:#555555">봉사와 기부</a>
+      <a href="#" style="color:#555555">긴급 지원</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">프로그램</span>
+      <a href="#" style="color:#555555">디지털 이음</a>
+      <a href="#" style="color:#555555">세대 이음</a>
+      <a href="#" style="color:#555555">일자리 이음</a>
+      <a href="#" style="color:#555555">지역 이음</a>
+      <a href="#" style="color:#555555">미래 이음</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">소식</span>
+      <a href="#" style="color:#555555">보도자료</a>
+      <a href="#" style="color:#555555">소셜 미디어</a>
+    </div>
+  </div>
+  <div class="iux-foot-bot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:12px;color:#6a6a6a">
+    <span>© 2026 사회적기업 이음새. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#" style="color:#6a6a6a">개인정보처리방침</a>
+      <a href="#" style="color:#6a6a6a">이용약관</a>
+      <a href="#" style="color:#6a6a6a">문의하기</a>
+    </div>
+  </div>
+</footer><div class="iux-scrim" data-iux-close=""></div>
+<aside class="iux-drawer" id="iux-drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="iux-drawer-top">
+    <a href="index.html" class="iux-drawer-logo" data-iux-close=""><span style="display:flex;align-items:center"><span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span><span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span></span><b>이음새</b></a>
+    <button type="button" class="iux-close" aria-label="메뉴 닫기" data-iux-close=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <nav>
+    <a href="vision.html" data-iux-close="">비전</a>
+    <a href="programs.html" data-iux-close="">프로그램</a>
+    <a href="impact.html" data-iux-close="">임팩트</a>
+    <a href="stories.html" data-iux-close="">이야기</a>
+    <a href="news.html" data-iux-close="">소식</a>
+  </nav>
+  <div class="iux-drawer-cta"><a href="join.html" data-iux-close="">함께하기</a></div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ITEMS = [
+  { type: '보도자료', place: '서울', date: '2026.10.08', title: '이음새, 디지털 이음 1만 명 돌파 기념 성과 공유회 개최', tags: ['디지털이음'], img: '15' },
+  { type: '보도자료', place: '부산', date: '2026.09.24', title: '지역 이음, 원도심 상권 살리기 프로젝트 2기 출범', tags: ['지역이음'], img: '16' },
+  { type: '보도자료', place: '광주', date: '2026.09.12', title: '자립준비청년 일자리 박람회 성료', tags: ['일자리이음'], img: '17' },
+  { type: '보도자료', place: '강원', date: '2026.08.30', title: '미래 이음 청소년 환경 해커톤 수상팀 발표', tags: ['미래이음'], img: '18' },
+  { type: '보도자료', place: '대전', date: '2026.08.18', title: '세대 이음 공동 프로젝트 3기 참여자 모집', tags: ['세대이음'], img: '19' },
+  { type: '소셜 미디어', place: '인스타그램', date: '2026.10.12', title: '봉사자 인터뷰 — "연결은 생각보다 가까이에 있었어요"', tags: ['봉사자'], img: '20' },
+  { type: '소셜 미디어', place: '유튜브', date: '2026.10.05', title: '할머니와 청년, 같은 책상에 앉다 | 세대 이음 다큐', tags: ['세대이음'], img: '21' },
+  { type: '소셜 미디어', place: '블로그', date: '2026.07.20', title: '2026 상반기 임팩트 리포트 공개', tags: ['임팩트'], img: '22' },
+  { type: '소셜 미디어', place: '인스타그램', date: '2026.10.14', title: '이번 주 이음새 현장 스케치', tags: ['현장'], img: '23' },
+  { type: '소셜 미디어', place: '뉴스레터', date: '2026.10.01', title: '10월 이음 편지: 가을의 연결들', tags: ['뉴스레터'], img: '24' }
+];
+const TABS = ['전체', '보도자료', '소셜 미디어'];
+class Component extends DCLogic {
+  state = { tab: '전체', subscribed: false };
+  renderVals() {
+    const { tab, subscribed } = this.state;
+    const list = ITEMS.map((n, i) => ({ ...n, key: i, src: 'img/' + n.img + '.webp' }))
+      .filter(n => tab === '전체' || n.type === tab)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return {
+      tabs: TABS.map(t => ({ name: t, select: () => this.setState({ tab: t }), bg: t === tab ? '#121212' : '#ececec', fg: t === tab ? '#fff' : '#333333' })),
+      items: list,
+      subscribed, notSubscribed: !subscribed,
+      subscribe: () => this.setState({ subscribed: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="sample-pages" content="on">
+<title>프로그램 | 이음새</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="lib/site.css" rel="stylesheet">
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script src="lib/support.js"></script>
+<script src="lib/reveal.js"></script>
+<script src="lib/menu.js"></script>
+</head>
+<body class="sub">
+<x-dc>
+<header style="position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #e2e2e2">
+  <div class="iux-hd" style="max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:40px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-0.5px">
+      <span style="display:flex;align-items:center">
+        <span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span>
+        <span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span>
+      </span>
+      <span style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;letter-spacing:0">이음새</span>
+    </a>
+    <nav class="iux-nav" style="display:flex;gap:28px;font-size:14px;font-weight:700;color:#555555;flex:1;flex-wrap:wrap">
+      <a href="vision.html" style="color:#555555">비전</a>
+      <a href="programs.html" style="color:#121212;border-bottom:2px solid #121212">프로그램</a>
+      <a href="impact.html" style="color:#555555">임팩트</a>
+      <a href="stories.html" style="color:#555555">이야기</a>
+      <a href="news.html" style="color:#555555">소식</a>
+    </nav>
+    <a class="iux-cta" href="join.html" style="background:#121212;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:500px">함께하기</a>
+    <button type="button" class="iux-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="iux-drawer"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="top" style="max-width:1200px;margin:0 auto;padding:96px 24px 48px;display:flex;flex-direction:column;gap:20px">
+  <span style="font-size:13px;font-weight:700;letter-spacing:1.4px">PROGRAMS</span>
+  <h1 style="margin:0;font-size:48px;line-height:1.2;font-weight:800;letter-spacing:-1.2px">연결이 만드는 변화</h1>
+  <p style="margin:0;max-width:620px;font-size:17px;line-height:1.75;color:#555555">다섯 가지 이음 프로그램으로 기술, 세대, 일자리, 지역, 미래 사이의 틈을 메웁니다.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+    <sc-for list="{{ programs }}" as="p" hint-placeholder-count="5">
+      <a href="#{{ p.id }}" style="font-weight:700;font-size:14px;padding:10px 20px;border-radius:9999px;background:#ececec;color:#333333" style-hover="background:#e2e2e2">{{ p.name }}</a>
+    </sc-for>
+  </div>
+</section>
+
+<section class="flush" style="max-width:1200px;margin:0 auto;padding:0 24px 112px;display:flex;flex-direction:column">
+  <sc-for list="{{ programs }}" as="p" hint-placeholder-count="5">
+    <article id="{{ p.id }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center;padding:64px 0;border-top:1px solid #e2e2e2;scroll-margin-top:64px">
+      <div class="ph" style="height:400px;border-radius:8px;overflow:hidden">
+        <div class="pic" role="img" aria-label="프로그램 사진" style="background-image:url({{ p.src }})"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:1.4px">{{ p.num }} · {{ p.label }}</span>
+        <h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.6px;line-height:1.3">{{ p.name }}</h2>
+        <p style="margin:0;font-size:18px;font-weight:700;line-height:1.5">{{ p.title }}</p>
+        <p style="margin:0;font-size:15px;line-height:1.75;color:#555555">{{ p.desc }}</p>
+        <div style="display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px 16px;font-size:14px;padding:20px 0;border-top:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2">
+          <span style="font-weight:700">대상</span><span style="color:#555555">{{ p.target }}</span>
+          <span style="font-weight:700">활동</span><span style="color:#555555">{{ p.acts }}</span>
+          <span style="font-weight:700">성과</span><span style="color:#555555">{{ p.result }}</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="join.html#form" style="background:#121212;color:#fff;font-weight:700;font-size:14px;padding:12px 26px;border-radius:500px;white-space:nowrap;flex-shrink:0">참여 신청</a>
+          <a href="stories.html" style="white-space:nowrap;flex-shrink:0;border:1px solid #6a6a6a;font-weight:700;font-size:14px;padding:11px 24px;border-radius:500px">관련 이야기</a>
+        </div>
+      </div>
+    </article>
+  </sc-for>
+</section>
+
+<footer style="max-width:1200px;margin:0 auto;padding:64px 24px 40px">
+  <div class="iux-foot-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid #e2e2e2">
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">비전</span>
+      <a href="#" style="color:#555555">우리의 방식</a>
+      <a href="#" style="color:#555555">사회적 임팩트</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">이야기</span>
+      <a href="#" style="color:#555555">사람들의 여정</a>
+      <a href="#" style="color:#555555">봉사와 기부</a>
+      <a href="#" style="color:#555555">긴급 지원</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">프로그램</span>
+      <a href="#" style="color:#555555">디지털 이음</a>
+      <a href="#" style="color:#555555">세대 이음</a>
+      <a href="#" style="color:#555555">일자리 이음</a>
+      <a href="#" style="color:#555555">지역 이음</a>
+      <a href="#" style="color:#555555">미래 이음</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+      <span style="font-weight:700">소식</span>
+      <a href="#" style="color:#555555">보도자료</a>
+      <a href="#" style="color:#555555">소셜 미디어</a>
+    </div>
+  </div>
+  <div class="iux-foot-bot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:12px;color:#6a6a6a">
+    <span>© 2026 사회적기업 이음새. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#" style="color:#6a6a6a">개인정보처리방침</a>
+      <a href="#" style="color:#6a6a6a">이용약관</a>
+      <a href="#" style="color:#6a6a6a">문의하기</a>
+    </div>
+  </div>
+</footer><div class="iux-scrim" data-iux-close=""></div>
+<aside class="iux-drawer" id="iux-drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="iux-drawer-top">
+    <a href="index.html" class="iux-drawer-logo" data-iux-close=""><span style="display:flex;align-items:center"><span style="width:18px;height:18px;border-radius:50%;background:#ff7a00"></span><span style="width:18px;height:18px;border-radius:50%;border:3px solid #ff7a00;margin-left:-6px"></span></span><b>이음새</b></a>
+    <button type="button" class="iux-close" aria-label="메뉴 닫기" data-iux-close=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <nav>
+    <a href="vision.html" data-iux-close="">비전</a>
+    <a href="programs.html" data-iux-close="">프로그램</a>
+    <a href="impact.html" data-iux-close="">임팩트</a>
+    <a href="stories.html" data-iux-close="">이야기</a>
+    <a href="news.html" data-iux-close="">소식</a>
+  </nav>
+  <div class="iux-drawer-cta"><a href="join.html" data-iux-close="">함께하기</a></div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PROGRAMS = [
+  { name: '디지털 이음', label: 'DIGITAL', title: '누구도 기술에서 소외되지 않도록', desc: '청년 멘토와 디지털 취약 계층을 1:1로 연결해 스마트폰, 키오스크, 온라인 행정 등 생활 속 디지털 역량을 함께 키웁니다.', target: '65세 이상 어르신, 디지털 취약 계층', acts: '1:1 멘토링, 키오스크 실습, 찾아가는 교실', result: '누적 수강생 10,000명', img: '04' },
+  { name: '세대 이음', label: 'GENERATION', title: '세대의 경험을 서로의 자산으로', desc: '어르신의 지혜와 청년의 아이디어가 만나 지역 문제를 함께 풀어 가는 공동 프로젝트입니다.', target: '청년(19–34세)과 어르신 짝꿍', acts: '공동 프로젝트, 기록 인터뷰, 세대 공감 워크숍', result: '3기 120팀 활동', img: '05' },
+  { name: '일자리 이음', label: 'WORK', title: '다시 일할 수 있는 다리를 놓다', desc: '경력 단절 여성, 장애인, 자립준비청년에게 직무 교육과 지역 기업 채용을 연결합니다.', target: '경력 단절 여성, 장애인, 자립준비청년', acts: '직무 교육, 현장 실습, 채용 연계', result: '취업 연계 1,800명', img: '06' },
+  { name: '지역 이음', label: 'LOCAL', title: '작은 마을에 큰 연결을', desc: '지역 소상공인과 주민, 공공기관을 연결해 지속 가능한 마을 경제를 만듭니다.', target: '원도심 소상공인, 마을 공동체', acts: '상권 컨설팅, 마을 장터, 공유 공간 운영', result: '5개 지역 거점 운영', img: '07' },
+  { name: '미래 이음', label: 'FUTURE', title: '아이들의 내일을 오늘 잇다', desc: '소외 지역 청소년에게 코딩, 환경, 창업 교육과 멘토를 연결합니다.', target: '농산어촌 및 소외 지역 청소년', acts: '코딩·환경 교육, 해커톤, 진로 멘토링', result: '청소년 3,400명 참여', img: '08' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { programs: PROGRAMS.map((p, i) => ({ ...p, id: 'p' + i, num: String(i + 1).padStart(2, '0'), src: 'img/' + p.img + '.webp' })) };
+  }
+}
+</script>
+</body>
+</html>
