@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IUX ART</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="캐리커처·페이스페인팅·캘리그라피 등 찾아가는 라이브 아트 IUX ART 홈페이지 시안">
+<script>/* 주소 끝에 / 가 없으면 붙여서 사진 경로가 깨지지 않게 */(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash);})();</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--k:#000;--w:#fff;--g1:#f4f4f4;--g2:#767676;--pad:6.5vw;--blue:#4f7cff;--pink:#ee3e62;--indigo:#4b50e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:#000;font:400 16px/1.5 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
+a{color:inherit;text-decoration:none;cursor:default}.car a{cursor:inherit}/* 샘플용: 모든 링크 제거 */img{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}button{cursor:pointer}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;width:24px;height:24px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:20px;letter-spacing:.01em;white-space:nowrap;line-height:1}
+.logo svg{width:28px;height:28px;fill:currentColor;stroke:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:30;height:80px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;transition:background .3s}
+.hd.on{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.hd>:last-child{justify-self:end;font-weight:500;padding:10px 0}
+.ic{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px}
+</style>
+<header class="hd" id="hd">
+  <button class="ic" id="menuOpen" aria-label="전체 메뉴 열기" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  <a class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0a17 17 0 1 1 0 34 17 17 0 0 1 0-34ZM7 17v7a2 2 0 0 0 5 0v-7a2 2 0 0 0-5 0Zm7.500-6v13a2 2 0 0 0 5 0V11a2 2 0 0 0-5 0ZM22 14v10a2 2 0 0 0 5 0V14a2 2 0 0 0-5 0Z"/></svg>IUX ART</a>
+  <a>행사 문의</a>
+</header>
+
+<main id="top">
+<style>
+.dark{background:#000;color:#fff}
+.hero{padding:150px 0 110px;overflow:hidden;position:relative}
+.car{overflow:hidden;touch-action:pan-y;cursor:grab}
+.track{display:flex;will-change:transform}
+.track.mv{transition:transform .8s cubic-bezier(.4,0,.1,1)}
+.hs{flex:none;width:min(710px,80vw);height:min(400px,64vw);margin-right:30px;border-radius:10px;overflow:hidden;position:relative;display:block;color:#fff;background:#1a1a1a}
+.hs::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.hs div{position:absolute;z-index:1;left:36px;bottom:36px;right:100px}
+.hs p{font-size:17px;opacity:.9}.hs h3{font-size:clamp(24px,2.3vw,32px);line-height:1.35}
+.go{position:absolute;z-index:1;right:30px;bottom:30px;width:48px;height:48px;border-radius:50%;background:rgba(90,90,90,.75);display:grid;place-items:center;transition:background .2s}
+a:hover .go{background:#fff;color:#000}
+.tags{display:flex;width:max-content;margin-top:30px;animation:run 70s linear infinite}
+.stop .tags,.tags:hover,.tags:focus-within{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.tg{flex:none;width:180px;height:180px;margin-right:30px;border-radius:8px;position:relative;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#333 center/cover;overflow:hidden}
+.tg.w{width:320px}
+.tg::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.08) 40%,rgba(0,0,0,.8));transition:opacity .2s}.tg.s::before{background:none}.tg:hover::before{opacity:.75}
+.tg>*{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.65)}.tg.s>*{text-shadow:none}.tg small{font-size:13px;opacity:.85}.tg h3{font-size:20px;font-weight:500;line-height:1.4}
+.tg i{position:absolute;right:20px;top:18px;font:500 24px/1.2 "Noto Sans KR"}.tg i svg{margin-top:2px;width:22px}
+.tg em{position:absolute;top:20px;left:20px;right:20px;font-style:normal;font-size:13px}
+.pp{position:absolute;right:calc(var(--pad) - 52px);bottom:58px;width:44px;height:44px;display:grid;place-items:center}
+.pp span{width:30px;height:30px;border-radius:50%;background:#333;display:grid;place-items:center}
+.pp svg{width:14px;height:14px;fill:#fff;stroke:none}
+@media(max-width:760px){.hero{padding:110px 0 90px}.hs,.tg{margin-right:12px}.hs div{left:22px;bottom:22px;right:76px}.go{right:18px;bottom:20px}.tags{margin-top:12px}.tg{width:140px;height:140px;padding:14px}.tg.w{width:230px}.tg h3{font-size:17px}.tg i{right:14px;top:10px}.tg em{top:14px;left:14px;right:14px}.pp{right:12px;bottom:34px}}
+</style>
+<section class="hero dark" id="hero" aria-label="추천 프로그램">
+  <h1 class="sr">IUX ART — 찾아가는 라이브 아트</h1>
+  <div class="car" id="heroCar"><div class="track"></div></div>
+  <div class="tags" id="tags"></div>
+  <button class="pp" id="pp" aria-label="슬라이드 정지"><span><svg viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></span></button>
+</section>
+
+<style>
+.vis{height:230vh;font-size:clamp(23px,2.55vw,36px);line-height:1.5}
+.vs{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--pad);display:flex;flex-direction:column;justify-content:center}
+.vis i{font-style:normal}.vis u{text-decoration:none;display:inline-block;white-space:nowrap}.vis u span{display:inline-block;opacity:.16;will-change:transform,opacity}
+.news{background:linear-gradient(#000 45%,#fff 96%);padding-bottom:20px;position:relative}
+.ns{flex:none;width:min(840px,86vw);margin-right:24px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;position:relative;color:#fff;transform:scale(.88);transition:transform .8s;background:#111}
+.ns.c{transform:none}
+.ns::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85) 75%)}
+.ns div{position:absolute;z-index:1;left:60px;right:60px;bottom:44px}
+.ns p{font-size:14px;font-weight:500}.ns time{opacity:.75;font-weight:400;margin-left:12px}
+.ns h3{font-size:clamp(20px,2.15vw,30px);line-height:1.4;margin-top:6px}
+.nb{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;color:#000}
+.bar{width:min(620px,52vw);height:6px;border-radius:3px;background:#a3a3a3;overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:#000;border-radius:3px;transition:transform .8s}
+.nb .ic{margin:0}
+@media(max-width:760px){.vis{height:200vh}.vs{padding:0 24px}.ns{aspect-ratio:4/5;margin-right:8px}.ns div{left:24px;right:24px;bottom:26px}}
+</style>
+<section class="vis dark" id="vis" aria-label="IUX ART 비전">
+  <div class="vs"><p>“좋은 행사는</p><p>오래 기억되는 장면 하나를 남깁니다.</p><p>우리는 그 장면을</p><p>손님 손에 들려 보내는 일을 합니다.”</p></div>
+</section>
+<section class="news" id="news">
+  <h2 class="sr">IUX ART 주요 소식</h2>
+  <div class="car" id="newsCar"><div class="track"></div></div>
+  <div class="nb"><button class="ic" id="np" aria-label="이전 소식"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="bar"><i id="nbar"></i></div><button class="ic" id="nn" aria-label="다음 소식"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</section>
+
+<style>
+.feed{padding:120px var(--pad) 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 24px;align-items:start}
+.side{position:sticky;top:130px}
+.side h2{font-size:clamp(22px,1.7vw,24px);line-height:1.5}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px}
+.pills button{height:46px;padding:0 20px;border-radius:23px;background:var(--g1);font-size:14px;white-space:nowrap;transition:background .2s}
+.pills button:hover{background:#e6e6e6}.pills [aria-pressed=true]{background:#222;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cols>div{display:grid;gap:16px}
+.cd{display:block;border-radius:10px;overflow:hidden;background:var(--g1)}
+.cd figure{margin:0;overflow:hidden;position:relative}.cd img{height:auto;transition:transform .5s}.cd:hover img{transform:scale(1.04)}
+.cd.b{background:#000;color:#fff}.cd.b figure::after{content:"";position:absolute;inset:auto 0 -1px;height:60px;background:linear-gradient(transparent,#000)}
+.cd div{padding:22px 24px 24px}.cd h3{font-size:20px;line-height:1.5}
+.cd p{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;font-weight:500}.cd time{color:var(--g2);font-weight:400}.cd.b time{color:#9a9a9a}
+.more{grid-column:2;justify-self:end;margin-top:40px;height:54px;padding:0 58px;border-radius:27px;background:#efefef;font-weight:500}.more:hover{background:#e2e2e2}.more[hidden]{display:none}
+@media(max-width:900px){.feed{grid-template-columns:minmax(0,1fr);padding:80px 24px 30px}.side{position:static}.pills{flex-direction:row;overflow-x:auto;gap:8px;margin:24px -24px 24px;padding:4px 24px;scrollbar-width:none}.pills button{flex:none}.more{grid-column:1;justify-self:center}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="feed" id="feed">
+  <div class="side"><h2>IUX ART가 만드는,<br>행사의 장면을 만나다</h2><div class="pills" id="pills" role="group" aria-label="소식 분류"></div></div>
+  <div class="cols" id="cols" aria-live="polite"></div>
+  <button class="more" id="more">더보기</button>
+</section>
+
+<style>
+.dock{position:sticky;bottom:30px;z-index:20;display:flex;justify-content:center;gap:8px;padding:0 16px;margin-bottom:30px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.sb{width:min(420px,100%);height:54px;border-radius:27px;display:flex;align-items:center;padding:0 16px 0 24px;position:relative;background:rgba(226,226,226,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .3s,color .3s}
+.sb input{flex:1;height:100%;outline:0;font-size:17px}.sb input::placeholder{color:currentColor;opacity:.65}.sb input::-webkit-search-cancel-button{display:none}
+.sb:focus-within{box-shadow:0 0 0 2px var(--blue)}
+.pk{flex:none;width:54px;height:54px;border-radius:50%;background:rgba(226,226,226,.82);color:#2453e6;font-weight:700;font-size:13px;line-height:1.1;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .3s,color .3s}
+.dock.d .sb{background:rgba(58,58,58,.82);color:#fff}.dock.d .pk{background:rgba(58,58,58,.82);color:#7f9dff}
+.res{position:absolute;left:0;right:0;bottom:64px;background:#fff;color:#000;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.28);max-height:min(420px,60vh);overflow:auto;padding:10px}
+.res[hidden]{display:none}
+.res a{display:flex;gap:12px;padding:12px 14px;border-radius:10px;font-size:15px}.res a:hover,.res a:focus-visible{background:var(--g1)}.res small{flex:none;width:60px;color:var(--g2);font-size:13px;line-height:23px}.res p{padding:14px;font-size:15px}
+</style>
+<div class="dock d" id="dock">
+  <form class="sb" id="sf" role="search"><input id="q" type="search" placeholder="무엇을 찾고 있나요?" aria-label="통합 검색" autocomplete="off"><button class="ic" style="margin:0 -8px 0 0" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button><div class="res" id="res" hidden></div></form>
+  <button class="pk" id="pick" aria-haspopup="dialog" aria-label="행사에 맞는 프로그램 추천받기">행사<br>PICK</button>
+</div>
+</main>
+
+<style>
+.ft{padding:48px var(--pad) 40px;font-size:14px}
+.f1{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:24px;border-bottom:1px solid #444}
+.f1 .logo{font-size:24px}.f1 .logo svg{width:34px;height:34px}.f1 div{display:flex;gap:24px}
+.f2{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:28px;padding:30px 0 24px}
+.f2 ul{display:grid;grid-template-columns:repeat(3,auto);gap:4px 48px}.f2 ul a{display:block;padding:6px 0;color:#d0d0d0}.f2 a:hover{color:#fff}.f2 b{font-weight:700;color:#fff}
+.gs{position:relative;width:220px}.gs>button{width:100%;height:54px;border:1px solid #777;border-radius:8px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.gs svg{width:16px;height:16px}.gs ul{display:block;position:absolute;left:0;right:0;bottom:60px;background:#1c1c1c;border:1px solid #777;border-radius:8px;padding:8px 0}.gs ul[hidden]{display:none}.gs ul a{padding:10px 18px;font-size:15px}
+.ft address{font-style:normal;color:#9a9a9a;font-size:13px;line-height:1.8}
+@media(max-width:900px){.ft{padding:40px 24px}.f2 ul{gap:4px 24px}}
+</style>
+<footer class="ft dark">
+  <div class="f1"><a class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0a17 17 0 1 1 0 34 17 17 0 0 1 0-34ZM7 17v7a2 2 0 0 0 5 0v-7a2 2 0 0 0-5 0Zm7.500-6v13a2 2 0 0 0 5 0V11a2 2 0 0 0-5 0ZM22 14v10a2 2 0 0 0 5 0V14a2 2 0 0 0-5 0Z"/></svg>IUX ART</a>
+  <div><a>네이버 블로그</a><a>행사 스토리</a></div></div>
+  <div class="f2">
+    <ul><li><a>회사소개</a></li><li><a><b>행사 견적 문의</b></a></li><li><a>자주 묻는 질문</a></li><li><a>새소식</a></li><li><a>작품 갤러리</a></li><li><a>작가 로그인</a></li></ul>
+    <div class="gs"><button id="gsb" aria-expanded="false" aria-controls="gsl">관련 사이트<svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button><ul id="gsl" hidden><li><a>IUX ART</a></li><li><a>IUX STUDIO</a></li><li><a>IUX Photo</a></li><li><a>IUX Work</a></li></ul></div>
+  </div>
+  <address>고객센터 010-6601-6143 (연중무휴 08:00~22:00) · art@iux.kr<br>상호 다마유(IUX ART · 아이유엑스 아트) · 대표 손금왕 · 사업자등록번호 424-41-01509 · 경기도 과천시 과천대로8길 65<br>© COPYRIGHT 2026 IUX ART, ALL RIGHTS RESERVED.</address>
+</footer>
+
+<style>
+dialog{border:0;padding:0;color:#000;background:#fff;max-width:none;max-height:none}
+#menu{width:100%;height:100%;overflow:auto;padding-bottom:90px}
+#menu .hd{position:sticky;top:0;color:#000;background:#fff}
+.mb{display:grid;grid-template-columns:292px minmax(0,1fr);gap:24px;padding:24px var(--pad) 40px}
+.mn>div,.mn>a{display:block}.mn button,.mn>a{font-size:23px;font-weight:500;line-height:54px;display:flex;align-items:center;gap:14px}
+.mn button svg{width:14px;height:14px;transition:transform .2s}.mn [aria-expanded=true] svg{transform:rotate(180deg)}
+.mn ul{padding:2px 0 12px}.mn ul a{display:block;padding:7px 0;color:#444}.mn ul a:hover{color:#000;text-decoration:underline}
+.mn>a{border-top:1px solid #bbb;margin-top:6px;padding-top:10px}
+.mr h2{font-size:17px;font-weight:500;margin:0 0 14px}.mr section{margin-bottom:40px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch a{background:var(--g1);border-radius:10px;padding:11px 17px;font-size:14px}.ch a:hover{background:#222;color:#fff}
+.ti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ti a{position:relative;aspect-ratio:220/122;border-radius:8px;overflow:hidden;color:#fff}
+.ti a::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.25))}.ti b{position:absolute;z-index:1;left:16px;top:14px;font-weight:500;font-size:17px}.ti svg{position:absolute;z-index:1;right:16px;bottom:14px;width:18px}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 12px}.pg dt{font-size:13px;color:var(--g2);margin-bottom:8px}.pg a{display:block;padding:6px 0}.pg a:hover{text-decoration:underline}
+.mf{position:fixed;inset:auto 0 0;background:var(--g1);padding:0 var(--pad);z-index:31}.mf button{height:58px;font-weight:500;font-size:17px;display:flex;align-items:center;gap:16px}.mf button span{font-size:24px;font-weight:400}.mf p{padding-bottom:20px;line-height:1.9}.mf p[hidden]{display:none}
+#pd{margin:auto;width:min(620px,calc(100% - 32px));max-height:86vh;border-radius:20px;padding:32px;overflow:auto}#pd::backdrop{background:rgba(0,0,0,.6)}
+#pd h2{font-size:24px;font-weight:500;padding-right:50px}#pd>.ic{position:absolute;right:20px;top:24px}
+#pt{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}#pt button{height:44px;padding:0 18px;border-radius:22px;background:var(--g1);font-size:15px}#pt [aria-pressed=true]{background:#222;color:#fff}
+#pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#pr a{border-radius:10px;overflow:hidden;background:#000;color:#fff}#pr img{aspect-ratio:4/3;height:auto}#pr span{display:block;padding:12px 14px 16px;font-weight:500}
+.cta{display:block;margin-top:20px;height:54px;line-height:54px;border-radius:27px;background:#222;color:#fff;text-align:center;font-weight:500}
+@media(max-width:900px){.mb{grid-template-columns:minmax(0,1fr);padding:16px 24px 40px}.ti{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.hd,.mf{padding-inline:24px}}
+@media(max-width:480px){.ti b{font-size:15px}#pd{padding:26px 20px}#pr{gap:8px}#pr span{font-size:14px;padding:10px}}
+</style>
+<dialog id="menu" aria-label="전체 메뉴">
+  <div class="hd"><button class="ic" id="menuClose" aria-label="전체 메뉴 닫기"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg></button><span class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill-rule="evenodd" d="M17 0a17 17 0 1 1 0 34 17 17 0 0 1 0-34ZM7 17v7a2 2 0 0 0 5 0v-7a2 2 0 0 0-5 0Zm7.500-6v13a2 2 0 0 0 5 0V11a2 2 0 0 0-5 0ZM22 14v10a2 2 0 0 0 5 0V14a2 2 0 0 0-5 0Z"/></svg>IUX ART</span><a>행사 문의</a></div>
+  <div class="mb"><nav class="mn" id="mn" aria-label="전체 메뉴"></nav><div class="mr">
+    <section><h2>추천 태그로 탐색하기</h2><div class="ch" id="ch"></div></section>
+    <section><h2>IUX ART에 대해 더 알아보기</h2><div class="ti" id="ti"></div></section>
+    <section><h2>프로그램 소개</h2><dl class="pg" id="pg"></dl></section>
+  </div></div>
+  <div class="mf"><button id="mfb" aria-expanded="false">행사 문의 바로가기 <span aria-hidden="true">+</span></button><p id="mfp" hidden>전화 <a>010-6601-6143</a> (연중무휴 08:00~22:00)<br>이메일 <a>art@iux.kr</a></p></div>
+</dialog>
+<dialog id="pd" aria-labelledby="pdh"><h2 id="pdh">어떤 행사를 준비하세요?</h2><button class="ic" id="pdc" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg></button><div id="pt" role="group" aria-label="행사 종류"></div><div id="pr" aria-live="polite"></div><a class="cta">이 구성으로 문의하기</a></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>';
+// 프로그램 [이름, 분류, 페이지, 이미지]
+const P=[['캐리커처','그림','event-caricature.html','h-cari'],['페이스페인팅','그림','event-facepainting.html','h-face'],['혁필화','그림','event-hyukpil.html','h-hyuk'],['커스텀 페인팅','그림','event-custompaint.html','h-custom'],['캘리그라피','글씨','event-calligraphy.html','h-calli'],['헤나','뷰티','event-henna.html','c-hc-live-01'],['손마사지 & 네일아트','뷰티','event-handcare.html','c-hc-live-01'],['타로카드','운세','event-tarot.html','h-tarot'],['손금 & 관상','운세','event-palm.html','c-tr-booth'],['체험 행사','체험','kit.html','h-kit'],['비즈공예','체험','event-beads.html','c-bd-kids'],['빼빼로 만들기','체험','event-pepero.html','c-pp-hero'],['요술풍선 삐에로','공연','event-balloon.html','h-ball'],['라이브 공연','공연','event-show.html','c-show-poster']];
+const by=n=>P.find(p=>p[0]===n);
+// 메인 슬라이드 [윗줄, 제목, 프로그램]
+const H=[['현장에서 바로 완성','캐리커처'],['볼과 손등에 그리는','페이스페인팅'],['가죽 붓으로 쓰는 이름 그림','혁필화'],['직접 만들어 가져가는','체험 행사'],['이름 한 줄도 작품이 되는','캘리그라피'],['즉석 풍선 아트와 마술','요술풍선 삐에로'],['접시와 에코백에 담는 브랜드','커스텀 페인팅'],['가장 오래 머무는 부스','타로카드']];
+// 태그 타일 [윗줄, 제목, 링크, 배경, 넓게, 화살표]
+const G=[['회사소개','IUX ART','about.html','l',1,1],['','타로카드','event-tarot.html','a',0,0],['','비즈공예','event-beads.html','b',0,0],['만들기','체험 행사','kit.html','c',1,1],['','라이브 공연','event-show.html','d',0,0],['뷰티','손마사지 & 네일아트','event-handcare.html','e',1,0],['기업 행사','종근당 행사 페이스페인팅 출장 후기','story/2026-12-25-iux-ckd-facepainting.html','#ee3e62',1,2],['브랜드','커스텀 페인팅','event-custompaint.html','f',0,0],['','요술풍선','event-balloon.html','g',0,0],['어린이 행사','페이스페인팅','event-facepainting.html','h',1,1],['','캘리그라피','event-calligraphy.html','i',0,0],['','빼빼로 만들기','event-pepero.html','j',0,0],['','행사 견적 받기','quote.html','#4b50e0',1,1],['','혁필화','event-hyukpil.html','k',0,0]];
+// 소식 [분류, 날짜, 제목, 스토리 파일, 이미지]
+const N=[
+['행사 제안','2026-12-31','유치원·학원 수료식, 이름 넣은 포인트 캐리커처로 한 해를 기념해요','story/2026-12-30-iux-graduation-point-caricature.html','cc-point-2612-01'],
+['전시 소식','2026-12-31','서울 롯데뮤지엄 미셸 들라크루아 특별전, 기간·관람료 정리','story/2026-12-30-seoul-lotte-museum-michel-delacroix.html','cc-couple-heart'],
+['행사 제안','2026-12-30','설 명절·외국인 손님 행사, 혁필화로 한글 이름 그림 선물하기','story/2026-12-29-iux-lunar-newyear-foreign-guest-hyukpil.html','hp-tiger'],
+['행사 제안','2026-12-28','새해·발렌타인 커플 이벤트, 둘만의 기념일을 그림으로','story/2026-12-27-iux-new-year-couple-caricature.html','cc-couple-window'],
+['행사 제안','2026-12-27','겨울방학 가족 행사, 요술풍선 삐에로와 페이스페인팅으로 웃음 채우기','story/2026-12-26-iux-winter-family-balloon-facepaint.html','bl-swan-kid'],
+['행사 후기','2026-12-25','종근당 행사 페이스페인팅 출장 후기, 기업 CI 맞춤 도안까지','story/2026-12-25-iux-ckd-facepainting.html','ckd-booth'],
+['행사 후기','2026-12-25','한국오츠카제약 가족 송년의 밤 체험 부스 후기','story/2026-12-25-iux-otsuka-yearend-keycap.html','kit-yearend-01'],
+['행사 제안','2026-12-25','신년회·새해 행사, 손금·관상 운세 부스로 덕담 나누기','story/2026-12-24-iux-newyear-palm-reading.html','tr-booth'],
+['행사 제안','2026-12-24','졸업식·종업식, 캘리그라피 응원 메시지로 마음 전하기','story/2026-12-23-iux-graduation-calligraphy.html','ar-eunseo-calli'],
+['행사 제안','2026-12-23','시무식·신년회, 회사 로고 커스텀 페인팅 접시로 새해 기념품 만들기','story/2026-12-22-iux-newyear-custom-painting.html','cp-plate-logo'],
+['체험','2026-12-22','크리스마스 파티·송년 워크숍, 손님이 직접 만드는 빼빼로 체험','story/2026-12-21-iux-christmas-pepero-diy.html','pp-hero'],
+['행사 제안','2026-12-21','연말 임직원 힐링데이, 손마사지 & 네일아트 부스로 쉼표 선물하기','story/2026-12-20-iux-yearend-handcare-healing.html','hc-live-01'],
+['행사 후기','2026-12-19','기업 가족 초청 행사 페이스페인팅, 회사 로고 도안으로 브랜드까지','story/2026-12-19-iux-corporate-family-facepainting.html','fp-jk-13'],
+['체험','2026-12-18','겨울방학 어린이 행사, 비즈 만들기와 어린이 캐리커처로 채우는 법','story/2026-12-17-iux-winter-kids-beads-caricature.html','bd-kids'],
+['행사 제안','2026-12-17','백화점·쇼핑몰 연말 고객 이벤트, 컬러 캐리커처 부스 만드는 법','story/2026-12-16-iux-mall-color-caricature.html','field-261206-06'],
+['체험','2026-12-25','부산119안전체험관 겨울방학 무료 체험, 코스·예약 방법 정리','story/2026-12-24-busan-119-safety-center.html','fp-jellyfish'],
+['전시 소식','2026-12-26','국립중앙박물관 돈황 사경 특별공개, 1월 24일까지 관람 정보','story/2026-12-25-seoul-nmk-dunhuang-sutra.html','lv-cari-01'],
+['전시 소식','2026-12-26','국립중앙박물관 서양 고지도 속 한국 기증유물전 무료 관람','story/2026-12-25-seoul-nmk-western-old-maps.html','work-parents'],
+['전시 소식','2026-12-24','부산 KT&G 상상마당 한글 전시 가갸거겨고! 관람 정보','story/2026-12-23-busan-sangsangmadang-gagya.html','cl-canvas-logo'],
+['현장 사진','2026-12-06','현장에서 그린 흑백 커플 캐리커처','artists.html','field-261206-02'],
+['현장 사진','2026-12-06','완성된 캐리커처를 들고 찍은 기념사진','artists.html','field-261206-01'],
+['현장 사진','2026-12-05','털모자를 쓴 아이 컬러 캐리커처','artists.html','field-261205-01']
+].sort((a,b)=>b[1].localeCompare(a[1]));
+const esc=s=>s.replace(/&/g,'&amp;');
+
+// 무한 슬라이드
+const cars=[];
+function car(box,html,cls,ms,on){
+  const tr=box.firstElementChild,n=html.length;tr.innerHTML=html.join('').repeat(3);
+  const s=[...tr.children];let i=n,x0=null,dx=0,moved=0;
+  s.forEach((e,k)=>{if(k<n||k>=2*n){e.setAttribute('aria-hidden','true');e.tabIndex=-1}e.draggable=false;e.addEventListener('focus',()=>{if(k>=n&&k<2*n){i=k;box.scrollLeft=0;put(1)}})});
+  const put=a=>{tr.classList.toggle('mv',!!a);const e=s[i];tr.style.transform=`translateX(${(box.clientWidth-e.offsetWidth)/2-e.offsetLeft+tr.offsetLeft+dx}px)`;s.forEach((q,k)=>q.classList.toggle('c',k%n===i%n));on&&on(i%n,n)};
+  const wrap=()=>{if(i<n||i>=2*n){i=i%n+n;s.forEach(q=>q.style.transition='none');put(0);tr.offsetWidth;s.forEach(q=>q.style.transition='')}};
+  const go=d=>{wrap();tr.offsetWidth;i+=d;put(1)};
+  let t;const play=()=>{clearInterval(t);if(!still&&!paused)t=setInterval(()=>{if(!document.hidden&&x0===null&&!box.contains(document.activeElement))go(1)},ms)};
+  box.addEventListener('pointerdown',e=>{x0=e.clientX;moved=0;wrap()});
+  addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){moved=1;put(0)}});
+  const up=()=>{if(x0===null)return;const d=dx;x0=null;dx=0;if(moved){i+=d<-50?1:d>50?-1:0;put(1)}play()};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  box.addEventListener('click',e=>{if(moved){e.preventDefault();moved=0}},true);
+  box.addEventListener('dragstart',e=>e.preventDefault());
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1);s[i%n+n].focus({preventScroll:true})}});
+  new ResizeObserver(()=>put(0)).observe(box);put(0);
+  const c={go:d=>{go(d);play()},play};cars.push(c);return c;
+}
+let paused=still;
+$('tags').innerHTML=[0,1].map(k=>G.map(([s,t,u,b,w,a])=>`<a class="tg${w?' w':''}${b[0]==='#'?' s':''}" ${k?'aria-hidden="true" tabindex="-1"':''} style="background-${b[0]==='#'?'color:'+b:`image:url(img/tile-${b}.webp)`}">${a===2?`<em>${t}</em><h3>인기 콘텐츠</h3>`:`<i aria-hidden="true">${a?arrow:'#'}</i>${s?`<small>${s}</small>`:''}<h3>${esc(t)}</h3>`}</a>`).join('')).join('');
+const c1=car($('heroCar'),H.map(([s,t])=>{const p=by(t);return `<a class="hs"><img src="img/${p[3]}.webp" alt=""><div><p>${s}</p><h3>${t}</h3></div><span class="go">${arrow}</span></a>`}),'hs',4000);
+const top5=[['n-otsuka','kit-yearend-01'],['n-hyuk','hp-tiger'],['n-ckd','ckd-booth'],['n-point','cc-point-2612-01'],['n-couple','cc-couple-window']].map(([im,c])=>[im,N.find(x=>x[4]===c)]);
+const c2=car($('newsCar'),top5.map(([im,x])=>`<a class="ns"><img src="img/${im}.webp" alt=""><div><p>${x[0]}<time>${x[1]}</time></p><h3>${esc(x[2])}</h3></div></a>`),'ns',5000,(i,n)=>{$('nbar').style.transform=`translateX(${i*100}%)`;$('nbar').style.width=100/n+'%'});
+c1.play();c2.play();$('np').onclick=()=>c2.go(-1);$('nn').onclick=()=>c2.go(1);
+const pp=()=>{$('hero').classList.toggle('stop',paused);$('pp').ariaLabel=paused?'슬라이드 재생':'슬라이드 정지';$('pp').querySelector('path').setAttribute('d',paused?'M4 2l8 5-8 5z':'M3 2h3v10H3zM8 2h3v10H8z');cars.forEach(c=>c.play())};
+pp();$('pp').onclick=()=>{paused=!paused;pp()};
+
+// 비전 문구
+const ch=[];$('vis').querySelectorAll('p').forEach(p=>{const s=p.textContent;p.innerHTML=`<b class="sr">${s}</b><i aria-hidden="true">${s.split(' ').map(w=>`<u>${[...w].map(c=>`<span>${c}</span>`).join('')}</u>`).join(' ')}</i>`;ch.push(...p.querySelectorAll('span'))});
+// 스크롤 위치를 부드럽게 따라가며 한 글자씩 떠오름 (위로 올리면 되감김)
+let vk=0,vr=0;const W=7;
+const paint=()=>{const n=ch.length;ch.forEach((c,i)=>{const f=Math.max(0,Math.min(1,(vk*(n+W)-i)/W)),e=1-(1-f)**3;c.style.opacity=.16+.84*e;if(!still){c.style.transform=e<1?`translateY(${(1-e)*.55}em)`:'none';c.style.filter=e<1?`blur(${(1-e)*5}px)`:'none'}})};
+const goal=()=>{const r=$('vis').getBoundingClientRect(),h=innerHeight;return Math.max(0,Math.min(1,(h*.45-r.top)/(r.height-h+h*.25)))};
+const tick=()=>{const g=goal(),d=g-vk;vk=still||Math.abs(d)<.002?g:vk+d*.14;paint();vr=vk===g?0:requestAnimationFrame(tick)};
+const dock=$('dock'),ft=$('news');
+const scr=()=>{$('hd').classList.toggle('on',scrollY>40);if(!vr)vr=requestAnimationFrame(tick);const n=ft.getBoundingClientRect();dock.classList.toggle('d',dock.getBoundingClientRect().top<n.top+n.height*.8)};
+addEventListener('scroll',scr,{passive:true});addEventListener('resize',scr);scr();
+
+// 소식 카드
+const cats=['최신 소식','행사 후기','행사 제안','체험','전시 소식','현장 사진'];let cat=cats[0],lim=13;const one=matchMedia('(max-width:560px)');
+$('pills').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+// 이미지 세로 비율: 두 줄 높이를 맞추는 데 사용
+const Z={"bd-kids": 0.75, "lv-cari-01": 0.96, "tr-booth": 1.2, "show-poster": 0.67, "field-261205-01": 1.2, "ckd-booth": 1.2, "pp-hero": 1.2, "kit-yearend-01": 0.75, "hc-live-01": 0.85, "hp-tiger": 0.75, "fp-jk-13": 1.2, "cp-plate-logo": 0.75, "work-parents": 1.2, "field-261206-06": 1.2, "ar-eunseo-calli": 1.2, "fp-live-heart-eye": 1.2, "cc-point-2612-01": 1.2, "fp-jellyfish": 1.0, "cc-couple-window": 1.2, "cl-canvas-logo": 1.2, "field-261206-01": 1.2, "field-261206-02": 1.2, "bl-swan-kid": 1.13, "cc-couple-heart": 1.2};
+const feed=()=>{const l=N.filter(x=>cat===cats[0]||x[0]===cat),v=l.slice(0,lim),k=one.matches?1:2,cols=Array.from({length:k},()=>''),hh=cols.map(()=>0);v.forEach((x,i)=>{const j=hh.indexOf(Math.min(...hh));hh[j]+=Z[x[4]]+.42;cols[j]+=`<a class="cd${i<4?' b':''}"><figure><img src="img/c-${x[4]}.webp" alt="" style="aspect-ratio:1/${Z[x[4]]}"></figure><div><h3>${esc(x[2])}</h3><p>${x[0]}<time>${x[1]}</time></p></div></a>`});$('cols').innerHTML=cols.map(c=>`<div>${c}</div>`).join('');$('more').hidden=l.length<=lim};
+$('pills').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;lim=13;[...$('pills').children].forEach(q=>q.setAttribute('aria-pressed',q===b));feed()};
+$('more').onclick=()=>{lim+=10;feed()};one.onchange=feed;feed();
+
+// 검색
+const all=[...P.map(p=>['프로그램',p[0],p[2],p[1]]),...N.map(x=>[x[0],x[2],x[3],''])];
+const find=()=>{const q=$('q').value.trim().toLowerCase().replace(/\s/g,''),r=$('res');const l=(q?all.filter(a=>a.join('').toLowerCase().replace(/\s/g,'').includes(q)):all).slice(0,8);r.innerHTML=l.length?l.map(a=>`<a><small>${a[0]}</small><span>${esc(a[1])}</span></a>`).join(''):'<p>찾는 내용이 없어요. 캐리커처, 송년회, 체험처럼 짧게 검색해 보세요.</p>';r.hidden=false};
+$('q').onfocus=$('q').oninput=find;$('sf').onsubmit=e=>{e.preventDefault();find()};
+addEventListener('pointerdown',e=>{if(!$('sf').contains(e.target))$('res').hidden=true;if(!e.target.closest('.gs'))gs(false)});
+$('sf').addEventListener('keydown',e=>{if(e.key==='Escape'){$('res').hidden=true}});
+$('sf').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('sf').contains(e.relatedTarget))$('res').hidden=true});
+function gs(v){$('gsl').hidden=!v;$('gsb').setAttribute('aria-expanded',v)}
+$('gsb').onclick=()=>gs($('gsl').hidden);
+
+// 전체 메뉴
+const M=[['회사소개',[['IUX ART 소개','about.html'],['새소식','news.html']]],['출장 이벤트',[['전체 프로그램','event.html'],...P.slice(0,5).map(p=>[p[0],p[2]])]],['체험 행사',P.filter(p=>p[1]==='체험').map(p=>[p[0]==='체험 행사'?'만들기 체험':p[0],p[2]])],['미디어센터',[['행사 스토리','story/'],['작품 갤러리','artists.html'],['자주 묻는 질문','faq.html']]]];
+$('mn').innerHTML=M.map(([t,l],i)=>`<div><button aria-expanded="false" aria-controls="m${i}">${t}<svg viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg></button><ul id="m${i}" hidden>${l.map(a=>`<li><a>${esc(a[0])}</a></li>`).join('')}</ul></div>`).join('')+`<a>행사 견적 받기</a>`;
+$('mn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.nextElementSibling.hidden;$('mn').querySelectorAll('button').forEach(q=>{q.setAttribute('aria-expanded',q===b&&o);q.nextElementSibling.hidden=!(q===b&&o)})};
+$('ch').innerHTML=P.map(p=>`<a>#${esc(p[0].replace(/ /g,''))}</a>`).join('');
+$('ti').innerHTML=[['작품 갤러리','artists.html','gallery'],['행사 스토리','story/','story'],['만들기 체험','kit.html','kit'],['캐리커처 현장','event-caricature.html','artist'],['회사소개','about.html','about']].map(a=>`<a><img src="img/m-${a[2]}.webp" alt="" loading="lazy"><b>${a[0]}</b><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3M5 3h10v10"/></svg></a>`).join('');
+$('pg').innerHTML=[['그림·글씨',['그림','글씨']],['뷰티',['뷰티']],['운세',['운세']],['체험',['체험']],['공연',['공연']]].map(([t,k])=>`<div><dt>${t}</dt>${P.filter(p=>k.includes(p[1])).map(p=>`<dd><a>${esc(p[0])}</a></dd>`).join('')}</div>`).join('');
+const dlg=(d,o,c)=>{o.onclick=()=>{d.showModal();document.body.classList.add('lock')};c.onclick=()=>d.close();d.addEventListener('close',()=>document.body.classList.remove('lock'));d.addEventListener('click',e=>{if(e.target===d)d.close()})};
+dlg($('menu'),$('menuOpen'),$('menuClose'));dlg($('pd'),$('pick'),$('pdc'));
+$('mfb').onclick=()=>{const p=$('mfp');p.hidden=!p.hidden;$('mfb').setAttribute('aria-expanded',!p.hidden);$('mfb').lastElementChild.textContent=p.hidden?'+':'−'};
+
+// 행사 PICK
+const K=[['기업·송년회',['캐리커처','타로카드','손마사지 & 네일아트']],['어린이·가족',['페이스페인팅','요술풍선 삐에로','체험 행사']],['웨딩·기념일',['캐리커처','캘리그라피','손마사지 & 네일아트']],['축제·지역 행사',['캐리커처','페이스페인팅','요술풍선 삐에로']],['백화점·VIP',['커스텀 페인팅','혁필화','캐리커처']],['설 명절·외국인',['혁필화','캘리그라피','체험 행사']]];
+$('pt').innerHTML=K.map(k=>`<button>${k[0]}</button>`).join('');
+const pk=i=>{[...$('pt').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('pr').innerHTML=K[i][1].map(n=>{const p=by(n);return `<a><img src="img/${p[3]}.webp" alt=""><span>${esc(n)}</span></a>`}).join('')};
+$('pt').onclick=e=>{const i=[...$('pt').children].indexOf(e.target);if(i>-1)pk(i)};pk(0);
+}
+</script>
+</body>
+</html>
