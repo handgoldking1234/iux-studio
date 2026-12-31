@@ -25,6 +25,8 @@ window.SiteReady = (async () => {
     const list = c.works.filter(w => !hide.includes(w.name)).map(w => ({ name: w.name || '프로젝트', cat: w.cat || '', img: w.img || '', link: w.link || '' }));
     // js/content.js 의 샘플 사이트(link 있는 항목): 같은 이름이면 링크를 채우고, 없으면 추가
     list.forEach(w => { if (!w.link) w.link = S.works.find(b => b.name === w.name)?.link || ''; });
+    // 관리자에 예전 기본 썸네일(assets/img/work-*.jpg) 주소가 남아 있으면 js/content.js 의 webp 로 바꿔 보여줍니다. 직접 올린 이미지는 그대로 둡니다.
+    list.forEach(w => { if (/\/assets\/img\/work-[a-z-]+\.jpg$/.test(w.img)) w.img = S.works.find(b => b.name === w.name)?.img || w.img; });
     const extra = S.works.filter(b => b.link && !list.some(w => w.name === b.name));
     list.push(...extra);
     // 순서는 js/content.js 의 works 순서를 따르고, 관리자에만 있는 항목은 그 뒤에 둡니다.
