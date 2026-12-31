@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="sample-pages" content="on">
+<title>바다로 시스템 시안 A</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#ffffff}*{box-sizing:border-box}a{color:#0b62d6;text-decoration:none}a:hover{color:#0a55bb}*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:focus-visible{outline:2px solid #0b62d6;outline-offset:2px}input::placeholder{color:#5d6b80}</style>
+<script src="lib/react.js"></script>
+<script src="lib/react-dom.js"></script>
+<script src="lib/support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="height:100%;display:flex;flex-direction:column">
+<div style="flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#111a2b;color:#c5cfdf;font:500 12px 'Pretendard Variable',Pretendard,sans-serif"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">디자인 시안 · 예시 데이터</span><nav aria-label="시안 선택" style="display:flex;gap:4px"><a href="index.html" aria-current="page" style="background:#fff;color:#111a2b;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap">시안 A</a><a href="b.html" style="color:#c5cfdf;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap">시안 B</a></nav></div>
+<div ref="{{ rootRef }}" style="position:relative;flex:1;min-height:0;display:flex;flex-direction:{{ rootDir }};background:#eef3f9;color:#111a2b;font-family:Manrope,'Pretendard Variable',Pretendard,sans-serif;font-size:14px;letter-spacing:-0.01em;overflow:hidden">
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <aside aria-label="주 메뉴" style="width:244px;flex:none;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:auto">
+      <div style="background:#ffffff;border-radius:8px;padding:20px 12px 12px;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:8px;padding:0 12px 16px">
+          <div style="flex:none;white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-0.03em;color:#0b3f8f">바다로</div>
+        </div>
+        <div onClick="{{ nav.home.go }}" style="display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:6px;font-weight:700;color:{{ nav.home.fg }};background:{{ nav.home.bg }};cursor:pointer" style-hover="color:#0b62d6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg>홈
+        </div>
+        <div onClick="{{ nav.auction.go }}" style="display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:6px;font-weight:700;color:{{ nav.auction.fg }};background:{{ nav.auction.bg }};cursor:pointer" style-hover="color:#0b62d6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"></path><path d="m16 16 6-6"></path><path d="m8 8 6-6"></path><path d="m9 7 8 8"></path><path d="m21 11-8-8"></path></svg>전자경매
+        </div>
+        <div onClick="{{ nav.bi.go }}" style="display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:6px;font-weight:700;color:{{ nav.bi.fg }};background:{{ nav.bi.bg }};cursor:pointer" style-hover="color:#0b62d6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path></svg>시세 · 위판 추이
+        </div>
+        <div onClick="{{ nav.approval.go }}" style="display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:6px;font-weight:700;color:{{ nav.approval.fg }};background:{{ nav.approval.bg }};cursor:pointer" style-hover="color:#0b62d6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span style="flex:1">결재함</span>
+          <span style="font-size:11px;font-weight:700;background:#0b62d6;color:#fff;border-radius:9999px;padding:2px 7px">3</span>
+        </div>
+      </div>
+      <div style="background:#ffffff;border-radius:8px;padding:16px 12px;flex:1;display:flex;flex-direction:column;gap:2px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 12px 12px">
+          <div style="font-weight:700;color:#5d6b80">전체 메뉴</div>
+          <a href="#" style="font-size:12px;font-weight:700;color:#5d6b80">사이트맵</a>
+        </div>
+        <sc-for list="{{ menus }}" as="m" hint-placeholder-count="9">
+          <div>
+            <div onClick="{{ m.toggle }}" style="display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:6px;cursor:pointer;background:{{ m.rowBg }}" style-hover="background:#f2f6fc">
+              <div style="width:36px;height:36px;flex:none;border-radius:4px;background:{{ m.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ m.short }}</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:600;font-size:14px">{{ m.name }}</div>
+                <div style="font-size:12px;color:#5d6b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.meta }}</div>
+              </div>
+            </div>
+            <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;padding:4px 0 8px 60px">
+                <sc-for list="{{ m.subs }}" as="s" hint-placeholder-count="3">
+                  <a href="#" style="display:flex;align-items:center;min-height:36px;font-size:13px;font-weight:600;color:#2b3a52" style-hover="color:#0b62d6">{{ s }}</a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+  </sc-if>
+
+  <main ref="{{ mainRef }}" style="flex:1;min-width:0;min-height:0;overflow:auto;background:#f5f8fc;border-radius:{{ mainRadius }};margin:{{ mainMargin }}">
+    <div style="zoom:{{ zoom }}">
+    <div style="background:linear-gradient(180deg,#d6e7ff 0%,#e8f1ff 55%,#f5f8fc 100%)">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <header style="display:flex;align-items:center;gap:8px;padding:16px 32px">
+          <label style="flex:1;min-width:0;max-width:420px;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:500px;background:#f2f6fc;color:#5d6b80" style-hover="background:#eaf0f8">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input aria-label="화면번호 또는 메뉴 검색" placeholder="화면번호 또는 메뉴 검색" style="all:unset;flex:1;min-width:0;font-size:14px;color:#111a2b">
+            <span style="font-size:11px;font-weight:700;border:1px solid #c9d4e3;border-radius:4px;padding:2px 6px">WP-1020</span>
+          </label>
+          <div style="flex:1"></div>
+          <div style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:500px;background:#fff;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer">여수수협
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:500px;background:#fff;font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer">국동위판장
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </sc-if>
+          
+          
+          <div role="button" aria-label="알림 6건" style="position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#5d6b80;cursor:pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            <span style="position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">6</span>
+          </div>
+          <div onClick="{{ nav.my.go }}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 4px;border-radius:500px;background:#fff;cursor:pointer">
+            <div style="width:32px;height:32px;border-radius:50%;background:#0e8fb8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ initial }}</div>
+            <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;line-height:1.25">
+                <span style="font-weight:700;font-size:13px;white-space:nowrap">{{ userName }}</span>
+                <span style="font-size:11px;color:#5d6b80;white-space:nowrap;font-variant-numeric:tabular-nums">자동 로그아웃 {{ logout }}</span>
+              </div>
+            </sc-if>
+          </div>
+        </header>
+      </sc-if>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <header style="display:flex;flex-direction:column;gap:14px;padding:16px 16px 4px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px">
+              
+              <div style="flex:none;font-size:18px;font-weight:800;letter-spacing:-0.03em;color:#0b3f8f">바다로</div>
+              <div style="min-width:0;font-size:12px;color:#5d6b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ org }}</div>
+            </div>
+            <div role="button" aria-label="알림 6건" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111a2b" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+              <span style="position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">6</span>
+            </div>
+            <div onClick="{{ openMenu }}" role="button" aria-label="전체 메뉴" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%" style-active="background:#e8f1ff">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111a2b" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:500px;background:#fff;box-shadow:0 0 0 1px #d3dcea;color:#111a2b;font-weight:600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input aria-label="화면번호 또는 메뉴 검색" placeholder="화면번호 또는 메뉴 검색" style="all:unset;flex:1;min-width:0;font-size:15px;font-weight:600">
+          </label>
+        </header>
+      </sc-if>
+      <sc-if value="{{ bannerOpen }}" hint-placeholder-val="{{ true }}">
+        <div role="alert" style="margin:{{ bannerMargin }};display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 6px 6px 8px;border-radius:500px;background:#fff;box-shadow:0 0 0 1px #f6d9a6">
+          <span style="flex:none;font-size:11px;font-weight:800;color:#fff;background:#f08c00;border-radius:500px;padding:3px 10px">긴급</span>
+          <span style="flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">10월 9일(목) 02:00~04:00 시스템 정기점검으로 서비스가 일시 중단됩니다.</span>
+          <div onClick="{{ closeBanner }}" role="button" aria-label="긴급공지 닫기" style="flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5d6b80;cursor:pointer" style-hover="background:#f2f6fc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </div>
+        </div>
+      </sc-if>
+      <section style="padding:{{ heroPad }};display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px">
+        <div style="flex:1 1 320px;min-width:0">
+          <div style="font-size:13px;font-weight:700;color:#5d6b80">2026.10.07(수) · 06:40 업데이트</div>
+          <h1 style="margin:6px 0 6px;font-size:{{ h1Size }};font-weight:800;letter-spacing:-0.03em;line-height:1.2;text-wrap:pretty">{{ heroTitle }}</h1>
+          <div style="color:#5d6b80;font-size:15px">{{ heroSub }}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex:none">
+          <div style="height:48px;padding:0 24px;border-radius:500px;background:#0b62d6;color:#fff;font-weight:700;display:flex;align-items:center;cursor:pointer" style-hover="background:#0a55bb;transform:scale(1.02)">매매기록장 등록</div>
+          <div onClick="{{ toggleEdit }}" role="button" aria-pressed="{{ editStr }}" style="height:48px;padding:0 22px;border-radius:500px;border:1px solid {{ editBd }};background:{{ editBg }};color:{{ editFg }};font-weight:700;display:flex;align-items:center;cursor:pointer" style-hover="border-color:#111a2b">{{ editLabel }}</div>
+        </div>
+      </section>
+    </div>
+
+    <div style="padding:{{ pad }};display:flex;flex-direction:column;gap:16px">
+      <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;background:#e8f1ff">
+          <span style="font-size:13px;font-weight:600;margin-right:4px">위젯을 끌어 순서를 바꾸거나 삭제할 수 있습니다. (시안 — 저장되지 않음)</span>
+          <sc-for list="{{ hiddenList }}" as="h" hint-placeholder-count="0">
+            <div onClick="{{ h.restore }}" style="height:30px;padding:0 12px;border-radius:500px;background:#fff;border:1px dashed #0b62d6;color:#0b62d6;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">+ {{ h.name }}</div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ show.stats }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:{{ statCols }};gap:12px;outline:{{ editOutline }};outline-offset:4px;border-radius:8px">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:background 150ms ease-out" style-hover="background:#f4f8fd">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:14px;font-weight:600;color:#5d6b80">{{ s.label }}</div>
+              <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;font-variant-numeric:tabular-nums">{{ s.value }}<span style="font-size:14px;font-weight:600;color:#5d6b80;margin-left:2px">건</span></div>
+              <div style="font-size:12px;font-weight:600;color:{{ s.footColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.foot }}</div>
+            </div>
+            <div style="width:{{ iconBox }};height:{{ iconBox }};flex:none;border-radius:12px;background:{{ s.tint }};color:{{ s.ink }};display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ s.d }}"></path></svg>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ show.kpi }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;outline:{{ editOutline }};outline-offset:-1px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">오늘 위판 요약</div>
+          <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:700;color:#0b62d6;background:#e8f1ff;border-radius:500px;padding:3px 10px">위판 마감</span></sc-if>
+          <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.kpi }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ kpiCols }};gap:12px">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="3">
+            <div style="border-radius:8px;background:#f2f6fc;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:#5d6b80">{{ k.label }}</div>
+              <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</div>
+              <div style="font-size:13px;font-weight:700;color:{{ k.color }};font-variant-numeric:tabular-nums">{{ k.arrow }} {{ k.chg }} <span style="font-weight:500;color:#5d6b80">전일 대비</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:{{ gridCols }};gap:16px">
+        <sc-if value="{{ show.price }}" hint-placeholder-val="{{ true }}">
+        <div ref="{{ priceRef }}" style="grid-column:{{ span2 }};background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 16px 12px;display:flex;flex-direction:column;gap:12px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 4px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">실시간 어종별 경락시세</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b62d6;letter-spacing:0.1em"><span style="width:6px;height:6px;border-radius:50%;background:#0b62d6"></span>LIVE 06:40</div>
+            <div style="flex:1"></div>
+            <label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:500px;background:#f2f6fc;color:#5d6b80;flex:1 1 160px;max-width:220px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input aria-label="어종 검색" placeholder="어종 검색" value="{{ q }}" onChange="{{ onQ }}" style="all:unset;flex:1;min-width:0;font-size:13px;color:#111a2b">
+            </label>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.price }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <div role="tablist" aria-label="시세 보기" style="display:flex;gap:8px;overflow-x:auto;padding:0 4px 2px">
+            <sc-for list="{{ ptabs }}" as="mk" hint-placeholder-count="3">
+              <div role="tab" aria-selected="{{ mk.sel }}" onClick="{{ mk.onClick }}" style="flex:none;height:32px;padding:0 14px;border-radius:9999px;background:{{ mk.bg }};color:{{ mk.fg }};font-size:13px;font-weight:600;display:flex;align-items:center;cursor:pointer;white-space:nowrap">{{ mk.name }}</div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ true }}">
+            <div role="status" style="display:flex;align-items:center;gap:10px;margin:0 4px;padding:10px 12px;border-radius:6px;background:#fdeced">
+              <span style="flex:none;font-size:11px;font-weight:800;color:#fff;background:#e5484d;border-radius:3px;padding:2px 6px">이상가격</span>
+              <span style="flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.4">갈치 kg단가 18,500원 — 전일 대비 ▲ 21.3% 상승 (자동 알림)</span>
+            </div>
+          </sc-if>
+          <div role="row" style="display:grid;grid-template-columns:{{ rowCols }};gap:12px;padding:8px 8px;border-bottom:1px solid #eaf0f8;font-size:12px;color:#5d6b80;font-weight:600">
+            <div role="columnheader">{{ firstCol }}</div>
+            <sc-if value="{{ fullTable }}" hint-placeholder-val="{{ true }}"><div role="columnheader" style="text-align:right">중량(kg)</div></sc-if>
+            <div role="columnheader" style="text-align:right">kg단가</div>
+            <sc-if value="{{ fullTable }}" hint-placeholder-val="{{ true }}"><div role="columnheader" style="text-align:right">최저</div><div role="columnheader" style="text-align:right">최고</div><div role="columnheader" style="text-align:right">평균</div></sc-if>
+            <div role="columnheader" style="text-align:right">전일 대비</div>
+          </div>
+          <sc-for list="{{ fish }}" as="f" hint-placeholder-count="7">
+            <div role="row" style="display:grid;grid-template-columns:{{ rowCols }};gap:12px;align-items:center;min-height:56px;padding:6px 8px;border-radius:6px;cursor:pointer;background:{{ f.rowBg }};font-variant-numeric:tabular-nums" style-hover="background:#eaf0f8">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                <div style="width:40px;height:40px;flex:none;border-radius:4px;background:{{ f.thumb }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">{{ f.short }}</div>
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px">{{ f.name }}
+                    <sc-if value="{{ f.alert }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:800;color:#fff;background:#e5484d;border-radius:3px;padding:1px 5px">이상가격</span></sc-if>
+                  </div>
+                  <sc-if value="{{ notFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#5d6b80">{{ f.subline }}</div></sc-if>
+                </div>
+              </div>
+              <sc-if value="{{ fullTable }}" hint-placeholder-val="{{ true }}"><div style="text-align:right;color:#5d6b80;font-size:13px">{{ f.kg }}</div></sc-if>
+              <div style="text-align:right;font-weight:700">{{ f.price }}</div>
+              <sc-if value="{{ fullTable }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align:right;color:#5d6b80;font-size:13px">{{ f.min }}</div>
+                <div style="text-align:right;color:#5d6b80;font-size:13px">{{ f.max }}</div>
+                <div style="text-align:right;color:#5d6b80;font-size:13px">{{ f.avg }}</div>
+              </sc-if>
+              <div style="text-align:right;font-weight:700;font-size:13px;color:{{ f.chgColor }}">{{ f.chg }}</div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.auction }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">전자경매 진행 상태</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size:13px;font-weight:700;color:#5d6b80">통합관제</a></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.auction }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <sc-for list="{{ auctions }}" as="a" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 8px;border-radius:6px;cursor:pointer" style-hover="background:#eaf0f8">
+              <span style="width:8px;height:8px;border-radius:50%;flex:none;background:{{ a.color }}"></span>
+              <span style="flex:1;min-width:0;font-weight:700;font-size:15px">{{ a.name }}</span>
+              <span style="flex:none;height:26px;padding:0 10px;border-radius:500px;background:{{ a.tint }};color:{{ a.ink }};font-size:12px;font-weight:700;display:flex;align-items:center">{{ a.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.approval }}" hint-placeholder-val="{{ false }}">
+        <div style="grid-column:1 / -1;background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:6px;min-width:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">결재 대기</div>
+            <a href="#" style="font-size:13px;font-weight:700;color:#5d6b80">결재함</a>
+          </div>
+          <sc-for list="{{ approvals }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:6px;cursor:pointer" style-hover="background:#eaf0f8">
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.title }}</div>
+                <div style="font-size:12px;color:#5d6b80">{{ p.meta }}</div>
+              </div>
+              <div style="flex:none;height:32px;padding:0 14px;border-radius:500px;border:1px solid #c8d3e2;font-size:12px;font-weight:700;display:flex;align-items:center" style-hover="border-color:#111a2b">검토</div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.quick }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">자주 쓰는 메뉴</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size:13px;font-weight:700;color:#5d6b80">편집</a></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.quick }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <sc-for list="{{ quick }}" as="q" hint-placeholder-count="8">
+              <div style="position:relative;overflow:hidden;height:76px;border-radius:8px;background:{{ q.color }};color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer" style-hover="filter:brightness(1.12)">
+                <div style="position:relative;z-index:1;padding-right:30px;font-weight:800;font-size:15px;line-height:1.3;text-wrap:pretty">{{ q.name }}</div>
+                <div style="position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:0.06em;opacity:0.85">{{ q.code }}</div>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:10px;top:50%;margin-top:-15px;opacity:0.9"><path d="{{ q.d }}"></path></svg>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.chart }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">주간 위판 추이</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#5d6b80">위판금액 · 백만원</div></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.chart }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-size:26px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">423</span>
+            <span style="font-size:13px;color:#5d6b80">백만원 · 10/07</span>
+            <span style="font-size:13px;font-weight:700;color:#e5484d">▲ 8.2%</span>
+          </div>
+          <svg viewBox="0 0 320 170" role="img" aria-label="최근 7일 위판금액. 10월 1일 382백만원, 2일 405, 3일 휴장, 4일 361, 5일 398, 6일 391, 7일 423백만원" style="width:100%;height:auto;display:block">
+            <line x1="30" y1="20" x2="312" y2="20" stroke="#eaf0f8"></line>
+            <line x1="30" y1="70" x2="312" y2="70" stroke="#eaf0f8"></line>
+            <line x1="30" y1="120" x2="312" y2="120" stroke="#eaf0f8"></line>
+            <text x="24" y="24" text-anchor="end" font-size="10" fill="#5d6b80">440</text>
+            <text x="24" y="74" text-anchor="end" font-size="10" fill="#5d6b80">390</text>
+            <text x="24" y="124" text-anchor="end" font-size="10" fill="#5d6b80">340</text>
+            <polyline points="{{ lineA }}" fill="none" stroke="#0b62d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <polyline points="{{ lineB }}" fill="none" stroke="#0b62d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <line x1="{{ gapX1 }}" y1="{{ gapY1 }}" x2="{{ gapX2 }}" y2="{{ gapY2 }}" stroke="#c9d4e3" stroke-width="2" stroke-dasharray="4 4"></line>
+            <sc-for list="{{ chartPts }}" as="p" hint-placeholder-count="7">
+              <circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" fill="{{ p.fill }}" stroke="{{ p.stroke }}" stroke-width="2"></circle>
+              <text x="{{ p.x }}" y="148" text-anchor="middle" font-size="10" fill="#5d6b80">{{ p.label }}</text>
+              <text x="{{ p.x }}" y="{{ p.ty }}" text-anchor="middle" font-size="10" font-weight="700" fill="{{ p.tc }}">{{ p.v }}</text>
+            </sc-for>
+          </svg>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.notice }}" hint-placeholder-val="{{ true }}">
+        <div style="grid-column:{{ noticeSpan }};background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 4px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">공지사항</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size:13px;font-weight:700;color:#5d6b80">전체 보기</a></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.notice }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <div role="tablist" aria-label="공지 구분" style="display:flex;gap:8px;padding:0 8px 6px">
+            <sc-for list="{{ ntabs }}" as="t" hint-placeholder-count="2">
+              <div role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="height:32px;padding:0 14px;border-radius:9999px;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;display:flex;align-items:center;cursor:pointer">{{ t.name }}</div>
+            </sc-for>
+          </div>
+          <sc-for list="{{ notices }}" as="n" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 8px;border-radius:6px;cursor:pointer" style-hover="background:#eaf0f8">
+              <span style="flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.title }}</span>
+              <span style="flex:none;font-size:12px;color:#8794a8;font-variant-numeric:tabular-nums">{{ n.date }}</span>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.news }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">새 기능 소식</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:800;color:#fff;background:#0b62d6;border-radius:9999px;padding:3px 9px">v1.0.3</span></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.news }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <sc-for list="{{ news }}" as="w" hint-placeholder-count="3">
+            <div style="background:#f2f6fc;border-radius:6px;padding:14px;display:flex;align-items:center;gap:10px">
+              <span style="flex:none;font-size:11px;font-weight:800;color:#fff;background:{{ w.color }};border-radius:3px;padding:2px 6px">{{ w.tag }}</span>
+              <span style="font-weight:700;font-size:14px;line-height:1.4;text-wrap:pretty">{{ w.title }}</span>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.sched }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">일정</div>
+            <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:700;color:#5d6b80">2026년 10월</span></sc-if>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.sched }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <sc-for list="{{ sched }}" as="e" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:8px;border-radius:6px">
+              <div style="width:52px;height:52px;flex:none;border-radius:8px;background:{{ e.tint }};color:{{ e.ink }};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1">
+                <span style="font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{ e.day }}</span>
+                <span style="font-size:11px;font-weight:700">{{ e.dow }}</span>
+              </div>
+              <div style="min-width:0">
+                <div style="font-weight:700;font-size:15px">{{ e.title }}</div>
+                <div style="font-size:12px;color:#5d6b80">{{ e.meta }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.manual }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;outline:{{ editOutline }};outline-offset:-1px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px">
+            <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">업무방법서 · 매뉴얼</div>
+            <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rm.manual }}" style="height:28px;padding:0 12px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;font-size:12px;font-weight:700;display:flex;align-items:center;cursor:pointer">삭제</div></sc-if>
+          </div>
+          <sc-for list="{{ manuals }}" as="m" hint-placeholder-count="2">
+            <a href="#" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 8px;border-radius:6px;color:#111a2b" style-hover="background:#eaf0f8;color:#111a2b">
+              <div style="width:40px;height:40px;flex:none;border-radius:8px;background:#e8f1ff;color:#0b62d6;display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ m.d }}"></path></svg>
+              </div>
+              <span style="flex:1;font-weight:700;font-size:15px">{{ m.title }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8794a8" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"></path></svg>
+            </a>
+          </sc-for>
+          <div style="margin:6px 8px 0;padding:14px;border-radius:6px;background:#f2f6fc;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:12px;font-weight:600;color:#5d6b80">이 화면 담당자</span>
+            <span style="font-weight:700;font-size:14px">위판 업무 담당 김수협</span>
+            <span style="font-size:13px;color:#5d6b80;font-variant-numeric:tabular-nums">061-000-0000</span>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ show.my }}" hint-placeholder-val="{{ false }}">
+        <div style="grid-column:1 / -1;background:#fff;box-shadow:0 0 0 1px #e4ebf5,0 2px 8px rgba(16,42,84,0.05);border-radius:8px;padding:20px 12px;display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;align-items:center;gap:14px;padding:0 8px 16px">
+            <div style="width:56px;height:56px;border-radius:50%;background:#0e8fb8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">{{ initial }}</div>
+            <div style="min-width:0">
+              <div style="font-size:18px;font-weight:800">{{ userName }}</div>
+              <div style="font-size:13px;color:#5d6b80">{{ org }}</div>
+            </div>
+          </div>
+          <sc-for list="{{ myMenu }}" as="mm" hint-placeholder-count="4">
+            <div onClick="{{ mm.go }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 8px;border-radius:6px;cursor:pointer;color:{{ mm.color }}" style-hover="background:#f4f8fd">
+              <span style="flex:1;font-weight:600;font-size:15px">{{ mm.name }}</span>
+              <span style="font-size:13px;color:#5d6b80;font-variant-numeric:tabular-nums">{{ mm.meta }}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8794a8" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"></path></svg>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+
+      <footer style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 4px 0;font-size:12px;color:#5d6b80">
+        <span style="font-weight:700;color:#111a2b">바다로 v1.0.3</span>
+        <a href="#" style="color:#5d6b80">도움말</a>
+        <a href="#" style="color:#111a2b;font-weight:700">개인정보처리방침</a>
+        <a href="#" style="color:#5d6b80">고객센터</a>
+        <span style="flex:1"></span>
+        <span style="font-weight:700;color:#fff;background:#0b3f8f;border-radius:500px;padding:3px 10px">시안용 샘플 데이터</span>
+      </footer>
+    </div>
+    </div>
+  </main>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="하단 메뉴" style="flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px 22px;background:#fff">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+        <div onClick="{{ t.go }}" role="button" aria-current="{{ t.cur }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;justify-content:center;color:{{ t.fg }};font-size:11px;font-weight:700;cursor:pointer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg>{{ t.name }}</div>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:20;display:flex;justify-content:flex-end;overflow:hidden;pointer-events:{{ menuPe }};visibility:{{ menuVis }};transition:visibility 0s linear {{ menuVisDelay }}">
+      <div onClick="{{ closeMenu }}" style="position:absolute;inset:0;background:rgba(10,24,48,0.5);opacity:{{ menuOpacity }};transition:opacity 240ms ease-out"></div>
+      <div role="dialog" aria-label="전체 메뉴" style="position:relative;width:min(86%,360px);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:rgba(16,42,84,0.14) 0 8px 24px;transform:{{ menuX }};transition:transform 280ms cubic-bezier(0.2,0.8,0.2,1)">
+        <div style="display:flex;align-items:center;gap:10px;padding:16px 8px 12px 16px">
+          
+          <div style="flex:1;font-size:18px;font-weight:800;letter-spacing:-0.03em;color:#0b3f8f">바다로</div>
+          <div onClick="{{ closeMenu }}" role="button" aria-label="닫기" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%" style-active="background:#e8f1ff">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111a2b" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin:0 16px 12px;padding:12px;border-radius:8px;background:#f2f6fc">
+          <div style="width:40px;height:40px;border-radius:50%;background:#0e8fb8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">{{ initial }}</div>
+          <div style="min-width:0">
+            <div style="font-weight:700">{{ userName }}</div>
+            <div style="font-size:12px;color:#5d6b80;font-variant-numeric:tabular-nums">{{ org }} · 자동 로그아웃 {{ logout }}</div>
+          </div>
+        </div>
+        <div style="flex:1;min-height:0;overflow:auto;padding:0 8px 16px;display:flex;flex-direction:column;gap:2px">
+          <div style="font-size:13px;font-weight:700;color:#5d6b80;padding:4px 12px 8px">전체 메뉴</div>
+          <sc-for list="{{ menus }}" as="m" hint-placeholder-count="9">
+            <div>
+              <div onClick="{{ m.toggle }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 12px;border-radius:6px;cursor:pointer;background:{{ m.rowBg }}" style-active="background:#f2f6fc">
+                <div style="width:36px;height:36px;flex:none;border-radius:4px;background:{{ m.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ m.short }}</div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600;font-size:15px">{{ m.name }}</div>
+                  <div style="font-size:12px;color:#5d6b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.meta }}</div>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8794a8" stroke-width="2" stroke-linecap="round" style="transform:{{ m.chev }};transition:transform 200ms"><path d="m6 9 6 6 6-6"></path></svg>
+              </div>
+              <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;padding:2px 0 8px 60px">
+                  <sc-for list="{{ m.subs }}" as="s" hint-placeholder-count="3">
+                    <a href="#" style="display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#2b3a52">{{ s }}</a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;padding:12px 16px 24px;border-top:1px solid #eaf0f8">
+          <div onClick="{{ fsDown }}" role="button" style="flex:1;height:44px;border-radius:500px;background:#f2f6fc;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">가- 작게</div>
+          <div onClick="{{ fsUp }}" role="button" style="flex:1;height:44px;border-radius:500px;background:#f2f6fc;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">가+ 크게</div>
+          <div role="button" style="flex:1;height:44px;border-radius:500px;border:1px solid #f3c2c4;color:#e5484d;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">로그아웃</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;조합 담당자&quot;,&quot;중앙회 관리자&quot;],&quot;default&quot;:&quot;조합 담당자&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { w: 1440, ptab: 0, ntab: 0, q: '', menu: false, tab: 'home', open: null, edit: false, hidden: [], banner: true, fsI: 0, left: 1781 };
+  rootRef = React.createRef(); mainRef = React.createRef(); priceRef = React.createRef();
+  attachRO() {
+    const el = this.rootRef.current;
+    if (!el) { this.roTry = (this.roTry || 0) + 1; if (this.roTry < 60) this.roT = setTimeout(() => this.attachRO(), 50); return; }
+    if (this.ro) return;
+    const set = w => { w = Math.round(w); if (w && w !== this.state.w) this.setState({ w }); };
+    set(el.getBoundingClientRect().width);
+    this.ro = new ResizeObserver(e => set(e[0].contentRect.width));
+    this.ro.observe(el);
+  }
+  componentDidMount() {
+    this.attachRO();
+    this.tm = setInterval(() => this.setState(s => ({ left: s.left > 0 ? s.left - 1 : 1800 })), 1000);
+  }
+  componentDidUpdate() { if (!this.ro) this.attachRO(); }
+  componentWillUnmount() { clearTimeout(this.roT); clearInterval(this.tm); this.ro && this.ro.disconnect(); }
+  go(tab) { this.setState({ tab, menu: false }); const m = this.mainRef.current; if (m) m.scrollTop = 0; }
+  renderVals() {
+    const s = this.state, w = s.w, mobile = w < 768, wide = w >= 1200;
+    const central = (this.props.role ?? '조합 담당자') === '중앙회 관리자';
+    const RED = '#e5484d', BLUE = '#1f6fe5';
+    const fmt = n => n.toLocaleString('ko-KR');
+    const menuDefs = [
+      ['위판', '위', '#1d5fd6', ['매매기록장', '위탁판매대장', '정산·마감', '시세분석']],
+      ['전자경매', '경', '#3b4fc4', ['경매진행', '응찰관리', '통합관제']],
+      ['마트', '마', '#3d9be9', ['상품·가격', '발주·입고', 'POS·매출']],
+      ['매취·수급', '매', '#0e8fb8', ['매입·매출', '비축·방출']],
+      ['가공·창고', '가', '#5b64d8', ['가공통합', '창고이용·입출고']],
+      ['임대·기타', '임', '#12a08f', ['임대계약', '기타매출']],
+      ['정보계', '정', '#2a7fd4', ['수산정보 대시보드', '보고서', '셀프분석']],
+      ['지원업무', '지', '#0b3f8f', ['통합상담', '인사·급여', '보조금·상시감시']],
+      ['기준정보·관리', '기', '#2b3a52', ['어종·품목코드', '거래처', '권한·결재선']],
+    ];
+    const menus = menuDefs.map(([name, short, color, subs], i) => ({
+      name, short, color, subs, meta: subs.join(' · '), open: s.open === i, chev: s.open === i ? 'rotate(180deg)' : 'none',
+      rowBg: s.open === i ? '#f2f6fc' : 'transparent', toggle: () => this.setState(st => ({ open: st.open === i ? null : i })),
+    }));
+    // price data
+    const day = [
+      ['고등어', 12400, 3200, 2600, 3900, 3200, 4.1], ['갈치', 3860, 18500, 12000, 26800, 18500, 21.3, 1], ['오징어', 5210, 9800, 8100, 11200, 9800, -2.7],
+      ['삼치', 4730, 7400, 6000, 8900, 7400, 1.2], ['참돔', 1120, 15600, 13000, 18400, 15600, -0.8], ['전갱이', 8900, 2100, 1600, 2700, 2100, -3.5], ['주꾸미', 640, 24000, 21000, 27500, 24000, 2.2],
+    ];
+    const week = day.map(([n, kg, p, mi, ma, av, c, a], i) => [n, kg * 6, Math.round(p * (0.97 - i * 0.004) / 10) * 10, Math.round(mi * 0.92 / 10) * 10, Math.round(ma * 1.05 / 10) * 10, Math.round(av * 0.97 / 10) * 10, +(c * 0.5 + (i % 2 ? 0.6 : -0.3)).toFixed(1), a]);
+    const cat = [['선어', 31890, 6100, 1600, 26800, 6100, 3.4], ['연체류', 5850, 11400, 8100, 27500, 11400, -1.9], ['활어', 1120, 15600, 13000, 18400, 15600, -0.8]];
+    const src = [day, week, cat][s.ptab];
+    const shortColor = ['#2a7fd4', '#1d5fd6', '#3b4fc4', '#12a08f', '#0e8fb8', '#5b64d8', '#0b3f8f'];
+    const PHOTO = {"고등어":"url('img/godeungeo.webp') center/cover no-repeat","갈치":"url('img/galchi.webp') center/cover no-repeat"};
+    const fish0 = src.filter(r => !s.q || r[0].includes(s.q.trim())).map(([name, kg, p, mi, ma, av, c, a], i) => ({
+      name, short: PHOTO[name] ? '' : name[0], thumbP: PHOTO[name], color: shortColor[day.findIndex(d => d[0] === name) >= 0 ? day.findIndex(d => d[0] === name) : i], alert: !!a,
+      kg: fmt(kg), price: fmt(p), min: fmt(mi), max: fmt(ma), avg: fmt(av),
+      chg: (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%', chgColor: c >= 0 ? RED : BLUE, rowBg: a ? '#fff6f6' : 'transparent',
+      subline: fmt(kg) + 'kg · ' + fmt(mi) + '~' + fmt(ma),
+    }));
+    const fish = fish0.map(x => ({ ...x, thumb: x.thumbP ? '#dfe6ee ' + x.thumbP : x.color }));
+    // chart
+    const vals = [382, 405, null, 361, 398, 391, 423];
+    const X = i => 46 + i * 43, Y = v => +(120 - (v - 340) * 1).toFixed(1);
+    const chartPts = vals.map((v, i) => v === null
+      ? { x: X(i), y: 120, r: 0, fill: 'transparent', stroke: 'transparent', label: '10/0' + (i + 1), ty: 112, v: '휴장', tc: '#8794a8' }
+      : { x: X(i), y: Y(v), r: i === 6 ? 5 : 3.5, fill: i === 6 ? '#0b62d6' : '#fff', stroke: '#0b62d6', label: '10/0' + (i + 1), ty: Y(v) - 9, v: String(v), tc: i === 6 ? '#0b62d6' : '#5d6b80' });
+    const lineA = [0, 1].map(i => X(i) + ',' + Y(vals[i])).join(' ');
+    const lineB = [3, 4, 5, 6].map(i => X(i) + ',' + Y(vals[i])).join(' ');
+    // visibility
+    const tab = s.tab, T = id => tab === id;
+    const nav = {};
+    ['home', 'auction', 'bi', 'approval', 'my'].forEach(id => nav[id] = { go: () => this.go(id), fg: T(id) ? '#0b62d6' : '#5d6b80', bg: T(id) ? '#e8f1ff' : 'transparent' });
+    const W = ['stats', 'kpi', 'price', 'auction', 'quick', 'chart', 'notice', 'news', 'sched', 'manual'];
+    const WN = { stats: '오늘의 업무현황', kpi: '오늘 위판 요약', price: '경락시세', auction: '전자경매 진행 상태', quick: '자주 쓰는 메뉴', chart: '주간 위판 추이', notice: '공지사항', news: '새 기능 소식', sched: '일정', manual: '업무방법서 · 매뉴얼' };
+    const vis = { home: W, auction: ['price', 'auction'], bi: ['kpi', 'price', 'chart'], approval: ['stats', 'approval', 'notice'], my: ['my'] }[tab];
+    const show = {}, rm = {};
+    W.concat(['approval', 'my']).forEach(k => { show[k] = vis.includes(k) && !s.hidden.includes(k); rm[k] = () => this.setState(st => ({ hidden: [...st.hidden, k] })); });
+    const uName = central ? '이해양 차장' : '홍길동';
+    const heads = {
+      home: ['안녕하세요, ' + uName + '님', '오늘 위판이 마감되었습니다.'],
+      auction: ['전자경매', '위판장별 경매 진행 상태와 실시간 경락시세'],
+      bi: ['시세 · 위판 추이', '어종별 경락시세와 최근 7일 위판금액'],
+      approval: ['내 업무 · 결재', '결재대기 3건 · 권한요청 2건 · 미마감 1건 · 알림 6건'],
+      my: ['내 정보', '권한 · 글자 크기 · 알림 설정'],
+    }[tab];
+    const mm = Math.floor(s.left / 60), ss = s.left % 60, logout = mm + ':' + String(ss).padStart(2, '0');
+    const chipOn = on => ({ bg: on ? '#0b62d6' : '#eaf1fb', fg: on ? '#fff' : '#2b3a52' });
+    const fishD = 'M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6zM18 12v.5M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33';
+    return {
+      rootRef: this.rootRef, mainRef: this.mainRef, priceRef: this.priceRef,
+      nav, show, rm, menus, heroTitle: heads[0], heroSub: heads[1],
+      isMobile: mobile, isDesktop: !mobile, wide,
+      rootDir: mobile ? 'column' : 'row', mainRadius: mobile ? '0' : '8px', mainMargin: mobile ? '0' : '8px 8px 8px 0',
+      heroPad: mobile ? '20px 16px 24px' : '24px 32px 32px', pad: mobile ? '0 16px 24px' : '0 32px 40px', h1Size: mobile ? '26px' : '36px',
+      bannerMargin: mobile ? '8px 16px 0' : '0 32px',
+      zoom: [1, 1.1, 1.2][s.fsI],
+      fsUp: () => this.setState(st => ({ fsI: Math.min(2, st.fsI + 1) })), fsDown: () => this.setState(st => ({ fsI: Math.max(0, st.fsI - 1) })),
+      bannerOpen: s.banner, closeBanner: () => this.setState({ banner: false }),
+      edit: s.edit, notEdit: !s.edit, editStr: s.edit ? 'true' : 'false', toggleEdit: () => this.setState(st => ({ edit: !st.edit })),
+      editLabel: s.edit ? '편집 완료' : '대시보드 편집', editBg: s.edit ? '#111a2b' : 'transparent', editFg: s.edit ? '#fff' : '#111a2b', editBd: s.edit ? '#111a2b' : '#c8d3e2',
+      editOutline: s.edit ? '2px dashed #0b62d6' : 'none',
+      hiddenList: s.hidden.map(k => ({ name: WN[k], restore: () => this.setState(st => ({ hidden: st.hidden.filter(x => x !== k) })) })),
+      statCols: mobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      kpiCols: mobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      gridCols: mobile ? 'minmax(0,1fr)' : wide ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
+      span2: mobile ? 'auto' : 'span 2', noticeSpan: tab === 'home' ? 'auto' : '1 / -1',
+      fullTable: wide, notFull: !wide, rowCols: wide ? 'minmax(150px,1.5fr) repeat(5,minmax(0,0.8fr)) minmax(0,0.9fr)' : 'minmax(0,1fr) auto 76px',
+      userName: central ? '이해양 차장 · 중앙회 관리자' : '홍길동 · 위판담당', initial: central ? '이' : '홍',
+      org: central ? '수협중앙회 · 경제사업본부' : '여수수협 · 국동위판장', logout,
+      iconBox: mobile ? '40px' : '48px',
+      stats: [
+        ['결재대기', '3', '긴급 1건', '#f08c00', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', '#e8f1ff', '#0b62d6'],
+        ['권한요청', '2', '승인 대기', '#5d6b80', 'M15.5 7.5l3 3L22 7l-3-3M21 2l-9.6 9.6M10 21a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z', '#e3f6f3', '#12a08f'],
+        ['미마감', '1', '일마감 전', '#5d6b80', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', '#fff3e0', '#f08c00'],
+        ['알림', '6', '이상가격 1건 포함', RED, 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0', '#fdeced', RED],
+      ].map(([label, value, foot, footColor, d, tint, ink]) => ({ label, value, foot, footColor, d, tint, ink })),
+      kpis: [['위판금액', '4억 2,350만원', 8.2], ['위판물량', '58,420kg', 3.1], ['거래건수', '1,284건', -2.4]].map(([label, value, c]) => ({ label, value, arrow: c >= 0 ? '▲' : '▼', chg: Math.abs(c) + '%', color: c >= 0 ? RED : BLUE })),
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      ptabs: ['일간', '주간', '분류별'].map((name, i) => ({ name, sel: i === s.ptab ? 'true' : 'false', ...chipOn(i === s.ptab), onClick: () => this.setState({ ptab: i, q: '' }) })),
+      firstCol: s.ptab === 2 ? '분류' : '어종', showAlert: s.ptab === 0, fish,
+      auctions: [['국동위판장', 'end'], ['여수중앙위판장', 'run'], ['돌산위판장', 'run'], ['거문도위판장', 'wait'], ['부산공동어시장', 'run'], ['목포위판장', 'end']].map(([name, k]) => ({
+        name, status: { run: '진행중', wait: '대기', end: '종료' }[k], color: { run: '#12a08f', wait: '#f08c00', end: '#8794a8' }[k],
+        tint: { run: '#e3f6f3', wait: '#fff3e0', end: '#eef1f5' }[k], ink: { run: '#0c7a6d', wait: '#a85f00', end: '#5d6b80' }[k],
+      })),
+      approvals: [['위판대금 정산 · 10월 1주차', '정산팀 · 10:24 · 긴급'], ['출하대금 지급 승인 · 고등어 외 3건', '위판사업 · 09:51'], ['매매기록장 수정 요청 · 10.06 갈치', '위판사업 · 어제']].map(([title, meta]) => ({ title, meta })),
+      quick: [
+        ['매매기록장 등록', 'WP-1020', '#1d5fd6'], ['위탁판매대장', 'WP-1100', '#3b4fc4'], ['일마감', 'AC-9001', '#0b3f8f'], ['정산조회', 'WP-3105', '#0e8fb8'],
+        ['출하대금 지급', 'WP-3200', '#12a08f'], ['거래처 조회', 'MD-2010', '#2a7fd4'], ['보고서', 'BI-0100', '#5b64d8'], ['매뉴얼', 'HP-0001', '#3d9be9'],
+      ].map(([name, code, color], i) => ({ name, code, color, d: [
+        'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15h6',
+        'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+        'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+        'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8',
+        'M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4M18 12a2 2 0 0 0 0 4h4v-4z',
+        'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.35-4.35',
+        'M3 3v18h18M8 17V9M13 17V5M18 17v-6',
+        'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
+      ][i] })),
+      lineA, lineB, gapX1: X(1), gapY1: Y(405), gapX2: X(3), gapY2: Y(361), chartPts,
+      ntabs: ['중앙회', '조합'].map((name, i) => ({ name, sel: i === s.ntab ? 'true' : 'false', ...chipOn(i === s.ntab), go: () => this.setState({ ntab: i }) })),
+      notices: [
+        [['차세대 바다로시스템 사용자 교육 일정 안내', '10.06'], ['10월 정기점검에 따른 서비스 일시 중단 안내', '10.05'], ['어종코드 표준화에 따른 코드 변경 안내', '10.02'], ['추석 연휴 위판장 휴장 일정', '09.26'], ['개인정보 접속기록 점검 협조 요청', '09.22']],
+        [['국동위판장 10월 경매 시작 시각 안내', '10.05'], ['위탁판매대장 출력 양식 변경 안내', '09.30'], ['중도매인 보증금 갱신 안내', '09.24'], ['조합 직원 개인정보보호 교육', '09.18'], ['위판장 안전점검 일정', '09.10']],
+      ][s.ntab].map(([title, date]) => ({ title, date })),
+      news: [['신규', '매매기록장 등록 시 임시저장 기능 추가', '#0b62d6'], ['개선', '어종 검색에 초성 검색 지원', '#12a08f'], ['개선', '일마감 처리 단계별 진행 상태 표시', '#12a08f']].map(([tag, title, color]) => ({ tag, title, color })),
+      sched: [['9', '목', '한글날 휴무', '위판장 휴장', '#fdeced', RED], ['15', '수', '월중 정산 마감', '정산·마감', '#fff3e0', '#a85f00'], ['31', '금', '월마감', '회계 연계 전표 확정', '#e8f1ff', '#0b62d6']].map(([day, dow, title, meta, tint, ink]) => ({ day, dow, title, meta, tint, ink })),
+      manuals: [['위판 업무방법서', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6'], ['바다로 사용자 매뉴얼', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5']].map(([title, d]) => ({ title, d })),
+      myMenu: [['자동 로그아웃', logout, '#111a2b'], ['글자 크기', ['보통', '크게', '아주 크게'][s.fsI], '#111a2b', () => this.setState(st => ({ fsI: (st.fsI + 1) % 3 }))], ['알림 설정', 'SMS · 푸시', '#111a2b'], ['로그아웃', '', RED]].map(([name, meta, color, go]) => ({ name, meta, color, go: go || (() => {}) })),
+      tabs: [['홈', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', 'home'], ['위판', fishD, 'auction'], ['시세', 'M3 3v18h18M7 15l4-4 3 3 5-6', 'bi'], ['알림', 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0', 'approval'], ['전체', 'M4 6h16M4 12h16M4 18h16', 'menu']].map(([name, d, id]) => ({
+        name, d, cur: T(id) ? 'page' : undefined, fg: (id === 'menu' ? s.menu : T(id)) ? '#0b62d6' : '#5d6b80',
+        go: () => id === 'menu' ? this.setState({ menu: true }) : this.go(id),
+      })),
+      menuPe: s.menu ? 'auto' : 'none', menuVis: s.menu ? 'visible' : 'hidden', menuVisDelay: s.menu ? '0s' : '280ms', menuOpacity: s.menu ? 1 : 0, menuX: s.menu ? 'translateX(0)' : 'translateX(100%)',
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -83,6 +83,7 @@ window.SITE = {
     { name: '은서작가 캐리커처', cat: '랜딩', img: 'assets/img/work-eunseo.webp', link: 'samples/?s=eunseo' },
     { name: 'IUX ART', cat: '브랜드', img: 'assets/img/work-iux-art.webp', link: 'samples/?s=iux-art' },
     { name: '이음새', cat: '기업', img: 'assets/img/work-ieumsae.jpg', link: 'samples/?s=ieumsae' },
+    { name: '바다로 시스템', cat: '기업', img: 'assets/img/work-badaro.webp', link: 'samples/?s=badaro' },
     { name: 'E-BOOK', cat: '기업', img: 'assets/img/work-ebook.jpg', link: 'samples/?s=ebook' },
     { name: '샘플 08', cat: '쇼핑몰' },
     { name: '샘플 09', cat: '병원' },
