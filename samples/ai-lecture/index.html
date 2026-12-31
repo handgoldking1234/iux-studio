@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<script>/* 주소 끝에 / 가 없으면 붙여서 사진 경로가 깨지지 않게 */(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash);})();</script>
+<meta name="description" content="기획부터 HTML/CSS 퍼블리싱까지, 4시간 AI 웹디자인 실전 강의">
+<meta property="og:title" content="AI 웹디자인 실전 워크플로우">
+<meta property="og:image" content="img/hero.webp">
+<title>AI 웹디자인 실전 워크플로우</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--p:#8b45f7;--p2:#6c5cf5;--ink:#17151f;--sub:#6b6878;--line:#e9e3fb;--soft:#f6f3fe;--pale:#f0e8fe;--org:#e0662b;--dark:#12142a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:400 17px/1.6 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+.in{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding:112px 0}
+.soft{background:var(--soft)}
+.head{text-align:center;margin-bottom:56px}
+.tag{display:inline-block;background:var(--p);color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;line-height:1;padding:11px 20px;border-radius:8px}
+.tag.b{background:var(--p2)}
+.tag.l{background:var(--pale);color:#7a3be6}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.36;letter-spacing:-.025em;margin-top:22px}
+h2 em,.pt{font-style:normal;color:var(--p)}
+.head p{color:var(--sub);font-size:18px;line-height:1.65;margin-top:20px}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pale);color:#7a3be6;font-weight:700;font-size:17px;flex:none}
+@media(max-width:760px){
+body{font-size:16px}section{padding:72px 0}.in{width:calc(100% - 40px)}.head{margin-bottom:36px}.head p{font-size:16px}.head br{display:none}.head h2 br{display:inline}h2{font-size:clamp(22px,6.3vw,28px)}}
+</style>
+<style>
+/* 애니메이션 */
+@media (prefers-reduced-motion:no-preference){
+.hero .bg{animation:zoom 1.8s cubic-bezier(.2,.7,.2,1) both;transform-origin:70% 100%}
+.hero .in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>:nth-child(2){animation-delay:.12s}.hero .in>:nth-child(3){animation-delay:.22s}.hero .in>:nth-child(4){animation-delay:.36s}.hero .in>:nth-child(5){animation-delay:.5s}
+.glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;animation:rise 9s linear infinite}
+.js .rv{opacity:0;translate:0 34px}
+.js .rv.go{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .ba .rv{translate:0 -14px}.js .ba .rv.go{translate:0 0;transition-duration:.45s;transition-delay:calc(var(--i,0)*150ms)}
+.js .cases .rv{translate:-36px 0}.js .cases .rv.go{translate:0 0}
+.ba .a li:last-child.done{animation:pulse 2.4s ease-in-out infinite}
+.five li,.tools li,.who li,.cases li,.part{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.steps img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
+.five li:hover,.tools li:hover,.who li:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(90,60,200,.16)}
+.five li:hover{border-color:#c9b4fa}.cases li:hover{transform:translateX(8px);border-color:#c9b4fa}
+.part:hover{box-shadow:0 14px 32px rgba(90,60,200,.12)}
+.steps article:hover img{transform:scale(1.06)}
+}
+.key svg path{stroke-dasharray:32}
+.js .key.rv svg path{stroke-dashoffset:32}.js .key.go svg path{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease .6s}
+}
+@keyframes zoom{from{transform:scale(1.07);opacity:.4}to{transform:none;opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.4}80%{opacity:.2}100%{transform:translateY(-34vw);opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,69,247,.4)}50%{box-shadow:0 0 0 12px rgba(139,69,247,0)}}
+@media (prefers-reduced-motion:reduce){.glow{display:none}}
+@media print{.js .rv{opacity:1!important;translate:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--p);color:#fff;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.hero .in{position:relative;z-index:1;width:auto;margin:0 7.2vw;padding:3vw 0;min-height:39.8vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{font-size:clamp(13px,.88vw,20px);font-weight:600;line-height:1;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.2)}
+.pills span+span{background:#fff;color:#7a3be6}
+.hero .k{font-size:clamp(18px,1.5vw,36px);font-weight:500;margin-top:1.8vw;letter-spacing:-.02em}
+h1{font-size:clamp(33px,2.85vw,74px);font-weight:800;line-height:1.26;letter-spacing:-.03em;margin-top:10px}
+.hero .d{font-size:clamp(14px,1vw,26px);line-height:1.7;margin-top:1.8vw;max-width:34vw}
+.facts{display:flex;flex-wrap:wrap;gap:1.2vw 1.9vw;width:34vw;border-top:1px solid rgba(255,255,255,.28);margin-top:2vw;padding-top:1.5vw}
+.facts small{display:block;font-size:clamp(12px,.76vw,18px);opacity:.85}
+.facts b{font-size:clamp(12.5px,.86vw,22px);font-weight:700}
+.facts .w{flex-basis:100%}
+@media(max-width:1360px){.hero .bg{position:static;height:auto;aspect-ratio:1.7;object-position:left bottom}.hero .in{padding:56px 0 28px;min-height:0;width:min(1200px,100% - 40px);margin-inline:auto}.facts{width:100%;gap:14px 32px;margin-top:28px;padding-top:22px}.hero .k,.hero .d{margin-top:24px;max-width:none}h1{font-size:clamp(33px,5vw,52px)}.hero .d{font-size:16px}.facts b{font-size:16px}.hero .d br{display:none}}
+</style>
+<section class="hero">
+<div class="in">
+  <div class="pills"><span>IUX평생교육원 실전 특강</span><span>4시간 · 실무 시연 중심</span></div>
+  <p class="k">기획·디자인·퍼블·기존 시스템 적용까지 한 번에</p>
+  <h1>AI로 더 빠르게 완성하는<br>웹디자인 실전 워크플로우</h1>
+  <p class="d">ChatGPT · 피그마 · 클로드를 각각 사용하는 데서 끝나지 않습니다.<br>
+  실제 웹디자이너의 업무 흐름 그대로 4시간 동안 단계별로 설명하고 시연합니다.</p>
+  <div class="facts">
+    <div><small>대상</small><b>웹디자이너</b></div>
+    <div><small>교육 시간</small><b>총 240분 · 6개 파트</b></div>
+    <div><small>진행 방식</small><b>개념 설명 + 강사 라이브 시연 + 실무 사례 + Q&amp;A</b></div>
+    <div class="w"><small>범위</small><b>기획 → 디자인 → HTML/CSS 퍼블 → 기존 ASP 시스템 적용 → 운영</b></div>
+  </div>
+</div>
+<picture><source media="(max-width:1360px)" srcset="img/hero-m.webp"><img class="bg" src="img/hero.webp" alt="클로드와 피그마 아이콘 사이에 선 두 명의 3D 캐릭터"></picture>
+<div class="glow" aria-hidden="true"><i style="left:4%;scale:0.7;animation-delay:-1s;animation-duration:11s"></i><i style="left:18%;scale:0.4;animation-delay:-5s;animation-duration:9s"></i><i style="left:31%;scale:1;animation-delay:-8s;animation-duration:13s"></i><i style="left:42%;scale:0.5;animation-delay:-3s;animation-duration:10s"></i><i style="left:56%;scale:0.8;animation-delay:-6s;animation-duration:12s"></i><i style="left:68%;scale:0.4;animation-delay:-2s;animation-duration:9s"></i><i style="left:79%;scale:1;animation-delay:-9s;animation-duration:14s"></i><i style="left:91%;scale:0.6;animation-delay:-4s;animation-duration:11s"></i></div>
+</section>
+
+<style>
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.five li{border:1px solid var(--line);border-radius:18px;padding:30px 24px 34px;background:#fff}
+.five h3{color:#7a3be6;font-size:24px;font-weight:700;margin-top:18px;line-height:1.3}
+.five b{display:block;font-size:17px;line-height:1.4;margin-top:10px}
+.five p{color:var(--sub);font-size:15px;line-height:1.65;margin-top:12px}
+.five .on{background:var(--p);border-color:var(--p);color:#fff}
+.five .on h3,.five .on p{color:#fff}.five .on .num{background:rgba(255,255,255,.24);color:#fff}
+@media(max-width:1000px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five li:last-child{grid-column:1/-1}}
+@media(max-width:520px){.five{grid-template-columns:1fr}}
+</style>
+<section>
+<div class="in">
+  <div class="head"><span class="tag">WORKFLOW</span><h2>하나의 프로젝트를 끝까지 완성하는<br>AI 워크플로우</h2>
+  <p>AI 툴을 따로 배우는 것이 아니라, 하나의 웹페이지가 기획에서 실제 서비스에 적용되기까지<br> 어떤 도구를 어떤 순서로 사용하는지 전체 흐름으로 설명하고 시연합니다.</p></div>
+  <ol class="five">
+    <li><span class="num">1</span><h3>Generate</h3><b>ChatGPT · 제미나이<br>기획·카피·이미지</b><p>회의 메모로 페이지 구조 · 카피 · 이미지까지 제작</p></li>
+    <li><span class="num">2</span><h3>Design</h3><b>클로드·피그마·시안 구성</b><p>생성 이미지로 시안을 잡고 디자인 규칙 정리</p></li>
+    <li><span class="num">3</span><h3>Convert</h3><b>클로드 · HTML 변환</b><p>피그마 MCP와 클로드로 시안을 순수 HTML/CSS로 변환</p></li>
+    <li class="on"><span class="num">4</span><h3>Integrate</h3><b>기존 시스템 적용</b><p>페이지 전체 퍼블부터 기존 ASP 사이트 적용까지</p></li>
+    <li><span class="num">5</span><h3>Operate</h3><b>템플릿 · 반복 운영</b><p>템플릿 재사용으로 반복 이벤트 운영 시간 단축</p></li>
+  </ol>
+</div>
+</section>
+
+<style>
+.key{display:flex;align-items:center;gap:32px;background:linear-gradient(90deg,var(--p),#6d5cfa);color:#fff;border-radius:22px;padding:40px 44px;box-shadow:0 20px 40px rgba(110,80,240,.2)}
+.key svg{flex:none;width:68px;height:68px}
+.key small{font-size:15px;font-weight:600}.key h3{font-size:26px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.key p{font-size:17px;line-height:1.7;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:42px}
+.two>div{border-radius:22px;padding:46px 28px 48px;text-align:center;background:#eee7fe;border:1px solid #e0d5fb}
+.two>div+div{background:#fdf0e4;border-color:#f8e1cd}
+.two img{width:88px;height:88px;margin:0 auto;border-radius:22px}
+.two h3{font-size:24px;color:var(--p);margin-top:20px}.two .c h3{color:var(--org)}
+.two b{display:block;color:#5a5668;font-size:16px;font-weight:600;margin:12px 0 18px}
+.two li{font-size:17px;line-height:1.6;margin-top:10px;color:#34313f}
+.concl{text-align:center;margin-top:46px}
+.concl b{font-size:24px;line-height:1.6;letter-spacing:-.02em}.concl i{font-style:normal;color:var(--org)}
+.concl p{color:var(--sub);margin-top:16px;line-height:1.75}
+@media(max-width:760px){.key{flex-direction:column;align-items:flex-start;gap:18px;padding:30px 24px}.key h3{font-size:22px}.key p{font-size:16px}.two{grid-template-columns:1fr;margin-top:24px}.two li{font-size:16px}.concl b{font-size:20px}}
+</style>
+<section class="soft">
+<div class="in">
+  <div class="head"><span class="tag b">CORE</span><h2>피그마 시안이 HTML/CSS<br>결과물로 이어지는 원리</h2>
+  <p>디자이너가 피그마에서 만든 시안이 어떻게 클로드를 통해 실제 퍼블리싱 결과물로<br> 이어지는지, 툴의 역할과 연결 방식을 직접 시연하며 설명합니다.</p></div>
+  <div class="key">
+    <svg viewBox="0 0 68 68" fill="none" stroke="#fff" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="rgba(255,255,255,.2)" stroke-opacity=".6" stroke-width="2"/><path d="M25 35l6 6 13-14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><small>핵심 개념</small><h3>피그마 MCP와 클로드, 각각 무엇을 하는가?</h3>
+    <p><b>피그마 MCP</b>는 시안의 구조와 디자인 정보를 전달하는 역할, <b>클로드</b>는 전달받은 정보를 바탕으로 HTML/CSS를 작성하고 수정 · 적용하는 역할을 담당합니다. 중요한 것은 특정 AI 하나를 잘 사용하는 것이 아니라, 각 도구가 잘하는 일을 구분하고 결과물을 다음 단계로 넘기는 것입니다.</p></div>
+  </div>
+  <div class="two">
+    <div><img src="img/figma.webp" alt="피그마"><h3>피그마 MCP</h3><b>시안 데이터를 전달합니다</b>
+      <ul><li>① 피그마 시안의 레이어 · 프레임 구조를 클로드가 읽을 수 있게 전달</li><li>② 간격과 크기, 컬러 · 폰트, 컴포넌트 구조 파악</li></ul></div>
+    <div class="c"><img src="img/claude.webp" alt="클로드"><h3>클로드</h3><b>시안을 실제 웹페이지로 만듭니다</b>
+      <ul><li>① 디자인 MD에 정리한 규칙을 기준으로 시안을 HTML/CSS로 작성</li><li>② 전체 페이지 퍼블부터 배너 · 섹션 단위 부분 퍼블까지 수행</li></ul></div>
+  </div>
+  <div class="concl"><b>클로드가 시안을 <i>‘그대로’</i> 살린 HTML/CSS를 작성하고<br>디자이너는 결과를 확인하며 말로 수정을 요청합니다</b>
+  <p>강의에서는 이 과정을 단순히 설명하는 데 그치지 않고,<br>하나의 실제 페이지를 처음부터 끝까지 만들어 결과가 어떻게 달라지는지 직접 비교하며 보여드립니다.</p></div>
+</div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
+.steps figure{margin:0;border-radius:20px;overflow:hidden}.steps img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.steps .tag{font-size:15px;padding:10px 18px;margin-top:20px}
+.steps h3{font-size:21px;line-height:1.45;letter-spacing:-.02em;margin-top:18px}
+.steps ul{margin-top:14px}
+.steps li{position:relative;padding-left:12px;font-size:16px;line-height:1.55;color:#4b4858;margin-top:9px}
+.steps li::before{content:"·";position:absolute;left:0}
+.demo{background:var(--soft);color:#7a3be6;border-radius:12px;padding:16px 18px;font-size:15px;font-weight:600;line-height:1.6;margin-top:20px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:48px}}
+</style>
+<section>
+<div class="in">
+  <div class="head"><span class="tag b">4시간 동안 배우는 핵심</span><h2>기획부터 기존 사이트 적용까지,<br>4시간 시연으로 확인하는 <em>6가지 핵심</em></h2>
+  <p>ChatGPT · 피그마 · 클로드가 실제 업무의 각 단계에서 어떤 역할을 하는지,<br> 웹디자이너의 작업 순서 그대로 설명하고 직접 시연합니다.</p></div>
+  <div class="steps">
+    <article><figure><img src="img/step1.webp" alt="화면 앞에 선 캐릭터와 도구 아이콘"></figure><span class="tag">STEP 1</span><h3>AI 시대, 웹디자이너의 역할은 어떻게 달라지는가</h3>
+      <ul><li>AI 툴을 많이 사용하는 것보다 중요한 것은 역할 분담</li><li>ChatGPT와 클로드는 언제, 왜 다르게 사용하는가</li><li>AI에게 알려주는 일과 AI가 직접 작업하는 일</li><li>디자인 판단은 왜 여전히 디자이너의 영역인가</li><li>하나의 AI에 모든 작업을 맡기지 않는 이유</li><li>실제 웹디자인 업무에 AI를 연결하는 전체 구조</li></ul></article>
+    <article><figure><img src="img/step2.webp" alt="그림 카드를 비추는 카메라"></figure><span class="tag">STEP 2</span><h3>ChatGPT로 기획·카피·이미지 만들기</h3>
+      <ul><li>회의 메모 → 페이지 기획안 만들기</li><li>페이지 구조와 섹션 구성 · 헤드카피 · 서브카피 · CTA 생성</li><li>원하는 결과를 얻기 위한 프롬프트 작성</li><li>텍스트 영역을 고려한 이미지 생성</li><li>키비주얼 · 배너 · 아이콘 제작</li><li>생성된 결과를 피그마에 넘기기 위한 에셋 정리</li></ul>
+      <p class="demo">실제 시연 — 회의자료 하나를 가지고 페이지 기획부터 카피와 이미지까지 만들어봅니다.</p></article>
+    <article><figure><img src="img/step3.webp" alt="피그마 서버에 퍼즐 조각을 맞추는 두 캐릭터"></figure><span class="tag">STEP 3</span><h3>피그마 × AI로 디자인 완성하기</h3>
+      <ul><li>기획안을 피그마 프레임으로 구성</li><li>와이어프레임 → 실제 시안으로 발전시키기</li><li>디자인 시스템과 컴포넌트 구성</li><li>DESIGN.md로 디자인 규칙 정리 · AI를 활용한 시안 변주</li><li>PC / 모바일 반응형 구조 검토</li><li>피그마 MCP와 클로드 연결</li></ul>
+      <p class="demo">실제 시연 — 앞에서 만든 기획 · 이미지를 실제 시안으로 완성합니다.</p></article>
+    <article><figure><img src="img/step4.webp" alt="모니터 속 시안이 코드 블록으로 바뀌는 모습"></figure><span class="tag">STEP 4</span><h3>클로드로 피그마 시안을 HTML/CSS로 퍼블리싱하기</h3>
+      <ul><li>피그마 시안 분석 · MCP를 통한 디자인 정보 전달</li><li>HTML/CSS 생성 · 순수 퍼블리싱 구조 이해</li><li>반응형 브레이크포인트 설정 · 브라우저에서 결과 확인</li><li>디자인과 실제 결과물 비교</li><li>수정 요청을 프롬프트로 처리</li><li>CHANGELOG로 수정 이력 관리</li></ul>
+      <p class="demo">실제 시연 — 피그마에서 완성한 페이지를 실제 HTML/CSS 결과물로 만들어봅니다.</p></article>
+    <article><figure><img src="img/step5.webp" alt="웹페이지 화면을 함께 짚어 보는 두 캐릭터"></figure><span class="tag">STEP 5</span><h3>기존 ASP 사이트에 안전하게 적용하기</h3>
+      <ul><li>새 페이지를 기존 사이트에 넣으면 왜 깨지는가</li><li>기존 CSS와 신규 CSS 충돌 · 전역 스타일 문제</li><li>BEM 클래스를 이용한 CSS 지역화 · !important와 reset</li><li>EUC-KR / UTF-8 인코딩 문제와 한글 깨짐 해결</li><li>CSS · jQuery 버전 및 스크립트 충돌 · 인클루드 구조 확인</li><li>체크리스트: ① CSS 지역화 ② 인코딩 확인 ③ 인클루드 구조 확인 ④ 외부 리소스 충돌 확인 ⑤ 실제사이트 적용/검수</li></ul>
+      <p class="demo">실제 시연 — 완성된 페이지를 실제 기존 시스템에 넣는 상황을 가정해 문제를 찾고 해결합니다.</p></article>
+    <article><figure><img src="img/step6.webp" alt="시안과 코드 화면을 양손에 든 캐릭터"></figure><span class="tag">STEP 6</span><h3>한 번 만든 결과물을 반복 업무에 활용하기</h3>
+      <ul><li>이벤트 페이지 템플릿 만들기 · 반복되는 영역 모듈화</li><li>매달 교체할 콘텐츠 분리</li><li>배너 규격표 만들기 · 사이즈별 이미지 제작</li><li>카피 · 이미지 교체 · 수정 이력 관리</li><li>종료 이벤트 아카이브 · 다음 이벤트에 재사용</li></ul>
+      <p class="demo">실제 시연 — 회의자료가 들어온 상황에서 이벤트 페이지 수정 → 배너 제작 → 적용 완료까지의 과정을 보여드립니다.</p></article>
+  </div>
+</div>
+</section>
+
+<style>
+.part{background:#fff;border:1px solid var(--line);border-radius:22px;margin-top:22px}
+.part header{display:flex;align-items:center;gap:20px;padding:26px 34px;border-bottom:1px solid #f0ecfa}
+.part h3{flex:1;font-size:22px;line-height:1.4;letter-spacing:-.02em}
+.part .num{width:44px;height:44px;font-size:19px}
+.part time{background:var(--pale);color:#7a3be6;font-size:16px;font-weight:700;line-height:1;padding:10px 16px;border-radius:99px;white-space:nowrap}
+.part ol{counter-reset:n;padding:24px 34px 30px}
+.part li{counter-increment:n;display:flex;gap:14px;font-size:17px;line-height:1.55;color:#3f3c4b;margin-top:13px}
+.part li:first-child{margin-top:0}
+.part li::before{content:counter(n,decimal-leading-zero);color:#7a3be6;font-weight:700;width:24px;flex:none}
+.part .demo{margin:-6px 34px 32px}
+@media(max-width:640px){.part header{padding:20px;gap:12px}.part h3{font-size:18px}.part .num{width:36px;height:36px;font-size:16px}.part time{font-size:14px;padding:8px 12px}.part ol{padding:20px}.part li{font-size:16px}.part .demo{margin:0 20px 22px}}
+</style>
+<section class="soft">
+<div class="in">
+  <div class="head"><span class="tag">CURRICULUM</span><h2>커리큘럼 · 총 240분</h2>
+  <p>단순한 툴 소개가 아니라, 하나의 웹페이지를 완성하는 전체 과정을<br> 강사 설명과 라이브 시연으로 진행합니다.</p></div>
+  <article class="part"><header><span class="num">1</span><h3>AI 웹디자인 워크플로우 이해하기</h3><time>25분</time></header>
+    <ol><li>왜 지금 AI 워크플로우인가</li><li>AI를 ‘얼마나 많이 쓰느냐’보다, ‘어떻게 활용하느냐’의 차이</li><li>ChatGPT와 클로드의 역할 차이</li><li>오늘 진행할 전체 프로젝트 소개</li><li>기획 → 이미지 → 디자인 → 퍼블 → 적용 → 운영 구조 이해</li></ol>
+    <p class="demo">강의 포인트 — AI 사용법부터 시작하지 않고, 먼저 전체 업무 흐름을 이해합니다.</p></article>
+  <article class="part"><header><span class="num">2</span><h3>ChatGPT로 기획·카피·이미지 만들기</h3><time>40분</time></header>
+    <ol><li>회의 메모를 기획안으로 변환</li><li>페이지 구조와 섹션 구성</li><li>헤드카피 · 서브카피 · CTA 작성</li><li>원하는 결과를 얻는 프롬프트 작성법</li><li>키비주얼 이미지 생성</li><li>아이콘 · 배너 · 배경 이미지 생성</li><li>여러 시안을 빠르게 비교하는 방법</li><li>피그마에 넘기기 위한 에셋 정리</li></ol>
+    <p class="demo">라이브 시연 — 회의자료 → 기획안 → 카피 → 이미지 생성</p></article>
+  <article class="part"><header><span class="num">3</span><h3>피그마 × AI로 시안 완성하기</h3><time>45분</time></header>
+    <ol><li>기획안을 피그마 프레임으로 구성</li><li>와이어프레임 → 실제 디자인</li><li>디자인 시스템 구성</li><li>컴포넌트와 반복 영역 관리</li><li>DESIGN.md로 디자인 규칙 고정</li><li>AI를 활용한 디자인 변주</li><li>PC / 모바일 반응형 검토</li><li>피그마 MCP 개념 이해</li><li>피그마 MCP 연결 및 시연</li></ol>
+    <p class="demo">라이브 시연 — 앞에서 만든 기획과 이미지를 실제 피그마 시안으로 완성</p></article>
+  <article class="part"><header><span class="num">4</span><h3>클로드로 HTML/CSS 퍼블리싱하기</h3><time>50분</time></header>
+    <ol><li>피그마 시안 → HTML/CSS 변환</li><li>피그마 MCP로 디자인 정보 전달</li><li>순수 HTML/CSS 구조 만들기</li><li>이미지 · 폰트 · 아이콘 적용</li><li>반응형 브레이크포인트 설정</li><li>브라우저에서 결과 확인</li><li>디자인과 결과물 비교</li><li>수정 요청 프롬프트 작성</li><li>부분 수정과 전체 수정 구분</li><li>CHANGELOG로 수정 이력 관리</li></ol>
+    <p class="demo">라이브 시연 — 피그마 시안 → 클로드 → 실제 HTML/CSS 페이지 완성</p></article>
+  <article class="part"><header><span class="num">5</span><h3>기존 ASP 시스템에 적용하기</h3><time>45분</time></header>
+    <ol><li>새 페이지를 기존 사이트에 붙이면 왜 깨지는가</li><li>CSS 충돌의 원인 · 전역 CSS와 지역 CSS의 차이</li><li>BEM 클래스 적용 · !important / reset 사용 시 주의점</li><li>EUC-KR과 UTF-8 인코딩 이해 · 한글 깨짐 해결</li><li>웹폰트 충돌 확인 · jQuery 및 스크립트 충돌 확인</li><li>기존 인클루드 구조 확인 · 실제 적용 전 체크리스트</li></ol>
+    <p class="demo">라이브 시연 — 완성된 HTML/CSS를 기존 ASP 환경에 적용한다고 가정하고 충돌 문제를 해결합니다.</p></article>
+  <article class="part"><header><span class="num">6</span><h3>이벤트 운영과 반복 업무 자동화</h3><time>20분</time></header>
+    <ol><li>이벤트 페이지 템플릿 만들기 · 섹션 모듈화</li><li>매달 교체하는 영역 분리</li><li>배너 규격표 관리 · 사이즈별 이미지 생성</li><li>이벤트 종료 후 아카이브 · CHANGELOG로 수정 이력 관리</li><li>다음 이벤트에 템플릿 재사용 · 전체 워크플로우 정리</li></ol>
+    <p class="demo">라이브 시연 — 회의자료 → 이벤트 페이지 수정 → 배너 제작 → 적용까지 빠르게 연결합니다.</p></article>
+  <article class="part"><header><span class="num">7</span><h3>Q&amp;A · 마무리</h3><time>15분</time></header>
+    <ol><li>실무 적용 관련 질의응답</li><li>전체 워크플로우 요약 · 실무 적용 가이드 안내</li></ol></article>
+</div>
+</section>
+
+<style>
+.cases li{display:flex;align-items:center;gap:36px;background:#faf8ff;border:1px solid var(--line);border-radius:18px;padding:25px 32px;margin-top:14px}
+.cases span{color:#7a3be6;font-size:16px;font-weight:700;letter-spacing:.03em;flex:none}
+.cases b{font-size:19px;flex:none}.cases p{margin-left:auto;color:var(--sub);font-size:16px;text-align:right}
+@media(max-width:860px){.cases li{flex-wrap:wrap;gap:4px 16px;padding:20px 22px}.cases p{flex-basis:100%;margin:0;text-align:left}}
+</style>
+<section>
+<div class="in">
+  <div class="head"><span class="tag l">CASE STUDY</span><h2>실제 프로젝트로 보는 <em>AI 웹디자인 실무</em></h2>
+  <p>앞에서 배운 워크플로우가 실제 프로젝트에서는 어떻게 활용되는지<br> 실무 사례를 중심으로 추가 설명하고 시연합니다.</p></div>
+  <ul class="cases">
+    <li><span>CASE 01</span><b>프로모션 사이트 제작</b><p>기획 → 디자인 → 퍼블리싱 → 반응형 → 배너 제작</p></li>
+    <li><span>CASE 02</span><b>학점은행제 랜딩 페이지</b><p>기존 페이지 분석 → 시즌 콘텐츠 교체 → 디자인 → 적용</p></li>
+    <li><span>CASE 03</span><b>쇼핑몰 페이지 추가·수정</b><p>기존 디자인 분석 → 신규 페이지 제작 → 기존 시스템 적용</p></li>
+    <li><span>CASE 04</span><b>어드민 프로젝트</b><p>RFP → 회의록 → 기획 → 디자인 시작까지의 과정</p></li>
+    <li><span>CASE 05</span><b>개발 중인 서비스 디자인</b><p>React 개발 소스 위에서 디자인 작업 · 개발자와 공유파일을 이용한 협업</p></li>
+  </ul>
+</div>
+</section>
+
+<style>
+.tool{background:var(--dark);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.tools li{background:#20223a;border:1px solid #353852;border-radius:18px;padding:28px 28px 32px}
+.tools h3{color:#a996ff;font-size:19px;line-height:1.4}.tools b{display:block;font-size:16px;margin-top:6px}
+.tools p{color:#c3c4d4;font-size:16px;margin-top:8px}
+.note{color:#a2a4ba;font-size:16px;line-height:1.7;margin-top:36px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tools{grid-template-columns:1fr}}
+</style>
+<section class="tool">
+<div class="in">
+  <span class="tag b">TOOL</span><h2>본 강의에서 사용하는 주요 툴</h2>
+  <ul class="tools">
+    <li><h3>ChatGPT</h3><b>기획 · 카피 · 이미지 생성</b><p>회의 메모를 기획안으로 정리하고 페이지 카피와 이미지 제작에 활용합니다.</p></li>
+    <li><h3>피그마</h3><b>웹디자인 · 시안 구성 · MCP 연결</b><p>기획 결과를 실제 웹페이지 시안으로 구성하고 AI와 연결합니다.</p></li>
+    <li><h3>클로드</h3><b>퍼블리싱 · 코드 변환 · 기존 시스템 적용</b><p>피그마 시안을 HTML/CSS로 변환하고 기존 사이트에 적용하기 위한 코드 수정까지 진행합니다.</p></li>
+    <li><h3>DESIGN.md</h3><b>디자인 규칙 고정</b><p>컬러 · 폰트 · 간격 · 컴포넌트 등 프로젝트의 디자인 규칙을 문서화합니다.</p></li>
+    <li><h3>CHANGELOG.md</h3><b>수정 이력 관리</b><p>AI에게 요청한 수정사항과 작업 변경 내역을 기록합니다.</p></li>
+    <li><h3>Visual Studio Code</h3><b>퍼블 결과 확인 · 인코딩 관리</b><p>HTML/CSS 결과물을 확인하고 기존 ASP 환경에 필요한 EUC-KR 저장 환경을 확인합니다.</p></li>
+  </ul>
+  <p class="note">※ 별도 실습 준비물은 없습니다. 모든 과정은 강사의 라이브 시연을 중심으로 진행합니다.<br>※ 강의에 사용한 프롬프트 · 체크리스트 · DESIGN.md · CHANGELOG.md · 이벤트 템플릿은 교육 후 배포 자료로 제공합니다.</p>
+</div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;font-size:17px;color:#34313f}
+.who li:last-child{grid-column:1/-1}
+@media(max-width:760px){.who{grid-template-columns:1fr;gap:12px}.who li{padding:18px 20px;font-size:16px}}
+</style>
+<section class="soft">
+<div class="in">
+  <div class="head"><h2 style="margin-top:0">이런 분이라면 특히 추천합니다</h2></div>
+  <ul class="who">
+    <li>피그마로 시안은 만들지만 퍼블리싱 단계에서 시간이 오래 걸리는 웹디자이너</li><li>AI를 사용하고 있지만 툴을 각각 따로 사용하고 있는 분</li>
+    <li>ChatGPT와 클로드를 언제 어떻게 나눠 사용해야 할지 궁금한 분</li><li>피그마 시안을 HTML/CSS로 빠르게 구현하고 싶은 분</li>
+    <li>새로 만든 페이지를 기존 사이트에 붙일 때 CSS 충돌이나 한글 깨짐으로 고생하는 분</li><li>매달 반복되는 이벤트 페이지와 배너 작업을 템플릿화하고 싶은 분</li>
+    <li>기획부터 디자인 · 퍼블까지 AI를 연결한 전체 업무 방식을 경험하고 싶은 분</li>
+  </ul>
+</div>
+</section>
+
+<style>
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ba>div{border:1px solid #e6e5ea;background:#fafafa;border-radius:26px;padding:42px 24px 46px;text-align:center}
+.ba>div+div{background:var(--soft);border-color:#ddd1fa}
+.ba h3{font-size:20px;letter-spacing:.05em;color:#66636f;margin-bottom:20px}.ba .a h3{color:#7a3be6}
+.ba li{max-width:410px;margin:0 auto;background:#fff;border:1px solid #e6e3ee;border-radius:12px;padding:10px 14px;font-weight:600;font-size:16px}
+.ba li+li{position:relative;margin-top:40px}
+.ba li+li::before{content:"↓";position:absolute;left:0;right:0;top:-34px;color:#a9a2bd;font-weight:400;line-height:26px}
+.ba .a b{color:var(--p)}.ba .a .o{color:var(--org)}
+.ba .a li:last-child{background:var(--p);border-color:var(--p);color:#fff}
+@media(max-width:700px){.ba{grid-template-columns:1fr}.ba>div{padding:30px 20px}}
+</style>
+<section>
+<div class="in">
+  <div class="head"><span class="tag">BEFORE → AFTER</span><h2>4시간 동안 무엇이 달라지나요?</h2><p>단순히 AI 툴 하나를 배우는 시간이 아닙니다.</p></div>
+  <div class="ba">
+    <div><h3>BEFORE</h3><ol><li>회의자료</li><li>직접 기획</li><li>카피 작성</li><li>이미지 검색 · 제작</li><li>피그마 디자인</li><li>퍼블리싱</li><li>수정</li><li>기존 사이트 적용</li><li>다시 수정</li></ol></div>
+    <div class="a"><h3>AFTER</h3><ol><li>회의자료</li><li><b>ChatGPT</b> — 기획 · 카피 · 이미지</li><li><b>피그마</b> — 디자인 · 시안 확정</li><li><b>피그마 MCP</b> — 시안 정보 전달</li><li><b class="o">클로드</b> — HTML/CSS 퍼블리싱</li><li><b class="o">클로드</b> — 수정 · 지역화 · 기존 시스템 적용</li><li>템플릿화</li><li>다음 프로젝트에 재사용</li></ol></div>
+  </div>
+</div>
+</section>
+
+<style>
+.how h3{color:var(--ink);font-size:19px}
+</style>
+<section class="soft">
+<div class="in">
+  <div class="head"><span class="tag b">HOW</span><h2>설명하고, 보여주고, 직접 결과를 확인합니다</h2></div>
+  <ol class="five how">
+    <li><span class="num">1</span><h3>개념 설명</h3><p>왜 이 단계가 필요한지 먼저 이해합니다.</p></li>
+    <li><span class="num">2</span><h3>강사 라이브 시연</h3><p>실제 프로젝트를 기준으로 직접 작업합니다.</p></li>
+    <li><span class="num">3</span><h3>결과 비교</h3><p>AI 작업 전후와 디자인 · 퍼블 결과물을 비교합니다.</p></li>
+    <li><span class="num">4</span><h3>실무 적용 팁</h3><p>실제 업무에서 발생하는 문제와 해결 방법을 함께 설명합니다.</p></li>
+    <li><span class="num">5</span><h3>질문과 피드백</h3><p>작업 과정에서 생기는 궁금증을 바로 확인합니다.</p></li>
+  </ol>
+</div>
+</section>
+
+<style>
+.msg{text-align:center}.msg h2{margin:0}
+.msg p{font-size:19px;line-height:1.8;margin-top:30px;color:#34313f}
+.msg .last{font-weight:700;color:var(--ink)}.msg i{font-style:normal;color:var(--org)}
+.end{background:var(--p);color:#fff;text-align:center}
+.end h2{font-size:clamp(32px,4vw,46px);font-weight:800;margin:0}
+.end p{font-size:19px;line-height:1.75;margin-top:18px}
+.end footer{display:inline-block;border-top:1px solid rgba(255,255,255,.3);margin-top:40px;padding:26px 12px 0;font-size:16px;line-height:1.65}
+.end footer b{display:block;font-size:18px}
+@media(max-width:760px){.msg p,.end p{font-size:16px}.msg h2{font-size:24px}}
+</style>
+<section class="msg">
+<div class="in">
+  <h2>AI가 디자이너를 대신하는 것이 아닙니다.<br><em>디자이너가 AI를 연결하는 방법</em>을 배우는 것입니다.</h2>
+  <p>기획은 ChatGPT와 함께 빠르게 정리하고,<br>디자인은 Figma에서 직접 확인하고 판단합니다.<br>퍼블리싱 과정에서는 Claude의 도움을 받아 구현하며,<br>완성된 결과물은 AI와 함께 기존 시스템에 적용합니다.</p>
+  <p class="last">중요한 것은 어떤 AI를 쓰느냐보다<br><i>AI를 업무 흐름 안에서 어떻게 연결하느냐</i>입니다.</p>
+</div>
+</section>
+<section class="end">
+<div class="in">
+  <h2>4시간이면 충분합니다.</h2>
+  <p>기획부터 디자인, 퍼블리싱, 그리고 기존 사이트 적용까지.<br>하나의 프로젝트가 완성되는 전체 과정을 직접 확인해보세요.</p>
+  <footer><b>IUX평생교육원</b>AI 웹디자인 · 퍼블리싱 실전 워크플로우<br>총 4시간 · 실무 시연 중심</footer>
+</div>
+</section>
+<script>
+{
+  // 화면에 들어올 때 한 번씩 나타나는 효과
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const seen = new IntersectionObserver(list => {
+      for (const e of list) {
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        seen.unobserve(el);
+        el.classList.add('go');
+        setTimeout(() => {
+          el.classList.remove('rv', 'go');
+          if (el.matches('.ba .a li:last-child')) el.classList.add('done');
+        }, 900 + (el.style.getPropertyValue('--i') || 0) * 150);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const groups = ['.five', '.two', '.steps', '.cases', '.tools', '.who', '.ba ol'];
+    const add = (el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight) return; // 처음부터 보이는 것은 그대로
+      el.style.setProperty('--i', i);
+      el.classList.add('rv');
+      seen.observe(el);
+    };
+    document.querySelectorAll('.head, .key, .concl, .part, .note, .msg .in > *, .end .in > *').forEach(el => add(el, 0));
+    document.querySelectorAll(groups).forEach(g => [...g.children].forEach((el, i) => add(el, g.matches('.steps') ? i % 3 : i)));
+  }
+}
+</script>
+</body>
+</html>
