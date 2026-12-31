@@ -23,11 +23,13 @@ window.SiteReady = (async () => {
   if (Array.isArray(c.works)) {
     const hide = S.worksHide || [];
     const list = c.works.filter(w => !hide.includes(w.name)).map(w => ({ name: w.name || '프로젝트', cat: w.cat || '', img: w.img || '', link: w.link || '' }));
-    // js/content.js 의 샘플 사이트(link 있는 항목): 같은 이름이면 링크를 채우고, 없으면 링크 달린 마지막 항목 뒤에 추가
+    // js/content.js 의 샘플 사이트(link 있는 항목): 같은 이름이면 링크를 채우고, 없으면 추가
     list.forEach(w => { if (!w.link) w.link = S.works.find(b => b.name === w.name)?.link || ''; });
     const extra = S.works.filter(b => b.link && !list.some(w => w.name === b.name));
-    const last = list.map(w => !!w.link).lastIndexOf(true);
-    list.splice(last + 1, 0, ...extra);
+    list.push(...extra);
+    // 순서는 js/content.js 의 works 순서를 따르고, 관리자에만 있는 항목은 그 뒤에 둡니다.
+    const order = w => { const i = S.works.findIndex(b => b.name === w.name); return i < 0 ? S.works.length : i; };
+    list.sort((a, b) => order(a) - order(b));
     S.works = list;
   }
   if (Array.isArray(c.marquee) && c.marquee.length) S.marquee = c.marquee.filter(Boolean);
