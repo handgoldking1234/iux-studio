@@ -73,7 +73,7 @@ window.SITE = {
   /* 포트폴리오: img 가 없으면 플레이스홀더로 표시됩니다.
      link 를 넣으면 클릭 시 해당 사이트가 새 창으로 열리고, 없으면 이미지 미리보기가 열립니다. */
   works: [
-    { name: '태종철강', cat: '랜딩', img: 'assets/img/work-taejongsteel.webp', link: 'samples/?s=taejongsteel' },
+    { name: '태종철강', cat: '기업', img: 'assets/img/work-taejongsteel.webp', link: 'samples/?s=taejongsteel' },
     { name: 'IUX SYSTEM', cat: '기업', img: 'assets/img/work-iux-system.jpg', link: 'samples/?s=iux-system' },
     { name: 'IUX Holdings', cat: '기업', img: 'assets/img/work-iux-holdings.jpg', link: 'samples/?s=iux-holdings' },
     { name: 'IUX성형외과', cat: '병원', img: 'assets/img/work-iux-plastic-surgery.jpg', link: 'samples/?s=iux-plastic-surgery' },
