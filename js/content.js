@@ -81,6 +81,7 @@ window.SITE = {
     { name: 'E-BOOK', cat: '기업', img: 'assets/img/work-ebook.jpg', link: 'samples/?s=ebook' },
     { name: '빅트리소프트', cat: '기업', img: 'assets/img/work-bigtreesoft.jpg', link: 'samples/?s=bigtreesoft' },
     { name: '포라임', cat: '기업', img: 'assets/img/work-foraim.webp', link: 'samples/?s=foraim' },
+    { name: '태종철강', cat: '랜딩', img: 'assets/img/work-taejongsteel.webp', link: 'samples/?s=taejongsteel' },
     { name: '샘플 08', cat: '쇼핑몰' },
     { name: '샘플 09', cat: '병원' },
     { name: '샘플 10', cat: '병원' }
