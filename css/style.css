@@ -469,6 +469,14 @@ svg{flex:none}
 .footer__biz a:hover{color:var(--blue)}
 @media (max-width:640px){.footer__biz{font-size:12px}}
 
+/* 로고·자료가 없어도 시작 */
+.ready{margin:56px 0 0;border-top:1px solid var(--line2)}
+.ready div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:baseline;gap:24px;padding:28px 0;border-bottom:1px solid var(--line2)}
+.ready dt{font-size:18px;color:var(--mute)}
+.ready dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+#ready + #price{padding-top:0;scroll-margin-top:120px}
+@media (max-width:900px){.ready{margin-top:40px}.ready div{grid-template-columns:1fr;gap:6px;padding:22px 0}.ready dt{font-size:15px}.ready dd{font-size:20px}}
+
 /* price */
 .prices{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .price{display:flex;flex-direction:column;background:var(--bg2);border-radius:8px;padding:36px 32px 32px}
